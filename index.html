@@ -8,7 +8,7 @@
   <meta name="description" content="Adaptive math check for home practice.">
   <title>Adaptive Math Check</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="adaptive.css?v=5">
+  <link rel="stylesheet" href="adaptive.css?v=6">
 </head>
 <body>
   <header class="test-bar">
@@ -52,13 +52,22 @@
         <button type="button" class="learner" data-grade="6"><span class="avatar" aria-hidden="true">6</span><span class="learner-text"><strong>Grade 6 · Math 6+</strong><span class="status" data-status="6"></span></span></button>
       </div>
       <p class="note" id="save-status" role="status"></p>
+      <p class="message" id="result-message" role="status"></p>
+      <details id="saved-results" hidden>
+        <summary>Saved results</summary>
+        <ul id="result-list" class="saved-results"></ul>
+      </details>
       <div class="share" id="share-area" hidden>
+        <h2>Share profile</h2>
         <label for="share-link">Link to this profile</label>
         <div class="profile-add-row">
           <input id="share-link" type="text" readonly>
           <button type="button" id="share-copy" class="secondary">Copy link</button>
+          <button type="button" id="share-send" class="secondary">Share profile</button>
         </div>
-        <p class="note" id="share-note" role="status">Anyone with this link can open this profile and its results. Codes work in capital or small letters.</p>
+        <figure class="share-qr" id="share-qr" hidden></figure>
+        <p class="note">Anyone with this link can see all results and add new checks to this profile. Codes work in capital or small letters.</p>
+        <p class="note" id="share-note" role="status"></p>
       </div>
     </section>
 
@@ -109,6 +118,19 @@
       <h1 id="done-title">All done!</h1>
       <p class="lead">Great work. Here are your results.</p>
       <div id="done-summary" class="done-summary"></div>
+      <p class="note" id="result-save-status" role="status"></p>
+      <div class="share" id="result-share-area" hidden>
+        <h2>Share results</h2>
+        <label for="result-share-link">Link to this check and its answers</label>
+        <div class="profile-add-row">
+          <input id="result-share-link" type="text" readonly>
+          <button type="button" id="result-share-copy" class="secondary">Copy link</button>
+          <button type="button" id="result-share-send" class="secondary">Share results</button>
+        </div>
+        <figure class="share-qr" id="result-share-qr" hidden></figure>
+        <p class="note">This link opens this check, but also gives access to the whole profile. Anyone with it can see all results and add new checks.</p>
+        <p class="note" id="result-share-note" role="status"></p>
+      </div>
       <button type="button" id="new-check-button" class="secondary">Back to start</button>
     </section>
 
@@ -124,7 +146,8 @@
   <script src="math6plus-tasks.js?v=1"></script>
   <script src="adaptive-engine.js?v=5"></script>
   <script src="profiles.js?v=3"></script>
-  <script src="profile-sync.js?v=1"></script>
-  <script src="adaptive.js?v=6"></script>
+  <script src="profile-sync.js?v=2"></script>
+  <script src="qrcodegen.js"></script>
+  <script src="adaptive.js?v=7"></script>
 </body>
 </html>

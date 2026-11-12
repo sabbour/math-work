@@ -128,3 +128,14 @@ test("a failed online save keeps the results on this browser to try again", asyn
   assert.ok(home.sync.pending(ana.id));
   assert.deepStrictEqual(JSON.parse(home.localStorage.getItem(`math-adaptive-v2-p${ana.id}-grade1-units`)), ["G1-U1"]);
 });
+
+test("different checks finished at the same time survive merging, without duplicating a shared check", () => {
+  const browser = device(memoryStore());
+  const first = { ...result(100, "first"), id: "first-check" };
+  const second = { ...result(100, "second"), id: "second-check" };
+  const merged = browser.sync.merge(
+    { "grade1-history": { v: [first], at: 1 } },
+    { "grade1-history": { v: [second, first], at: 2 } }
+  );
+  assert.deepStrictEqual(Array.from(merged["grade1-history"].v, item => item.id), ["first-check", "second-check"]);
+});

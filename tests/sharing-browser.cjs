@@ -1,0 +1,140 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const os = require("node:os");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+
+const root = path.resolve(__dirname, "..");
+const edgePath = process.argv[2];
+if (!edgePath) throw new Error("Pass the path to Microsoft Edge.");
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "math-sharing-"));
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const server = http.createServer((req, res) => {
+  const file = path.join(root, new URL(req.url, "http://localhost").pathname === "/" ? "index.html" : new URL(req.url, "http://localhost").pathname);
+  if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
+  fs.readFile(file, (error, data) => {
+    if (error) return res.writeHead(404).end();
+    res.setHeader("Content-Type", ({ ".html": "text/html", ".js": "text/javascript", ".css": "text/css" })[path.extname(file)] || "application/octet-stream");
+    res.end(data);
+  });
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const edge = spawn(edgePath, ["--headless", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0", `--user-data-dir=${temporary}`], { stdio: "ignore" });
+  let socket;
+  try {
+    const portFile = path.join(temporary, "DevToolsActivePort");
+    for (let i = 0; !fs.existsSync(portFile) && i < 100; i++) await sleep(100);
+    const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
+    const page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
+    socket = new WebSocket(page.webSocketDebuggerUrl);
+    await new Promise(resolve => socket.addEventListener("open", resolve, { once: true }));
+    let next = 0;
+    const waiting = new Map();
+    socket.addEventListener("message", event => {
+      const message = JSON.parse(event.data);
+      if (!message.id) return;
+      const { resolve, reject, timer } = waiting.get(message.id);
+      clearTimeout(timer);
+      waiting.delete(message.id);
+      message.error ? reject(new Error(JSON.stringify(message.error))) : resolve(message.result);
+    });
+    call = (method, params = {}) => new Promise((resolve, reject) => {
+      const id = ++next;
+      const timer = setTimeout(() => reject(new Error(`Timed out: ${method}`)), 15000);
+      waiting.set(id, { resolve, reject, timer });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+    const evaluate = async expression => {
+      const response = await call("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+      if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+      return response.result.value;
+    };
+    const waitFor = async expression => {
+      for (let i = 0; i < 100; i++) {
+        if (await evaluate(expression)) return;
+        await sleep(100);
+      }
+      throw new Error(`Page did not become ready: ${expression}`);
+    };
+    await call("Page.enable");
+    await call("Page.addScriptToEvaluateOnNewDocument", { source: `
+      const summary = { finishedAt: 100, estimate: { text: "Grade 1" }, correct: 1, total: 1, path: [], domains: [] };
+      const check = id => ({ id, summary, answers: [{ correct: true, response: id, question: { prompt: id, answer: id, gradeLabel: "Grade 1", standard: "1.OA", solution: "Count." } }] });
+      const online = { code: "ABC234", name: "Share test", etag: '"1"', data: { "grade1-history": { v: [check("newest"), check("older")], at: 1 } } };
+      const realFetch = window.fetch;
+      window.fetch = async (url, options = {}) => {
+        if (!String(url).startsWith("/api/profiles")) return realFetch(url, options);
+        if (window.testOffline) throw new Error("offline");
+        if (options.method === "PUT") online.data = JSON.parse(options.body).data;
+        return { status: 200, json: async () => online };
+      };
+      window.sent = [];
+      Object.defineProperty(navigator, "share", { configurable: true, writable: true, value: async data => { window.sent.push(data); } });
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async value => { window.copied = value; } } });
+    ` });
+    const navigate = async query => {
+      await call("Page.navigate", { url: base + query });
+      await waitFor(`document.querySelector("#result-list") && !document.querySelector("#done-screen").hidden`);
+    };
+    await navigate("?p=abc234&grade=1&result=older");
+    assert.equal(await evaluate(`document.querySelector(".q-prompt").textContent`), "older", "A fresh device opens the exact check, not the newest.");
+    await waitFor(`!document.querySelector("#result-share-send").disabled`);
+    assert.equal(new URL(await evaluate(`document.querySelector("#result-share-link").value`)).searchParams.get("result"), "older");
+    await evaluate(`document.querySelector("#result-share-send").click()`);
+    await waitFor(`window.sent.length === 1`);
+    assert.equal(new URL(await evaluate(`window.sent[0].url`)).searchParams.get("result"), "older");
+    await evaluate(`document.querySelector("#result-share-copy").click()`);
+    await waitFor(`!!window.copied`);
+    assert.equal(await evaluate(`window.copied`), await evaluate(`document.querySelector("#result-share-link").value`));
+
+    // The same known profile must refresh before looking for a newly shared check.
+    await evaluate(`localStorage.setItem("math-adaptive-v2-p" + MathProfiles.byCode("ABC234").id + "-grade1-history", "[]")`);
+    await navigate("?p=ABC234&grade=1&result=newest");
+    assert.equal(await evaluate(`document.querySelector(".q-prompt").textContent`), "newest");
+    await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
+    assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true);
+    const qr = await evaluate(`document.querySelector("#result-share-qr svg").outerHTML`);
+    const payload = await evaluate(`document.querySelector("#result-share-link").value`);
+    assert.match(qr, /Scan to open this check and its answers/);
+    if (process.env.SHARE_CAPTURE_DIR) {
+      fs.mkdirSync(process.env.SHARE_CAPTURE_DIR, { recursive: true });
+      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "qr.svg"), qr);
+      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "qr-url.txt"), payload);
+      await evaluate(`document.querySelector("#result-share-area").scrollIntoView()`);
+      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "mobile.png"), Buffer.from((await call("Page.captureScreenshot")).data, "base64"));
+      await call("Emulation.setDeviceMetricsOverride", { width: 1100, height: 1000, deviceScaleFactor: 1, mobile: false });
+      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "desktop.png"), Buffer.from((await call("Page.captureScreenshot")).data, "base64"));
+    }
+    await evaluate(`window.testOffline = true; const profile = MathProfiles.byCode("ABC234"); MathSync.changed(profile, "grade1-history"); MathSync.sync(profile)`);
+    assert.equal(await evaluate(`document.querySelector("#result-share-send").disabled && document.querySelector("#result-share-qr").hidden`), true, "Unsaved results cannot be shared.");
+    assert.match(await evaluate(`document.querySelector("#result-save-status").textContent`), /could not be saved online/);
+    await evaluate(`window.testOffline = false; MathSync.sync(MathProfiles.byCode("ABC234"))`);
+    await waitFor(`!document.querySelector("#result-share-send").disabled`);
+    await evaluate(`document.querySelector("#new-check-button").click(); document.querySelector("#share-send").click()`);
+    await waitFor(`window.sent.length === 1`);
+    assert.equal(new URL(await evaluate(`window.sent[0].url`)).searchParams.has("result"), false, "Profile sharing has no result filter.");
+    await evaluate(`navigator.share = undefined; document.querySelector("#share-send").click()`);
+    await waitFor(`document.querySelector("#share-note").textContent === "Link copied."`);
+    await evaluate(`navigator.clipboard.writeText = async () => { throw new Error("denied"); }; document.querySelector("#share-copy").click()`);
+    await waitFor(`document.querySelector("#share-note").textContent === "Select the link and copy it."`);
+    await evaluate(`navigator.share = async () => { throw new DOMException("Canceled", "AbortError"); }; document.querySelector("#share-send").click()`);
+    await waitFor(`document.querySelector("#share-note").textContent === "Sharing canceled."`);
+    await call("Page.navigate", { url: base + "?p=ABC234&grade=1&result=missing" });
+    await waitFor(`document.querySelector("#result-message")?.textContent.includes("not found")`);
+    assert.equal(await evaluate(`document.querySelector("#done-screen").hidden`), true, "Missing links do not show another result.");
+    console.log("Sharing browser checks passed: exact results on fresh/known devices, native share, copy fallback, offline save, missing results, and mobile layout.");
+    await call("Browser.close");
+  } finally {
+    if (socket) socket.close();
+    if (edge.exitCode === null) {
+      await Promise.race([new Promise(resolve => edge.once("exit", resolve)), sleep(5000)]);
+      if (edge.exitCode === null) edge.kill();
+    }
+    server.close();
+    fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

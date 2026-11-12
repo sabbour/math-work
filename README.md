@@ -193,7 +193,12 @@ The exact school edition is not confirmed. These are original practice questions
 
 **Profile links:** Each profile gets a 6-character code, such as `https://practice.azure.sabbour.me/?p=7FK9Q2`.
 The code works in capital or small letters. It opens the profile and its saved results on any device.
-The start screen shows **Link to this profile** with a **Copy link** button. There is no password: anyone with the link can see and add to that profile's results.
+The start screen shows **Share profile**, **Copy link**, and a QR code. Scan the code to open the profile on another device.
+After a check, **Share results** sends a link that opens that exact check and all its answers. The result must be saved online first.
+**Saved results** on the start screen opens earlier checks. Each grade keeps the 20 newest checks. Links to older checks can stop working.
+Sharing uses the device's share menu when available. Otherwise, it copies the link or asks you to copy it.
+There is no password: both link types give access to the whole profile. Anyone with either link can see all results and add new checks.
+QR codes are made on the device with the self-hosted Project Nayuki QR Code generator (MIT license retained in `qrcodegen.js`). Profile links are not sent to a QR service.
 Older `adaptive.html?profile=Name` links still open the profile with that name on the same browser.
 
 - The learner adds a name or selects a saved profile, then taps their grade. A short intro explains the steps.

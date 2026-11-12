@@ -39,6 +39,8 @@ try {
   if ($adaptiveDom -notmatch 'data-result="passed"') {
     throw "Adaptive browser tests failed: $adaptiveDom"
   }
+  node (Join-Path $root "tests\sharing-browser.cjs") $EdgePath
+  if ($LASTEXITCODE -ne 0) { throw "Sharing browser tests failed." }
   $sampleUrl = "http://127.0.0.1:$port/sample-session.html"
   foreach ($profile in @("moustafa", "laila")) {
     $prefix = if ($profile -eq "moustafa") { "MOU" } else { "LAI" }

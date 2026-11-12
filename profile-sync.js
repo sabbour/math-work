@@ -60,7 +60,7 @@
   }
 
   const finishedAt = result => (result && result.summary && result.summary.finishedAt) || 0;
-  const resultId = result => finishedAt(result) ? String(finishedAt(result)) : JSON.stringify(result);
+  const resultId = result => result && result.id || (finishedAt(result) ? String(finishedAt(result)) : JSON.stringify(result));
 
   function merge(first, second) {
     const out = {};

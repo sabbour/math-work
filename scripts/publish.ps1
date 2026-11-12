@@ -11,7 +11,7 @@ $api = Join-Path $out "api"
 $files = @(
   "index.html", "adaptive.html", "adaptive-redirect.js", "adaptive.css", "staticwebapp.config.json",
   "section-tasks.js", "curriculum.js", "answer-checker.js", "math6plus-tasks.js",
-  "adaptive-engine.js", "profiles.js", "profile-sync.js", "adaptive.js"
+  "adaptive-engine.js", "profiles.js", "profile-sync.js", "qrcodegen.js", "adaptive.js"
 )
 
 try {
