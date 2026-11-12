@@ -54,9 +54,10 @@
 
   function renderUnits(g, paused) {
     const chosen = paused ? (paused.units || allUnits(g).map(engine.unitId)) : savedUnits(g);
-    const grades = [...new Set(allUnits(g).map(unit => unit.grade))];
-    $("unit-list").innerHTML = grades.map(unitGrade => `<fieldset><legend>Grade ${unitGrade}</legend>${allUnits(g)
-      .filter(unit => unit.grade === unitGrade)
+    const group = unit => unit.courseName ? `Grade ${unit.grade} · ${unit.courseName}` : `Grade ${unit.grade}`;
+    const groups = [...new Set(allUnits(g).map(group))];
+    $("unit-list").innerHTML = groups.map(name => `<fieldset><legend>${escapeHtml(name)}</legend>${allUnits(g)
+      .filter(unit => group(unit) === name)
       .map(unit => `<label><input type="checkbox" value="${engine.unitId(unit)}"${chosen.includes(engine.unitId(unit)) ? " checked" : ""}${paused ? " disabled" : ""}> Unit ${unit.unit}: ${escapeHtml(unit.title)}</label>`)
       .join("")}</fieldset>`).join("");
     $("unit-picker").open = false;
@@ -129,6 +130,7 @@
     const saved = savedCheck(g);
     const paused = Boolean(saved && (saved.answers.length || saved.current));
     $("intro-name").textContent = g;
+    $("course-note").hidden = !allUnits(g).some(unit => unit.courseName);
     $("begin-button").hidden = paused;
     $("resume-button").hidden = !paused;
     $("restart-button").hidden = !paused;
@@ -186,7 +188,7 @@
     if (question.answerType === "fraction") return "Type a fraction, like 3/4.";
     if (question.answerType === "multipart") return "Type each answer. Put a comma between them.";
     if (question.answerType === "decimal") return "Type a number. You can use a decimal point.";
-    if (question.answerType === "integer") return "Type a number.";
+    if (question.answerType === "integer") return question.course ? "Type a number. Use - for a negative number." : "Type a number.";
     return "Type your answer.";
   }
 
@@ -228,7 +230,7 @@
       area.append(group);
     } else {
       area.innerHTML = `<label class="typed-label" for="typed-answer">Your answer</label>
-        <input id="typed-answer" class="typed" type="text" autocomplete="off" spellcheck="false" inputmode="${question.answerType === "integer" ? "numeric" : "text"}" aria-describedby="typed-help">
+        <input id="typed-answer" class="typed" type="text" autocomplete="off" spellcheck="false" inputmode="${question.answerType === "integer" && !question.course ? "numeric" : "text"}" aria-describedby="typed-help">
         <p id="typed-help" class="choice-help">${inputHint(question)}</p>`;
       const input = $("typed-answer");
       input.value = draft;
@@ -333,7 +335,7 @@
       </span>
       <div class="q-content">
         <span class="visually-hidden">Question ${index + 1}: ${status}.</span>
-        ${question ? `<p class="q-meta">${escapeHtml(question.gradeLabel)} · ${escapeHtml(question.standard)}</p>
+        ${question ? `<p class="q-meta">${escapeHtml(question.gradeLabel)}${question.course ? ` · Unit ${escapeHtml(question.course.unit)}: ${escapeHtml(question.course.sectionTitle)}` : ""} · ${escapeHtml(question.standard)}</p>
           <p class="q-prompt">${escapeHtml(question.prompt)}</p>
           ${question.visual && question.visual.svg ? `<figure class="visual" role="img" aria-label="${escapeHtml(question.visual.alt || "Math picture")}">${question.visual.svg}</figure>` : ""}
           <dl class="q-detail">
@@ -374,7 +376,8 @@
   function unitsNote(g, units) {
     if (!units) return "";
     if (units.length === allUnits(g).length) return `<p class="note">Units: all.</p>`;
-    const names = tasks.units.filter(unit => units.includes(engine.unitId(unit))).map(unit => `Grade ${unit.grade} Unit ${unit.unit}`);
+    const names = allUnits(g).filter(unit => units.includes(engine.unitId(unit)))
+      .map(unit => unit.courseName ? `${unit.courseName} Unit ${unit.unit}` : `Grade ${unit.grade} Unit ${unit.unit}`);
     return `<p class="note">Units: ${names.join(", ")}.</p>`;
   }
 
@@ -408,7 +411,8 @@
     refreshStart();
   });
 
-  const requested = Number(new URLSearchParams(location.search).get("grade"));
+  const params = new URLSearchParams(location.search);
+  const requested = Number(params.get("grade"));
   let pendingGrade = engine.GRADES.includes(requested) ? requested : null;
 
   function hasEarlierResults() {
@@ -437,11 +441,46 @@
       return;
     }
     grade = null;
+    showShareLink();
     show("start-screen");
     refreshStart();
     if (pendingGrade) {
       pickGrade(pendingGrade);
       pendingGrade = null;
+    }
+  }
+
+  // A profile link holds only the name. Profiles have no password, and results do not sync between browsers.
+  function profileLink(name) {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("profile", name);
+    return url.href;
+  }
+
+  function showShareLink() {
+    $("share-area").hidden = !(owner && owner.id);
+    const url = new URL(location.href);
+    url.searchParams.delete("grade");
+    if (owner && owner.id) {
+      url.searchParams.set("profile", owner.name);
+      $("share-link").value = profileLink(owner.name);
+      $("share-note").textContent = "This link opens this profile on any browser. Results stay on the browser where the check was done.";
+    } else {
+      url.searchParams.delete("profile");
+    }
+    window.history.replaceState(null, "", url.href);
+  }
+
+  async function copyShareLink() {
+    const input = $("share-link");
+    try {
+      await navigator.clipboard.writeText(input.value);
+      $("share-note").textContent = "Link copied.";
+    } catch {
+      input.select();
+      $("share-note").textContent = "Select the link and copy it.";
     }
   }
 
@@ -459,6 +498,7 @@
     grade = null;
     state = null;
     current = null;
+    showShareLink();
     renderProfiles();
     show("profile-screen");
   }
@@ -477,6 +517,9 @@
     enterProfile(profile.id);
   });
   $("switch-profile").addEventListener("click", showProfiles);
+  $("share-copy").addEventListener("click", copyShareLink);
 
-  showProfiles();
+  const linked = params.get("profile") ? profiles.open(params.get("profile")) : null;
+  if (linked) enterProfile(linked.id);
+  else showProfiles();
 })();

@@ -12,8 +12,8 @@ const filler = /\b(?:in order to|at this point in time|it is important to note|a
 const response = q => Array.isArray(q.answer) ? q.answer.join(", ")
   : q.answer && typeof q.answer === "object" ? `${q.answer.value} ${q.answer.unit}` : String(q.answer);
 
-function checkNumber(value, integer, label) {
-  assert.ok(Number.isFinite(value) && value >= 0, label);
+function checkNumber(value, integer, label, signed = false) {
+  assert.ok(Number.isFinite(value) && (signed || value >= 0), label);
   if (integer) assert.ok(Number.isInteger(value), label);
 }
 
@@ -21,12 +21,14 @@ function checkQuestion(q) {
   const label = `${q.id}: ${q.prompt}`;
   if (q.manual || q.answerType === "manual") return;
   assert.equal(checker.checkAnswer(q, response(q)), true, label);
-  if (typeof q.answer === "number") checkNumber(q.answer, q.answerType === "integer", label);
-  if (q.answerType === "multipart") q.answer.forEach(value => checkNumber(value, true, label));
+  // Math 6+ (Grade 6) covers negative numbers, so its answers may be signed.
+  const signed = Boolean(q.course);
+  if (typeof q.answer === "number") checkNumber(q.answer, q.answerType === "integer", label, signed);
+  if (q.answerType === "multipart") q.answer.forEach(value => checkNumber(value, !signed, label, signed));
   if (q.answerType === "fraction") {
-    assert.match(q.answer, /^\d+\/[1-9]\d*$/, label);
+    assert.match(q.answer, signed ? /^-?\d+\/[1-9]\d*$/ : /^\d+\/[1-9]\d*$/, label);
     const [numerator, denominator] = q.answer.split("/").map(Number);
-    checkNumber(numerator, true, label);
+    checkNumber(numerator, true, label, signed);
     checkNumber(denominator, true, label);
     assert.ok(denominator > 0, label);
   }
@@ -60,7 +62,7 @@ for (const grade of engine.GRADES) {
     for (let i = 0; i < 400; i++) {
       const seed = Math.floor(random() * 4294967296) >>> 0;
       const form = Math.floor(random() * 16);
-      const practice = slot.kind === "section" && slot.grade !== 3 && i < 300
+      const practice = slot.kind === "section" && slot.grade !== 3 && !slot.unit.provider && i < 300
         ? ["mixed", "unit"].map(kind => JSON.stringify(tasks.create(slot.unit, slot.section, seed, form, kind))) : null;
       const q = engine.makeQuestion(bank, slot, seed, form).question;
       if (i < 300) {

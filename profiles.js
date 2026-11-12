@@ -30,6 +30,14 @@
     return profile;
   }
 
+  // Open a profile by name, for links like adaptive.html?profile=Ana. Adds it if this browser does not have it yet.
+  function open(name) {
+    const clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    if (!clean) return null;
+    const found = list().find(item => item.name.toLowerCase() === clean.toLowerCase());
+    return found ? touch(found.id) : add(clean);
+  }
+
   function touch(id) {
     const profiles = list();
     const profile = profiles.find(item => item.id === id);
@@ -48,5 +56,5 @@
     }
   }
 
-  window.MathProfiles = { STORE, list, add, touch, remove };
+  window.MathProfiles = { STORE, list, add, open, touch, remove };
 })();

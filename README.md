@@ -180,8 +180,16 @@ The reference links do not change this app's license.
 
 ## Adaptive check
 
-`adaptive.html` provides a 25-to-30-question check for Grades 1 to 5 that adjusts difficulty.
+`adaptive.html` provides a 25-to-30-question check for Grades 1 to 6 that adjusts difficulty.
 The flow follows the FastBridge aMath steps.
+
+**Grade 6 · Math 6+** follows the public outline of the Desmos Accelerated Grade 6 course used in Inglewood.
+It has 8 units and 26 sections in `math6plus-tasks.js`. Some sections use Grade 7 standards, so those questions can reach Grade 7 difficulty.
+There is no separate Grade 7 button. The Grade 6 check also includes Grade 5 units for review and has no Grade 6 fact questions.
+The exact school edition is not confirmed. These are original practice questions, not school tests.
+
+**Profile links:** `adaptive.html?profile=Name` opens that profile, or adds it on this browser if it is new. Names match without regard to case.
+The start screen shows **Link to this profile** with a **Copy link** button. The link is a shortcut, not a sign-in. Results stay on the browser where the check was done.
 
 - The learner adds a name or selects a saved profile, then taps their grade. A short intro explains the steps.
 - This browser remembers profiles for one-click return. **Switch profile** returns to the list. **Remove** asks for confirmation, then deletes that profile and its checks from this browser.
@@ -228,9 +236,10 @@ This app requires an answer before **Next** and has no back button.
 - [FastBridge assessment guide](https://renaissance.widen.net/s/zh2slrtqdr/pefastbridge) describes administration and reports.
 - [FastBridge benchmarks and norms](https://support-content.fastbridge.org/Guides/FAST_Benchmarks_and_Norms_Version_4.pdf) explains official comparisons, which this app does not reproduce.
 
-`tests\adaptive-engine.test.cjs` checks answers, different questions across checks, adaptive estimates, selected units, stopping limits, and saved-model recovery.
+`tests\adaptive-engine.test.cjs` checks answers, different questions across checks, adaptive estimates, selected units, stopping limits, saved-model recovery, and the Math 6+ course.
 `scripts\validate-generators.cjs` samples 400 versions per generator and requires at least 150 distinct questions in each sample.
-It checks 34,500 generated answers, numeric types, choices, visuals, and language.
+It checks 133,200 generated answers, numeric types, choices, visuals, and language.
+`tests\adaptive-browser.html` checks Grades 1 to 6, the course note, and profile links in a browser.
 
 ## Local data
 

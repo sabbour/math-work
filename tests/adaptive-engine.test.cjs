@@ -3,6 +3,7 @@ const assert = require("node:assert");
 const catalog = require("../curriculum.js");
 const tasks = require("../section-tasks.js");
 const engine = require("../adaptive-engine.js");
+const sixPlus = require("../math6plus-tasks.js");
 const checker = require("../answer-checker.js");
 
 const full = question => JSON.stringify([question.prompt, question.visual?.alt || "", question.visual?.svg || "", question.choices || []]);
@@ -42,7 +43,8 @@ for (const grade of engine.GRADES) {
   test(`Grade ${grade}: the check includes the chosen grade and its neighboring grades`, () => {
     const bank = bankFor(grade);
     const actual = [...new Set(bank.sections.map(slot => slot.grade))].sort((a, b) => a - b);
-    const expected = engine.GRADES.filter(value => Math.abs(value - grade) <= 1);
+    // Grade 6 (Math 6+) is never added to a Grade 5 check.
+    const expected = engine.GRADES.filter(value => Math.abs(value - grade) <= 1 && (value < 6 || grade === 6));
     assert.deepStrictEqual(actual, expected);
     assert.strictEqual(engine.startState(bank).grade, grade);
   });
@@ -168,4 +170,50 @@ test("geometry questions in the adaptive check are generated, not picked from th
   assert.ok(prompts.size >= 30, `${prompts.size} different prompts`);
   const practice = tasks.create(unit, section, 5, 1, "mixed").prompt;
   assert.strictEqual(practice, tasks.create(unit, section, 5, 1, "mixed").prompt, "practice questions stay the same");
+});
+
+test("Math 6+ course has 8 units, 26 sections, and a standard for each section", () => {
+  assert.strictEqual(sixPlus.units.length, 8);
+  const sections = sixPlus.units.flatMap(unit => unit.sections);
+  assert.strictEqual(sections.length, 26);
+  assert.strictEqual(new Set(sections.map(section => section.id)).size, 26);
+  for (const unit of sixPlus.units) {
+    assert.strictEqual(unit.grade, 6);
+    assert.match(engine.unitId(unit), /^M6P-U[1-8]$/);
+    for (const section of unit.sections) {
+      assert.match(section.standard, /^[67]\.(RP|NS|EE|G|SP)\./, section.id);
+      assert.strictEqual(unit.topGrade >= Number(section.standard[0]), true, section.id);
+    }
+  }
+  assert.ok(sections.some(section => section.standard.startsWith("7.")), "Grade 7 standard topics are included");
+});
+
+test("Grade 6 bank uses Math 6+ and Grade 5 units, with Grade 5 facts only", () => {
+  const bank = bankFor(6);
+  assert.ok(bank.units.includes("M6P-U1") && bank.units.includes("G5-U1"));
+  assert.ok(bank.facts.length > 0 && bank.facts.every(slot => slot.grade === 5));
+  assert.strictEqual(bank.range.max, 3 * 6 + 2, "Grade 7 standard topics reach Grade 7 difficulty");
+  for (const grade of [1, 2, 3, 4, 5]) assert.ok(!bankFor(grade).units.some(id => id.startsWith("M6P")));
+  const unit = sixPlus.units.find(item => item.unit === 7);
+  const item = engine.makeQuestion(bank, { kind: "section", grade: 6, unit, section: unit.sections[1] }, 77, 1);
+  assert.strictEqual(item.question.levelGrade, 7);
+  assert.strictEqual(item.level, 3 * 6 + engine.step(item.question));
+  assert.strictEqual(item.domain, "NS");
+});
+
+test("a Math 6+ only check has no fact slots and still makes questions", () => {
+  const ids = sixPlus.units.map(engine.unitId);
+  const bank = engine.createBank(6, tasks, catalog.makeFastFact, ids);
+  assert.deepStrictEqual(bank.units, ids);
+  assert.strictEqual(bank.facts.length, 0);
+  const state = engine.startState(bank);
+  const random = seeded(8);
+  while (!state.finished) {
+    const item = engine.pickNext(state, bank, random);
+    assert.ok(item, "a question is always made");
+    assert.ok(item.question.course, "every question comes from Math 6+");
+    engine.recordAnswer(state, item, keyResponse(item.question), true, bank);
+  }
+  const mixed = engine.createBank(6, tasks, catalog.makeFastFact, ["M6P-U2", "G5-U1"]);
+  assert.deepStrictEqual(mixed.units.sort(), ["G5-U1", "M6P-U2"]);
 });

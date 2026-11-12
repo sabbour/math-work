@@ -12,7 +12,7 @@
       const frame = document.getElementById("app");
       const output = document.getElementById("result");
       const keys = [];
-      for (const grade of [1, 2, 3, 4, 5]) {
+      for (const grade of [1, 2, 3, 4, 5, 6]) {
         for (const part of ["current", "history", "units"]) keys.push(`math-adaptive-v2-grade${grade}-${part}`);
       }
       const legacyKeys = ["math-adaptive-v1-laila-history", "math-adaptive-v2-laila-history",
@@ -22,9 +22,9 @@
       const created = [];
       const restore = (storage, key, value) => value === null ? storage.removeItem(key) : storage.setItem(key, value);
       const assert = (condition, message) => { if (!condition) throw new Error(message); };
-      const load = () => new Promise(resolve => {
+      const load = (query = "") => new Promise(resolve => {
         frame.onload = resolve;
-        frame.src = `../adaptive.html?browser-check=${Date.now()}`;
+        frame.src = `../adaptive.html?browser-check=${Date.now()}${query}`;
       });
       let profileId = null;
       const enter = doc => doc.querySelector(`[data-profile="${profileId}"]`).click();
@@ -34,7 +34,7 @@
         const earlier = text => [{ summary: { finishedAt: Date.now(), estimate: { text }, correct: 0, total: 1, path: [], domains: [] }, answers: [] }];
         localStorage.setItem("math-adaptive-v2-laila-history", JSON.stringify(earlier("Earlier Grade 1")));
         localStorage.setItem("math-adaptive-v1-moustafa-history", JSON.stringify(earlier("Earlier Grade 5")));
-        for (const grade of [1, 2, 3, 4, 5]) {
+        for (const grade of [1, 2, 3, 4, 5, 6]) {
           localStorage.setItem(`math-adaptive-v2-grade${grade}-history`, JSON.stringify(earlier(`Earlier saved Grade ${grade}`)));
         }
         await load();
@@ -57,18 +57,33 @@
         assert(remembered.length === 2, "This browser remembers both profiles after a reload.");
         enter(frame.contentDocument);
         assert(!frame.contentDocument.getElementById("start-screen").hidden, "One click opens a remembered profile.");
+        const link = frame.contentDocument.getElementById("share-link").value;
+        assert(!frame.contentDocument.getElementById("share-area").hidden && new URL(link).searchParams.get("profile") === "Test learner", "The start screen shows a link to this profile.");
+        assert(new URL(frame.contentWindow.location.href).searchParams.get("profile") === "Test learner", "The address bar holds the profile link.");
+        await load("&profile=test%20LEARNER");
+        assert(!frame.contentDocument.getElementById("start-screen").hidden, "A profile link opens the grade picker.");
+        assert(frame.contentDocument.getElementById("learner-name").textContent === "Test learner", "A profile link opens the matching profile.");
+        assert(JSON.parse(localStorage.getItem("math-profiles-v1")).length === 2, "A link to a known profile does not add a copy.");
+        await load("&profile=Linked%20learner");
+        const profilesNow = JSON.parse(localStorage.getItem("math-profiles-v1"));
+        created.push(profilesNow[0].id);
+        assert(profilesNow.length === 3 && profilesNow[0].name === "Linked learner", "A link to a new name adds that profile on this browser.");
+        assert(frame.contentDocument.getElementById("learner-name").textContent === "Linked learner", "A link to a new name opens it.");
+        frame.contentDocument.getElementById("switch-profile").click();
+        assert(!new URL(frame.contentWindow.location.href).searchParams.has("profile"), "Switching profiles removes the name from the address bar.");
 
-        for (const grade of [1, 2, 3, 4, 5]) {
+        for (const grade of [1, 2, 3, 4, 5, 6]) {
           localStorage.removeItem(`math-adaptive-v2-p${profileId}-grade${grade}-current`);
           await load();
           let doc = frame.contentDocument;
           const get = id => doc.getElementById(id);
           enter(doc);
           doc.querySelector(`[data-grade="${grade}"]`).click();
+          assert(get("course-note").hidden === (grade !== 6), "Only Grade 6 shows the Math 6+ course note.");
           get("unit-picker").open = true;
           get("units-none").click();
           assert(get("begin-button").disabled, "An empty unit choice blocks Start.");
-          const unit = doc.querySelector(`#unit-list input[value^="G${grade}"]`);
+          const unit = doc.querySelector(`#unit-list input[value^="${grade === 6 ? "M6P" : `G${grade}`}"]`);
           unit.checked = true;
           unit.dispatchEvent(new frame.contentWindow.Event("change", { bubbles: true }));
           const unitId = unit.value;
@@ -156,6 +171,8 @@
           assert(get("parent-results").childElementCount === 0, "Returning to start removes the finished details.");
         }
         await load();
+        frame.contentWindow.confirm = () => true;
+        frame.contentDocument.querySelector(`[data-remove="${created[2]}"]`).click();
         const secondKey = `math-adaptive-v2-p${created[1]}-grade1-current`;
         localStorage.setItem(secondKey, JSON.stringify({ answers: [] }));
         frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`).click();
@@ -174,7 +191,7 @@
         assert(localStorage.getItem("math-adaptive-v2-laila-history") !== null, "Removal preserves earlier results.");
         await load();
         assert(!frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`), "The removed profile stays removed after reload.");
-        output.textContent = "Adaptive browser checks passed: remembered profiles, removal, units, answers, pause, reload, results, and small-screen layout.";
+        output.textContent = "Adaptive browser checks passed: remembered profiles, profile links, removal, Grade 6 Math 6+, units, answers, pause, reload, results, and small-screen layout.";
         output.dataset.result = "passed";
       } catch (error) {
         output.textContent = error.stack || String(error);

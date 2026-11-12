@@ -1,6 +1,8 @@
 # Math support through Grade 6
 
-Plan only. No app changes are approved by this document.
+Status: Grade 6 · Math 6+ is now in the adaptive check (`math6plus-tasks.js`).
+The user chose the full course, including its Grade 7-standard sections. There is no Grade 7 button.
+The exact school edition is not confirmed. Later grades remain a plan only.
 
 ## Goal
 
@@ -64,7 +66,7 @@ Confirm the Grade 6 course path for each school before adding its content.
 
 4. **Keep checks within the selected course.**
    Use skill relationships, not grade adjacency, to select questions.
-   Do not add content above Grade 6 to a check.
+   Do not add content above the selected course to a check. Math 6+ includes its own Grade 7-standard sections.
    Do not claim official FastBridge questions, scores, or percentiles.
 
 5. **Keep the unit name with every answer.**

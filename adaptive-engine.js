@@ -14,9 +14,15 @@
     NBT: "Number and operations in base ten",
     NF: "Fractions",
     MD: "Measurement and data",
-    G: "Geometry"
+    G: "Geometry",
+    RP: "Ratios and proportional relationships",
+    NS: "The number system",
+    EE: "Expressions and equations",
+    SP: "Statistics and probability"
   };
-  const GRADES = [1, 2, 3, 4, 5];
+  const GRADES = [1, 2, 3, 4, 5, 6];
+  const COURSE_GRADE = 6;
+  const sixPlus = () => root.MathSixPlus || (typeof require === "function" ? require("./math6plus-tasks.js") : null);
   const factOperations = grade => grade <= 2 ? ["addition", "subtraction"] : ["addition", "subtraction", "multiplication", "division"];
 
   function step(question) {
@@ -26,7 +32,7 @@
   }
 
   function level(question) {
-    return STEPS_PER_GRADE * (question.grade - 1) + step(question);
+    return STEPS_PER_GRADE * ((question.levelGrade || question.grade) - 1) + step(question);
   }
 
   function domain(question) {
@@ -44,12 +50,17 @@
   // A bank holds the rules for making questions (one per curriculum section and fact type), not the questions.
   // include: optional list of unit IDs like "G5-U2". Empty or missing means all units.
   function unitId(unit) {
-    return `G${unit.grade}-U${unit.unit}`;
+    return unit.key || `G${unit.grade}-U${unit.unit}`;
   }
 
   // A check covers the chosen grade and the grades just below and above it.
+  // Grade 6 uses the Math 6+ course units plus Grade 5 units for review.
   function gradeUnits(grade, tasks) {
-    return tasks.units.filter(unit => Math.abs(unit.grade - grade) <= 1);
+    const base = tasks.units.filter(unit => unit.grade < COURSE_GRADE && Math.abs(unit.grade - grade) <= 1);
+    if (grade < COURSE_GRADE) return base;
+    const course = sixPlus();
+    if (!course) throw new Error("The Math 6+ course file is not loaded.");
+    return base.concat(course.units);
   }
 
   function createBank(grade, tasks, fastFact, include) {
@@ -58,10 +69,10 @@
     const units = chosen.length ? chosen : all;
     const grades = [...new Set(units.map(unit => unit.grade))].sort((a, b) => a - b);
     const sections = units.flatMap(unit => unit.sections.map(section => ({ kind: "section", grade: unit.grade, unit, section })));
-    const facts = grades.flatMap(g => factOperations(g).map(operation => ({ kind: "fact", grade: g, operation })));
+    const facts = grades.filter(g => g < COURSE_GRADE).flatMap(g => factOperations(g).map(operation => ({ kind: "fact", grade: g, operation })));
     return {
       grade, units: units.map(unitId), prefix: `G${grade}`, tasks, fastFact, sections, facts,
-      range: { min: STEPS_PER_GRADE * (grades[0] - 1), max: STEPS_PER_GRADE * (grades[grades.length - 1] - 1) + 2 }
+      range: { min: STEPS_PER_GRADE * (grades[0] - 1), max: STEPS_PER_GRADE * (Math.max(...units.map(unit => unit.topGrade || unit.grade)) - 1) + 2 }
     };
   }
 
@@ -73,7 +84,8 @@
       question = { ...content, grade: slot.grade, gradeLabel: `Grade ${slot.grade}`, standard: factStandard(slot.grade, slot.operation),
         skill, skillName: `Grade ${slot.grade} ${slot.operation} facts`, family: `${skill}-${content.factForm}`, manual: false };
     } else {
-      question = { ...bank.tasks.create(slot.unit, slot.section, seed, form, "adaptive"), standard: bank.tasks.standardFor(slot.unit, slot.section) };
+      const provider = slot.unit.provider || bank.tasks;
+      question = { ...provider.create(slot.unit, slot.section, seed, form, "adaptive"), standard: provider.standardFor(slot.unit, slot.section) };
     }
     question.id = `${bank.prefix}-A-${seed.toString(36).toUpperCase()}-${form}`;
     question.generated = { seed, form, slot: slot.kind === "fact" ? `${slot.grade}-${slot.operation}` : slot.section.id };
@@ -81,7 +93,7 @@
   }
 
   function generateItem(bank, random = Math.random) {
-    const list = random() < 0.25 ? bank.facts : bank.sections;
+    const list = bank.facts.length && random() < 0.25 ? bank.facts : bank.sections;
     const slot = list[Math.floor(random() * list.length)];
     return makeQuestion(bank, slot, Math.floor(random() * 4294967296) >>> 0, Math.floor(random() * 16));
   }
