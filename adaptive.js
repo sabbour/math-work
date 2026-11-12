@@ -282,7 +282,7 @@
       area.append(group);
     } else {
       area.innerHTML = `<label class="typed-label" for="typed-answer">Your answer</label>
-        <input id="typed-answer" class="typed" type="text" autocomplete="off" spellcheck="false" inputmode="${question.answerType === "integer" && !question.course ? "numeric" : "text"}" aria-describedby="typed-help">
+        <input id="typed-answer" class="typed" type="text" ${checker.inputAttributes(question, "next")} aria-describedby="typed-help">
         <p id="typed-help" class="choice-help">${inputHint(question)}</p>`;
       const input = $("typed-answer");
       input.value = draft;

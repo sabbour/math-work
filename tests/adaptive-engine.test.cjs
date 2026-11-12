@@ -59,6 +59,9 @@ for (const grade of engine.GRADES) {
         assert.ok(item.question.prompt, item.id);
         assert.ok(item.question.standard, `${item.id} has a standard`);
         assert.strictEqual(checker.checkAnswer(item.question, keyResponse(item.question)), true, `${item.id}: ${item.question.prompt}`);
+        // iPhone number keypads have only digits (numeric) or digits and a point (decimal).
+        const keypad = checker.inputAttributes(item.question).match(/inputmode="(\w+)"/)[1];
+        if (keypad !== "text") assert.match(keyResponse(item.question), keypad === "numeric" ? /^\d+$/ : /^\d*\.?\d+$/, `${item.id}: ${item.question.prompt}`);
       }
     }
   });

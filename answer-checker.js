@@ -81,7 +81,18 @@
     return false;
   }
 
-  const api = { checkAnswer, parseFraction, normalizeUnit };
+  // Phone keyboard hints. Number keypads on iPhone have no minus sign, so course questions
+  // (which can have negative answers) and answers with "/", units, or commas use the text keyboard.
+  function inputAttributes(question, enterKey = "done") {
+    const course = Boolean(question.course);
+    const mode = question.answerType === "integer" && !course ? "numeric"
+      : question.answerType === "decimal" && !course ? "decimal"
+      : "text";
+    const capitalize = question.answerType === "letter-set" ? "characters" : "off";
+    return `inputmode="${mode}" enterkeyhint="${enterKey}" autocomplete="off" autocorrect="off" autocapitalize="${capitalize}" spellcheck="false"`;
+  }
+
+  const api = { checkAnswer, parseFraction, normalizeUnit, inputAttributes };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.MathAnswerChecker = api;
 })(typeof window !== "undefined" ? window : globalThis);
