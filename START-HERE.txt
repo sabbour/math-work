@@ -1,0 +1,88 @@
+MATH FOUNDATIONS: COPILOT HANDOFF
+Export date: November 11, 2026
+
+PURPOSE
+
+This package transfers the math workbook task to the GitHub Copilot app.
+It contains task context, a continuation prompt, and public source references.
+It is not a native Copilot conversation archive.
+It does not contain a completed application, question dataset, or PDF.
+
+IMPORT PROCEDURE
+
+1. Extract the ZIP into a local project folder.
+2. Open that folder in the GitHub Copilot app.
+3. If the app supports attachments, attach the three text files instead.
+4. Paste the following message into a new conversation:
+
+Read START-HERE.txt, BUILD-PROMPT.txt, and SOURCES.txt. Continue this project
+from the recorded status. Build the actual deliverables described in
+BUILD-PROMPT.txt. Do not treat missing files as completed work. Show me
+the finished local preview before you publish anything to Azure.
+
+TASK HISTORY
+
+The task concerns an interactive math guide and two printable PDFs.
+The user also requested publication through Azure Static Web Apps.
+The user stopped the attempted build and requested a portable prompt.
+The assistant supplied the prompt represented in BUILD-PROMPT.txt.
+The latest request is to export context and files, not resume implementation.
+
+The handoff emphasizes actual files rather than a curriculum pasted into chat.
+Each session contains 12 core questions and six additional practice questions.
+The 20-minute limit is not a requirement to finish all questions.
+
+CURRENT STATUS
+
+No application, PDF, or deployment was completed in this conversation.
+No live URL exists for this project in the available record.
+A referenced math-curriculum.json file was unavailable during the earlier attempt.
+This export does not include that file or its claimed question content.
+The Math Foundations folder was empty when this export was prepared.
+The current session's artifact folder was also empty before this export.
+
+The earlier attempt only inspected tools and Azure account resources.
+It did not create an Azure resource or publish the guide.
+Old account details are omitted because they are unnecessary for this handoff.
+Azure credentials and subscription choices require fresh inspection in the destination environment.
+
+REQUIREMENT PROVENANCE
+
+BUILD-PROMPT.txt preserves the scope of the last assistant-written portable prompt.
+It includes implementation details proposed by the assistant.
+Those details are a continuation brief, not evidence of an implemented or approved design.
+The user can change them in the destination conversation.
+There is no recorded approval to publish a finished preview.
+
+MISSING DELIVERABLES
+
+- The canonical question dataset with 464 original questions.
+- The interactive workbook and its static assets.
+- The printable student PDF.
+- The separate parent answer-key PDF.
+- The Azure Static Web Apps configuration.
+- The deployed site and its live URL.
+
+CONTINUATION PROCEDURE
+
+1. Inspect the destination project for existing work.
+2. If the user supplies a curriculum file, inspect it before you reuse it.
+3. Otherwise, write original content from the public standards in SOURCES.txt.
+4. Use one canonical dataset for the application and both PDFs.
+5. Follow the deliverable and quality requirements in BUILD-PROMPT.txt.
+6. Show the finished local preview and publication contents.
+7. Request explicit approval before publication.
+8. After approval, deploy to the selected Azure subscription.
+9. Report the real file paths and live URL.
+
+PACKAGE CONTENTS
+
+START-HERE.txt: Task history, status, missing deliverables, and import procedure.
+BUILD-PROMPT.txt: The standalone implementation brief.
+SOURCES.txt: Public curriculum references and source limitations.
+
+EXPORT SCOPE
+
+This is a task-focused handoff, not a verbatim transcript.
+It excludes unrelated history, account identifiers, credentials, and internal tool instructions.
+It does not include content from private Microsoft 365 documents.

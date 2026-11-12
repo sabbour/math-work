@@ -1,0 +1,60 @@
+LAI-S15-C01 | Grade 1 | G1-U7-C | 1.MD.B.3 | Which schedule entry matches the clock? Choose one answer. A) 3:30 | B) 2:30
+LAI-S15-C02 | Grade 1 | G1-U8-A | 1.OA.C.6 | Noor has 18 beads. 13 are red and the rest are blue. How many are blue?
+LAI-S15-C03 | Grade 1 | G1-U8-B | 1.OA.A.1 | Ben had 12 shells. Some were given away. Now there are 10. How many shells were given away?
+LAI-S15-C04 | Grade 1 | G1-U8-C | 1.NBT.A.1 | Start at 109. Count on ten, then count back one. Where do you stop?
+LAI-S15-C05 | Grade 1 | G1-U1-A | 1.OA.C.6 | Sara needs to find 3 + 3. Which method gives the same total? Choose one answer. A) Add 4 and 2. | B) Add 4 and 4. | C) Subtract 3 from 4.
+LAI-S15-C06 | Grade 1 | G1-U1-B | 1.MD.C.4 | A survey has 4 cat votes and 4 dog votes. Omar recorded only 3 cat marks. How many marks are missing from the whole survey?
+LAI-S15-C07 | Grade 1 | G1-U1-C | 1.MD.C.4 | How many students voted altogether?
+LAI-S15-C08 | Grade 1 | G1-U2-A | 1.OA.A.1 | Kai has some shells. After getting 5 more, there are 7. How many were there at first?
+LAI-S15-C09 | Grade 1 | G1-U2-B | 1.OA.A.1 | Noor has 10 birds. 5 are red and the rest are blue. How many are blue?
+LAI-S15-C10 | Grade 1 | G1-U2-C | 1.OA.A.1 | Ben has 3 cards. A friend has 5. How many fewer does Ben have?
+LAI-S15-C11 | Grade 1 | G1-U2-D | 1.OA.A.1 | Sofia has some shells. After getting 2 more, there are 8. How many were there at first? Explain your reasoning and check your result.
+LAI-S15-C12 | Grade 1 | G1-U3-A | 1.OA.C.6 | Jude needs to find 4 + 3. Which method gives the same total? Choose one answer. A) Add 5 and 2. | B) Add 5 and 4. | C) Subtract 3 from 5.
+LAI-S15-C13 | Grade 1 | G1-U3-B | 1.OA.C.6 | Use ten to find 8 + 3. What is the sum?
+LAI-S15-C14 | Grade 1 | G1-U3-C | 1.OA.C.6 | Use ten to find 9 + 6. What is the sum?
+LAI-S15-C15 | Grade 1 | G1-U3-D | 1.OA.C.6 | There are 17 counters. Remove 12 by first getting to ten. How many remain?
+LAI-S15-C16 | Grade 1 | G1-U4-A | 1.NBT.B.2 | 60 sticks are bundled in tens. 5 bundles are used. How many sticks remain?
+LAI-S15-C17 | Grade 1 | G1-U4-B | 1.NBT.B.2 | A number is 42. It is shown with 3 tens. How many ones are needed?
+LAI-S15-C18 | Grade 1 | G1-U4-C | 1.NBT.B.3 | Order 23, 32, and 24 from least to greatest. What is the middle number?
+LAI-S15-C19 | Grade 1 | G1-U4-D | 1.NBT.B.2 | A number is 53. It is shown with 4 tens. How many ones are needed?
+LAI-S15-C20 | Grade 2 | G2-U8-A | 2.OA.C.3 | 5 counters are put into pairs. How many counters are left without a partner?
+LAI-S15-C21 | Grade 2 | G2-U8-B | 2.OA.C.4 | An array has 4 rows of 4 tiles. One more row is added. How many tiles are there now?
+LAI-S15-C22 | Grade 2 | G2-U1-A | 2.OA.B.2 | Omar needs to find 10 + 3. Which method gives the same total? Choose one answer. A) Add 11 and 2. | B) Add 11 and 4. | C) Subtract 3 from 11.
+LAI-S15-F01 | Grade 1 | Facts | 1.OA.C.6 | Find 6 + 10 using a fact or place-value pattern.
+LAI-S15-F02 | Grade 1 | Facts | 1.OA.C.6 | Find 7 - 2.
+LAI-S15-F03 | Grade 1 | Facts | 1.OA.C.6 | __ + 4 = 18. Find the missing addend.
+LAI-S15-F04 | Grade 1 | Facts | 1.OA.C.6 | 18 - __ = 13. Find the missing amount.
+LAI-S15-F05 | Grade 1 | Facts | 1.OA.C.6 | Complete 12 + 7 = __ using an inverse operation.
+LAI-S15-F06 | Grade 1 | Facts | 1.OA.C.6 | Find 19 - 8 using a related addition fact.
+LAI-S15-F07 | Grade 1 | Facts | 1.OA.C.6 | __ + 9 = 19. Find the missing addend.
+LAI-S15-F08 | Grade 1 | Facts | 1.OA.C.6 | 11 - __ = 9. Find the missing amount.
+LAI-S16-C01 | Grade 1 | G1-U5-A | 1.NBT.C.4 | A class has 52 pencils and gets 13 more. How many pencils are there now?
+LAI-S16-C02 | Grade 1 | G1-U5-B | 1.NBT.C.4 | A class has 38 pencils and gets 3 more. How many pencils are there now?
+LAI-S16-C03 | Grade 1 | G1-U5-C | 1.NBT.C.4 | A class has 68 pencils and gets 13 more. How many pencils are there now?
+LAI-S16-C04 | Grade 1 | G1-U6-A | 1.MD.A.1 | A brush reaches farther than a eraser when their left ends line up. What happens to the eraser's length if it is slid to the right? Choose one answer. A) Its length stays the same. | B) It becomes longer.
+LAI-S16-C05 | Grade 1 | G1-U6-B | 1.MD.A.2 | A ribbon is 60 cubes long. A second ribbon is 5 cubes longer. How many cubes measure the second ribbon?
+LAI-S16-C06 | Grade 1 | G1-U6-C | 1.OA.A.1 | Sara needs to find 80 + 15. Which method gives the same total? Choose one answer. A) Add 81 and 14. | B) Add 81 and 16. | C) Subtract 15 from 81.
+LAI-S16-C07 | Grade 1 | G1-U7-A | 1.G.A.2 | A square is cut along a diagonal. Which shapes are made? Choose one answer. A) Two triangles | B) Two circles
+LAI-S16-C08 | Grade 1 | G1-U7-B | 1.G.A.3 | Amir cuts a rectangle into 2 pieces of different sizes. Are these halves? Choose one answer. A) No, the pieces must be equal in area. | B) Yes, only the number of pieces matters.
+LAI-S16-C09 | Grade 1 | G1-U7-C | 1.MD.B.3 | The clock shows 2:00. What time will it show 30 minutes later? Write hour:minutes.
+LAI-S16-C10 | Grade 1 | G1-U8-A | 1.OA.C.6 | Noor needs to find 10 + 4. Which method gives the same total? Choose one answer. A) Add 11 and 3. | B) Add 11 and 5. | C) Subtract 4 from 11.
+LAI-S16-C11 | Grade 1 | G1-U8-B | 1.OA.A.1 | Ben has some shells. After getting 4 more, there are 16. How many were there at first? Explain your reasoning and check your result.
+LAI-S16-C12 | Grade 1 | G1-U8-C | 1.NBT.A.1 | A chart shows 109, ?, 111, 112. What number is missing?
+LAI-S16-C13 | Grade 1 | G1-U1-A | 1.OA.C.6 | Sara has 5 beads. A friend has 10. How many fewer does Sara have?
+LAI-S16-C14 | Grade 1 | G1-U1-B | 1.MD.C.4 | A survey has 4 cat votes and 4 dog votes. Which display records every vote once? Choose one answer. A) Cats: ||||. Dogs: |||| | B) Cats: |||||. Dogs: |||| | C) Cats: ||||. Dogs: |||||
+LAI-S16-C15 | Grade 1 | G1-U1-C | 1.MD.C.4 | How many more dog votes make the two groups equal?
+LAI-S16-C16 | Grade 1 | G1-U2-A | 1.OA.A.1 | Kai had 7 shells. Some were given away. Now there are 4. How many shells were given away?
+LAI-S16-C17 | Grade 1 | G1-U2-B | 1.OA.A.1 | There are 6 birds. 2 are on a branch. Which equation finds the number on the ground? Select all that apply. A) 2 + ? = 6 | B) 6 + 2 = ? | C) 6 - ? = 2
+LAI-S16-C18 | Grade 1 | G1-U2-C | 1.OA.A.1 | Ben has 5 cards. Noor has 4 more cards. How many does Noor have?
+LAI-S16-C19 | Grade 1 | G1-U2-D | 1.OA.A.1 | Sofia had 8 shells. Some were given away. Now there are 3. How many shells were given away?
+LAI-S16-C20 | Grade 2 | G2-U1-B | 2.MD.D.10 | A survey has 3 cat votes and 4 dog votes. Layla recorded only 2 cat marks. How many marks are missing from the whole survey?
+LAI-S16-C21 | Grade 2 | G2-U1-C | 2.MD.D.10 | How many students voted altogether?
+LAI-S16-C22 | Grade 2 | G2-U2-A | 2.NBT.B.5 | A class has 68 pencils and gets 14 more. How many pencils are there now?
+LAI-S16-F01 | Grade 1 | Facts | 1.OA.C.6 | Find 9 + 5.
+LAI-S16-F02 | Grade 1 | Facts | 1.OA.C.6 | __ - 6 = 8. Find the starting number.
+LAI-S16-F03 | Grade 1 | Facts | 1.OA.C.6 | 7 + __ = 15. Find the missing addend.
+LAI-S16-F04 | Grade 1 | Facts | 1.OA.C.6 | Find 15 - 9 using an inverse operation.
+LAI-S16-F05 | Grade 1 | Facts | 1.OA.C.6 | Find 5 + 2 using a fact or place-value pattern.
+LAI-S16-F06 | Grade 1 | Facts | 1.OA.C.6 | __ - 3 = 14. Find the starting number.
+LAI-S16-F07 | Grade 1 | Facts | 1.OA.C.6 | 13 + __ = 18. Find the missing addend.
+LAI-S16-F08 | Grade 1 | Facts | 1.OA.C.6 | Find 18 - 6 using a related addition fact.

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="A 30-question math practice sample.">
+  <title>Math Practice: 30-Question Sample</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffefa;
+      --ink: #17324d;
+      --desk: #edf4f3;
+      --blue: #1c607e;
+      --line: #b8cdd0;
+      --red: #963b2f;
+      --green: #2f6b4f;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--desk); font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+    button, input, textarea { font: inherit; }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      padding: .65rem 1rem;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { color: #fff; background: #0f4057; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem clamp(1rem, 4vw, 3rem);
+      color: var(--ink);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1; }
+    .actions, .timer, .answer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    #time { min-width: 4.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    main {
+      max-width: 920px;
+      margin: 1.5rem auto 4rem;
+      padding: clamp(1.2rem, 5vw, 3.5rem);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    .intro { margin: 0 0 2rem 2.2rem; }
+    .intro h2 { margin: 0 0 .5rem; font-family: Georgia, serif; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; }
+    .intro p { max-width: 65ch; line-height: 1.5; }
+    .status { color: #425b59; font-weight: 700; }
+    .questions { display: grid; gap: 1.2rem; margin-left: 2.2rem; }
+    article { padding: 1rem 0 1.3rem; border-top: 2px solid var(--ink); }
+    .meta { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .meta span {
+      padding: .2rem .5rem;
+      border: 1px solid var(--blue);
+      border-radius: 999px;
+      color: var(--blue);
+      background: #fffaf0;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    article h3 { margin: .7rem 0 1rem; font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.4; }
+    .math-model { margin: 0 0 1rem; max-width: 440px; }
+    .math-model svg { display: block; width: 100%; height: auto; }
+    label { display: block; margin-bottom: .4rem; font-weight: 800; }
+    input, textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 2px solid #78999c;
+      border-radius: 9px;
+      padding: .75rem;
+      color: var(--ink);
+      background: rgba(255,255,255,.62);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .answer-actions { margin-top: .7rem; }
+    .hint, .solution, .feedback { margin-top: .7rem; padding: .7rem; border-radius: 8px; background: rgba(255,255,255,.58); }
+    .correct { color: #17452f; background: #d8eadf; }
+    .incorrect { color: #70251b; background: #f3d9d2; }
+    .not-sure { color: #5e4714; background: #f3e5bb; }
+    .clear { margin: 2rem 0 0 2.2rem; color: #fff; background: var(--red); }
+    dialog { max-width: 440px; border: 0; border-radius: 12px; color: var(--ink); background: var(--paper); }
+    dialog::backdrop { background: rgba(23,50,77,.35); }
+    dialog form { display: grid; gap: .7rem; padding: 1rem; }
+    @media (max-width: 600px) {
+      header { align-items: stretch; flex-direction: column; }
+      main { border-radius: 0; padding-left: 1rem; }
+      .intro, .questions, .clear { margin-left: 2rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="question-controls.css">
+</head>
+<body>
+  <header>
+    <h1>Math Practice Sample</h1>
+    <div class="actions">
+      <div class="timer" aria-label="Optional 30-minute timer">
+        <output id="time">30:00</output>
+        <button id="timer-toggle" type="button">Start</button>
+        <button id="timer-reset" type="button">Reset timer</button>
+        <span>The timer stops at 0:00. Work stays on the page.</span>
+      </div>
+      <button id="parent-settings" type="button">Parent settings</button>
+      <button id="lock-parent" type="button" hidden>Lock</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>30-question practice sample</h2>
+      <p>Answer the questions in any order.</p>
+      <p class="status" id="save-status" role="status">Work saves on this device.</p>
+      <label id="not-sure-setting-wrap" hidden><input id="not-sure-setting" type="checkbox"> Show “Not sure” button</label>
+    </section>
+
+    <section class="questions" id="questions" aria-label="Sample questions"></section>
+    <button class="clear" id="clear" type="button">Clear sample responses</button>
+  </main>
+
+  <dialog id="access-dialog" aria-labelledby="access-heading">
+    <form id="access-form">
+      <h2 id="access-heading">Parent access</h2>
+      <label for="access-password">Password</label>
+      <input id="access-password" type="password" autocomplete="current-password" required>
+      <p id="access-error" role="alert" hidden>Password not accepted.</p>
+      <div class="answer-actions">
+        <button type="submit">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="section-tasks.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="question-controls.js"></script>
+  <script src="answer-checker.js"></script>
+  <script src="access-control.js"></script>
+  <script>
+    "use strict";
+
+    const profileId = new URLSearchParams(location.search).get("profile") === "laila" ? "laila" : "moustafa";
+    const profile = MathFoundationProfiles.getProfile(profileId);
+    const session = profile.sessions[0];
+    const questions = [...session.core, ...session.additional, ...session.fastFacts];
+    const storageKey = `math-foundations-sample-v9-${profileId}`;
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{"responses":{},"statuses":{},"showNotSure":false}');
+    saved.responses ||= {};
+    saved.statuses ||= {};
+    saved.showNotSure = saved.showNotSure === true;
+    const list = document.querySelector("#questions");
+    const saveStatus = document.querySelector("#save-status");
+    const dialog = document.querySelector("#access-dialog");
+    let pendingQuestionId = null;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function save() {
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+      saveStatus.textContent = "Response saved.";
+    }
+
+    function answerLabel(question) {
+      return question.manual ? "Response notes" : question.answerType === "multipart" ? "Your two values, separated by a comma" : "Your answer";
+    }
+
+    function visualHTML(question) {
+      const visual = question.visual;
+      if (!visual) return "";
+      if (visual.type === "modelSvg") return `<figure class="math-model" role="img" aria-label="${escapeHTML(visual.alt)}">${visual.svg}</figure>`;
+      if (visual.type === "clock") {
+        const minuteAngle = visual.minute * 6;
+        const hourAngle = (visual.hour % 12) * 30 + visual.minute / 2;
+        return `<figure aria-label="Analog clock showing ${visual.hour}:${String(visual.minute).padStart(2, "0")}"><svg viewBox="0 0 120 120" width="180" role="img"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="3"/><line x1="60" y1="60" x2="60" y2="28" stroke="currentColor" stroke-width="3" transform="rotate(${minuteAngle} 60 60)"/><line x1="60" y1="60" x2="60" y2="38" stroke="currentColor" stroke-width="5" transform="rotate(${hourAngle} 60 60)"/></svg></figure>`;
+      }
+      if (visual.type === "bar") return `<figure aria-label="${visual.values.map(([label, value]) => `${label}: ${value}`).join(", ")}">${visual.values.map(([label, value]) => `<p>${escapeHTML(label)}: ${value}</p>`).join("")}</figure>`;
+      if (visual.type === "shape") return `<p role="img" aria-label="${escapeHTML(visual.shape)}">Shape: ${escapeHTML(visual.shape)}</p>`;
+      if (visual.type === "angle") return `<p role="img" aria-label="Right angle split into ${visual.part} degrees and an unknown angle">Right angle: ${visual.part}° + ? = 90°</p>`;
+      if (visual.type === "ruler") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Ruler: ${visual.objectStart} ${visual.unit} to ${visual.objectEnd} ${visual.unit}</p>`;
+      if (visual.type === "array") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Array: ${visual.rows} rows × ${visual.columns} columns</p>`;
+      if (visual.type === "fractionBar") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Fraction bar: ${visual.shaded} of ${visual.parts} ${visual.unequal ? "unequal" : "equal"} parts shaded</p>`;
+      if (visual.type === "numberLine") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Number line: ${visual.min} to ${visual.max}</p>`;
+      if (visual.type === "rectangles") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">${visual.shapes.map(shape => `${shape.label}: ${shape.length} × ${shape.width}`).join("; ")}</p>`;
+      if (visual.type === "coordinate") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Coordinate grid: A at (${visual.x}, ${visual.y})</p>`;
+      if (visual.type === "prism") return `<p role="img" aria-label="${escapeHTML(visual.alt)}">Prism: ${visual.length} × ${visual.width} × ${visual.height ?? "?"}</p>`;
+      return "";
+    }
+
+    function questionHTML(question) {
+      const response = saved.responses[question.id] || "";
+      const status = saved.statuses[question.id];
+      return `<article data-question-id="${question.id}">
+        <div class="meta">
+          <span>${question.id}</span>
+          <span>${question.gradeLabel}</span>
+          <span>${escapeHTML(question.focusArea)}</span>
+        </div>
+        <h3>${escapeHTML(question.prompt)}</h3>
+        ${visualHTML(question)}
+        <form>
+          ${question.choices ? "" : `<label for="answer-${question.id}">${answerLabel(question)}</label>`}
+          ${question.manual
+            ? `<textarea id="answer-${question.id}">${escapeHTML(response)}</textarea>`
+            : question.choices ? MathQuestionControls.choices(question, response)
+            : `<input id="answer-${question.id}" value="${escapeHTML(response)}" autocomplete="off">`}
+          <p class="sample-error" role="alert" hidden></p>
+          <div class="answer-actions">
+            <button type="submit">${question.manual ? "Save response notes" : "Submit answer"}</button>
+            ${!question.manual && saved.showNotSure ? `<button type="button" data-not-sure>Not sure</button>` : ""}
+            <button type="button" data-hint>Show hint</button>
+          </div>
+        </form>
+        <div class="hint" hidden><strong>Hint:</strong> ${escapeHTML(question.hint)}</div>
+        <div class="result">${status ? feedbackHTML(question, status) : ""}</div>
+      </article>`;
+    }
+
+    function feedbackHTML(question, status) {
+      if (question.manual) return `<p class="feedback">The response notes are saved. A parent must review this work.</p>`;
+      if (status === "not-sure") return `<p class="feedback not-sure">Not sure.</p>`;
+      const text = status === "correct" ? "Correct." : "Incorrect.";
+      return `<p class="feedback ${status}">${text}</p><button type="button" data-solution>Show worked solution</button>`;
+    }
+
+    function render() {
+      list.innerHTML = questions.map(questionHTML).join("");
+      document.querySelector("#not-sure-setting").checked = saved.showNotSure;
+      const unlocked = MathParentAccess.isUnlocked(sessionStorage);
+      document.querySelector("#lock-parent").hidden = !unlocked;
+    }
+
+    list.addEventListener("click", event => {
+      const article = event.target.closest("article");
+      if (!article) return;
+      if (event.target.matches("[data-hint]")) article.querySelector(".hint").hidden = false;
+      if (event.target.matches("[data-not-sure]")) {
+        saved.statuses[article.dataset.questionId] = "not-sure";
+        save();
+        render();
+      }
+      if (event.target.matches("[data-solution]")) {
+        const question = questions.find(item => item.id === article.dataset.questionId);
+        if (!MathParentAccess.isUnlocked(sessionStorage)) {
+          pendingQuestionId = question.id;
+          dialog.showModal();
+          return;
+        }
+        article.querySelector(".result").insertAdjacentHTML("beforeend", `<p class="solution"><strong>Worked solution:</strong> ${escapeHTML(question.solution)}</p>`);
+      }
+    });
+
+    list.addEventListener("submit", event => {
+      event.preventDefault();
+      const article = event.target.closest("article");
+      const question = questions.find(item => item.id === article.dataset.questionId);
+      const response = MathQuestionControls.read(event.target, question);
+      if (!response) {
+        const error = event.target.querySelector(".sample-error");
+        error.hidden = false;
+        error.textContent = question.choices ? "Select an answer first." : "Enter an answer first.";
+        return;
+      }
+      saved.responses[question.id] = response;
+      saved.statuses[question.id] = question.manual ? "manual" : MathAnswerChecker.checkAnswer(question, response) ? "correct" : "incorrect";
+      save();
+      render();
+    });
+    list.addEventListener("input", event => {
+      const article = event.target.closest("article");
+      if (!article) return;
+      const question = questions.find(item => item.id === article.dataset.questionId);
+      saved.responses[question.id] = MathQuestionControls.read(event.target.closest("form"), question);
+      save();
+    });
+
+    document.querySelector("#parent-settings").addEventListener("click", () => {
+      if (MathParentAccess.isUnlocked(sessionStorage)) {
+        document.querySelector("#not-sure-setting-wrap").hidden = false;
+        document.querySelector("#lock-parent").hidden = false;
+        return;
+      }
+      pendingQuestionId = null;
+      dialog.showModal();
+    });
+
+    document.querySelector("#not-sure-setting").addEventListener("change", event => {
+      saved.showNotSure = event.target.checked;
+      save();
+      render();
+      document.querySelector("#not-sure-setting-wrap").hidden = false;
+    });
+
+    document.querySelector("#lock-parent").addEventListener("click", () => {
+      MathParentAccess.lock(sessionStorage);
+      document.querySelector("#not-sure-setting-wrap").hidden = true;
+      render();
+    });
+
+    document.querySelector("#access-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const password = document.querySelector("#access-password");
+      if (!MathParentAccess.unlock(sessionStorage, password.value)) {
+        document.querySelector("#access-error").hidden = false;
+        password.select();
+        return;
+      }
+      dialog.close();
+      document.querySelector("#not-sure-setting-wrap").hidden = false;
+      render();
+      if (pendingQuestionId) {
+        const article = document.querySelector(`[data-question-id="${pendingQuestionId}"]`);
+        const question = questions.find(item => item.id === pendingQuestionId);
+        article.querySelector(".result").insertAdjacentHTML("beforeend", `<p class="solution"><strong>Worked solution:</strong> ${escapeHTML(question.solution)}</p>`);
+      }
+      pendingQuestionId = null;
+    });
+
+    dialog.addEventListener("close", () => {
+      document.querySelector("#access-password").value = "";
+      document.querySelector("#access-error").hidden = true;
+    });
+
+    document.querySelector("#clear").addEventListener("click", () => {
+      if (!window.confirm("Clear all sample responses?")) return;
+      saved.responses = {};
+      saved.statuses = {};
+      save();
+      render();
+    });
+
+    const limit = 30 * 60;
+    let elapsed = 0;
+    let timer = null;
+    const time = document.querySelector("#time");
+    const toggle = document.querySelector("#timer-toggle");
+
+    function showTime() {
+      const remaining = Math.max(0, limit - elapsed);
+      time.textContent = `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`;
+    }
+
+    toggle.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        toggle.textContent = "Start";
+        return;
+      }
+      timer = setInterval(() => {
+        elapsed += 1;
+        showTime();
+        if (elapsed >= limit) {
+          clearInterval(timer);
+          timer = null;
+          toggle.textContent = "Limit reached";
+          saveStatus.textContent = "The timer stopped at 0:00. Work stays on the page.";
+        }
+      }, 1000);
+      toggle.textContent = "Pause";
+    });
+
+    document.querySelector("#timer-reset").addEventListener("click", () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+      elapsed = 0;
+      toggle.textContent = "Start";
+      showTime();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+@page { size: Letter; margin: .45in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; color: #17324d; background: #fff; font-family: "Trebuchet MS", Arial, sans-serif; }
+.print-page {
+  position: relative;
+  width: 7.6in;
+  height: 10.1in;
+  overflow: hidden;
+  break-after: page;
+  padding: .18in .22in .22in .45in;
+  background: linear-gradient(90deg, transparent .22in, rgba(163,58,43,.24) .225in, transparent .235in);
+}
+.print-page:last-child { break-after: auto; }
+.cover { display: grid; place-content: center; text-align: center; background: #f6f0df; }
+.cover h1 { max-width: 9em; margin: 0 auto .2in; font: 700 38pt/1 Georgia, serif; }
+.cover h2 { margin: 0; color: #a33a2b; font-size: 15pt; letter-spacing: .08em; text-transform: uppercase; }
+.cover p { max-width: 5.5in; margin: .35in auto 0; font-size: 11pt; line-height: 1.5; }
+.page-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #17324d; }
+.page-head h1 { margin: 0 0 .08in; font: 700 18pt/1.1 Georgia, serif; }
+.page-head p { margin: 0; color: #a33a2b; font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.question { break-inside: avoid; padding: .13in 0 .08in; border-bottom: 1px solid #b8cdd0; }
+.question.standard-task { min-height: 4.45in; }
+.question.reasoning { min-height: 4.45in; }
+.question.fact { min-height: 2.18in; }
+.question:last-child { border-bottom: 0; }
+.question header { display: flex; justify-content: space-between; gap: .2in; margin-bottom: .05in; }
+.question-id { color: #155878; font-size: 8.5pt; font-weight: 800; letter-spacing: .06em; }
+.standard { font-size: 7.5pt; font-weight: 700; }
+.prompt { margin: 0; font: 700 11pt/1.28 Georgia, serif; }
+.space-label { margin: .12in 0 0; color: #546866; font-size: 8pt; font-weight: 700; }
+.workspace-lines { height: 3.2in; margin-top: .08in; background: repeating-linear-gradient(0deg, transparent 0 .3in, #c9d8da .305in); }
+.fact .workspace-lines { height: 1.15in; }
+.reasoning .workspace-lines { height: 3.25in; }
+.manual { min-height: 9.15in; }
+.manual .workspace-lines { height: 7.55in; }
+.manual:has(.math-visual.wide-visual) .workspace-lines { height: 4.65in; }
+.key-block { margin-top: .08in; padding: .08in .1in; background: rgba(246,240,223,.78); }
+.key-block p { margin: 0 0 .04in; font-size: 9.5pt; line-height: 1.25; }
+.key-block p:last-child { margin-bottom: 0; }
+.rubric { padding-left: .18in; }
+.rubric li { margin: .02in 0; font-size: 9pt; }
+.page-foot { position: absolute; right: .22in; bottom: .1in; color: #546866; font-size: 7pt; }
+.standards-page ul { padding-left: .2in; }
+.standards-page li { break-inside: avoid; margin-bottom: .1in; font-size: 8.5pt; line-height: 1.3; }
+.print-weeks { margin-top: .18in; }
+.print-weeks div { min-height: .55in; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 .08in; border-bottom: 1px solid #b8cdd0; }
+.print-weeks strong { font: 700 13pt Georgia, serif; }
+.print-weeks span { color: #546866; font-size: 10pt; }
+.repair-direction { padding: .12in; background: #f6f0df; font-size: 9pt; }
+
+body[data-edition="parent"] .print-page { padding-left: .28in; background: #fff; }
+body[data-edition="parent"] .question { min-height: 2.2in; padding-block: .1in; }
+body[data-edition="parent"] .prompt { font-size: 10.5pt; }
+.math-visual { width: 1.65in; margin: .08in 0; padding: .04in; border: 1px solid #b8cdd0; }
+.math-visual svg { display: block; width: 1.15in; margin: auto; fill: none; stroke: #17324d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.math-visual svg .hour-hand { stroke-width: 5; }
+.math-visual svg text { fill: #17324d; stroke: none; font: 700 16px Arial, sans-serif; }
+.math-visual.wide-visual { width: 3.7in; }
+.math-visual.wide-visual svg { width: 3.4in; }
+.print-choices { margin: .06in 0; }
+.print-choices p { margin: .035in 0; font-size: 10pt; line-height: 1.3; }
+.choice-marker { display: inline-block; width: .14in; }
+.math-visual svg .visual-fill { fill: #9fc7d8; }
+.math-visual svg .visual-red { fill: #e5a89d; }
+.math-visual svg .visual-accent { stroke: #a33a2b; stroke-width: 7; }
+.math-visual svg .visual-grid { stroke: #c8d6d8; stroke-width: 1; }
+.bar-visual { width: 2.8in; }
+.bar-visual div { display: grid; grid-template-columns: .65in 1fr .25in; align-items: center; gap: .08in; margin: .03in 0; font-size: 8pt; }
+.bar-visual i { display: block; width: var(--bar); min-width: .08in; height: .16in; background: #246b8f; }
+
+.weekly-packet .question.standard-task, .weekly-packet .question.reasoning { min-height: 2.12in; padding: .07in 0 .05in; }
+.weekly-packet .question.fact { min-height: .94in; padding: .045in 0; }
+.weekly-packet .workspace-lines, .weekly-packet .reasoning .workspace-lines { height: 1.1in; }
+.weekly-packet .question:has(.math-visual):not(.manual) .workspace-lines { height: .65in; }
+.weekly-packet .fact .workspace-lines { height: .45in; margin-top: .02in; }
+.weekly-packet .fact .space-label { margin-top: .02in; }
+.weekly-packet .manual { min-height: 9in; }
+.weekly-packet .manual .workspace-lines { height: 7.25in; }
+.weekly-packet .manual:has(.math-visual.wide-visual) .workspace-lines { height: 4.6in; }
+.weekly-packet .math-visual { margin: .04in 0; }
+.weekly-packet .repair-direction { margin: .04in 0; padding: .04in .06in; }
+body[data-edition="parent"].weekly-packet .question { min-height: 1.65in; padding: .02in 0; }
+body[data-edition="parent"].weekly-packet .key-block p { margin-bottom: .02in; font-size: 8.7pt; line-height: 1.2; }
+
+@media screen {
+  body { background: #14211f; }
+  .print-page { max-width: 8.5in; margin: .3in auto; box-shadow: 0 12px 32px rgba(0,0,0,.3); background-color: #fff; }
+}

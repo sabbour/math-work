@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adaptive browser checks</title>
+</head>
+<body>
+  <p id="result">Running adaptive browser checks.</p>
+  <iframe id="app" title="Adaptive check on a small screen" style="width:375px;height:1050px;border:0"></iframe>
+  <script>
+    (async function () {
+      const frame = document.getElementById("app");
+      const output = document.getElementById("result");
+      const keys = [];
+      for (const grade of [1, 2, 3, 4, 5]) {
+        for (const part of ["current", "history", "units"]) keys.push(`math-adaptive-v2-grade${grade}-${part}`);
+      }
+      const legacyKeys = ["math-adaptive-v1-laila-history", "math-adaptive-v2-laila-history",
+        "math-adaptive-v1-moustafa-history", "math-adaptive-v2-moustafa-history"];
+      keys.push(...legacyKeys, "math-profiles-v1");
+      const backup = keys.map(key => [key, localStorage.getItem(key)]);
+      const created = [];
+      const restore = (storage, key, value) => value === null ? storage.removeItem(key) : storage.setItem(key, value);
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const load = () => new Promise(resolve => {
+        frame.onload = resolve;
+        frame.src = `../adaptive.html?browser-check=${Date.now()}`;
+      });
+      let profileId = null;
+      const enter = doc => doc.querySelector(`[data-profile="${profileId}"]`).click();
+      try {
+        for (const key of legacyKeys) localStorage.removeItem(key);
+        localStorage.removeItem("math-profiles-v1");
+        const earlier = text => [{ summary: { finishedAt: Date.now(), estimate: { text }, correct: 0, total: 1, path: [], domains: [] }, answers: [] }];
+        localStorage.setItem("math-adaptive-v2-laila-history", JSON.stringify(earlier("Earlier Grade 1")));
+        localStorage.setItem("math-adaptive-v1-moustafa-history", JSON.stringify(earlier("Earlier Grade 5")));
+        for (const grade of [1, 2, 3, 4, 5]) {
+          localStorage.setItem(`math-adaptive-v2-grade${grade}-history`, JSON.stringify(earlier(`Earlier saved Grade ${grade}`)));
+        }
+        await load();
+        assert(!frame.contentDocument.getElementById("profile-screen").hidden, "The page opens on the profile list.");
+        assert(frame.contentDocument.querySelector('[data-profile=""]'), "Results saved before profiles stay available.");
+        assert(frame.contentDocument.getElementById("parent-area").getClientRects().length === 0, "Saved results stay hidden before a new check.");
+        assert(frame.contentDocument.getElementById("parent-results").childElementCount === 0, "Earlier results are not rendered.");
+
+        for (const name of ["Test learner", "Second learner"]) {
+          frame.contentDocument.getElementById("profile-name").value = name;
+          frame.contentDocument.getElementById("profile-form").requestSubmit();
+          assert(!frame.contentDocument.getElementById("start-screen").hidden, "Adding a profile opens the grade picker.");
+          assert(frame.contentDocument.getElementById("learner-name").textContent === name, "The header shows the profile name.");
+          created.push(JSON.parse(localStorage.getItem("math-profiles-v1"))[0].id);
+          frame.contentDocument.getElementById("switch-profile").click();
+        }
+        profileId = created[0];
+        await load();
+        const remembered = [...frame.contentDocument.querySelectorAll("[data-profile]:not([data-profile=''])")];
+        assert(remembered.length === 2, "This browser remembers both profiles after a reload.");
+        enter(frame.contentDocument);
+        assert(!frame.contentDocument.getElementById("start-screen").hidden, "One click opens a remembered profile.");
+
+        for (const grade of [1, 2, 3, 4, 5]) {
+          localStorage.removeItem(`math-adaptive-v2-p${profileId}-grade${grade}-current`);
+          await load();
+          let doc = frame.contentDocument;
+          const get = id => doc.getElementById(id);
+          enter(doc);
+          doc.querySelector(`[data-grade="${grade}"]`).click();
+          get("unit-picker").open = true;
+          get("units-none").click();
+          assert(get("begin-button").disabled, "An empty unit choice blocks Start.");
+          const unit = doc.querySelector(`#unit-list input[value^="G${grade}"]`);
+          unit.checked = true;
+          unit.dispatchEvent(new frame.contentWindow.Event("change", { bubbles: true }));
+          const unitId = unit.value;
+          get("begin-button").click();
+          assert(!get("question-screen").hidden, "Start opens a scored question, not practice.");
+          assert(get("parent-area").hidden, "Detailed results stay hidden during the check.");
+          const currentKey = `math-adaptive-v2-p${profileId}-grade${grade}-current`;
+          let state = JSON.parse(localStorage.getItem(currentKey));
+          assert(state.answers.length === 0 && state.units.length === 1 && state.units[0] === unitId, "The check uses the selected unit.");
+          const original = state.current.question.prompt;
+          const prompts = new Set();
+          for (let index = 0; index < 30 && !get("question-screen").hidden; index++) {
+            state = JSON.parse(localStorage.getItem(currentKey));
+            const question = state.current.question;
+            const fingerprint = `${question.prompt}|${question.visual?.alt || ""}`;
+            assert(!prompts.has(fingerprint), "Questions do not repeat.");
+            prompts.add(fingerprint);
+            let values = Array.isArray(question.answer) ? question.answer.map(String) : [String(question.answer)];
+            if (question.choices) {
+              if (index === 1) {
+                const wrong = question.choices.find(choice => !values.includes(String(choice.value)));
+                values = wrong ? [String(wrong.value)] : values.slice(0, -1);
+              }
+              doc.querySelectorAll("#answer-area input").forEach(input => { input.checked = values.includes(input.value); });
+              doc.querySelector("#answer-area input").dispatchEvent(new frame.contentWindow.Event("change", { bubbles: true }));
+            } else {
+              get("typed-answer").value = index === 1 ? "999999999" : question.answer && typeof question.answer === "object"
+                ? `${question.answer.value} ${question.answer.unit}` : values.join(", ");
+              get("typed-answer").dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
+            }
+            assert(!get("next-button").disabled, "An answer enables Next.");
+            const answer = JSON.parse(localStorage.getItem(currentKey)).draft;
+            assert(frame.contentWindow.MathAnswerChecker.checkAnswer(question, answer) === (index !== 1), "Only the second answer is incorrect.");
+            if (index === 0) {
+              const draft = JSON.parse(localStorage.getItem(currentKey)).draft;
+              get("pause-button").click();
+              assert(!get("pause-screen").hidden, "Pause shows saved state.");
+              await load();
+              doc = frame.contentDocument;
+              enter(doc);
+              doc.querySelector(`[data-grade="${grade}"]`).click();
+              assert(!get("resume-button").hidden, "Continue is visible after pausing the first question.");
+              get("resume-button").click();
+              const resumed = JSON.parse(localStorage.getItem(currentKey));
+              assert(resumed.current.question.prompt === original && resumed.draft === draft, "Reload preserves the exact question and draft.");
+              assert(!get("next-button").disabled, "The resumed answer remains ready to submit.");
+            }
+            get("next-button").click();
+          }
+          assert(!get("done-screen").hidden, "The final screen opens.");
+          assert(!get("parent-area").hidden, "Detailed results are available after the check.");
+          assert(get("done-summary").textContent.includes("Practice difficulty"), "Results appear without a parent password.");
+          assert(localStorage.getItem(currentKey) === null, "The finished check clears its paused state.");
+          const result = JSON.parse(localStorage.getItem(`math-adaptive-v2-p${profileId}-grade${grade}-history`))[0];
+          assert(result.summary.total >= 25 && result.summary.total <= 30, "The check has 25 to 30 scored answers.");
+          assert(result.summary.correct === result.summary.total - 1, "Results include the one incorrect answer.");
+          assert(result.answers.every(answer => answer.question), "Saved results keep the questions.");
+          get("parent-area").open = true;
+          const sections = doc.querySelectorAll("#parent-results section");
+          assert(sections.length === 1 && sections[0].querySelector("h2").textContent === `Grade ${grade}`, "Details show only the just-finished grade.");
+          assert(!get("parent-results").textContent.includes("Earlier"), "Details exclude old checks, including the same grade.");
+          assert(!get("parent-results").hidden && get("parent-results").getClientRects().length > 0, "Details open without unlocking.");
+          assert(!get("parent-password") && !get("lock-button"), "There are no password or lock controls.");
+          const reviews = [...doc.querySelectorAll(".answer-review > li")];
+          assert(reviews.length === result.summary.total, "Every question appears, including correct answers.");
+          reviews.forEach((review, index) => {
+            const answer = result.answers[index];
+            const number = review.querySelector(".q-number");
+            const mark = review.querySelector(".q-mark");
+            const status = answer.correct ? "Correct" : "Incorrect";
+            assert(review.querySelector(".q-index").textContent === String(index + 1), "Question numbers keep their original order.");
+            assert(number.classList.contains(answer.correct ? "correct" : "incorrect"), "Each number has the correct mark.");
+            assert(review.querySelector(".visually-hidden").textContent === `Question ${index + 1}: ${status}.`, "Each answer has an accessible result.");
+            assert(review.querySelector(".q-prompt").textContent === answer.question.prompt, "Details show the questions just answered.");
+            const numeral = review.querySelector(".q-index").getBoundingClientRect();
+            const bounds = mark.getBoundingClientRect();
+            assert(bounds.left <= numeral.left && bounds.right >= numeral.right && bounds.top <= numeral.top && bounds.bottom >= numeral.bottom, "Marks sit over the question numbers.");
+            const stroke = frame.contentWindow.getComputedStyle(mark).stroke;
+            assert(stroke === (answer.correct ? "rgb(29, 107, 58)" : "rgb(181, 47, 53)"), "Correct marks are green and incorrect marks are red.");
+          });
+          assert(reviews[0].querySelector("path").getAttribute("d") !== reviews[1].querySelector("path").getAttribute("d"), "The check and circle have different shapes.");
+          assert(doc.documentElement.scrollWidth <= frame.clientWidth, "The small-screen results have no horizontal overflow.");
+          get("new-check-button").click();
+          assert(get("parent-area").hidden, "Returning to the grade picker hides the results again.");
+          assert(get("parent-results").childElementCount === 0, "Returning to start removes the finished details.");
+        }
+        await load();
+        const secondKey = `math-adaptive-v2-p${created[1]}-grade1-current`;
+        localStorage.setItem(secondKey, JSON.stringify({ answers: [] }));
+        frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`).click();
+        frame.contentDocument.querySelector('[data-grade="1"]').click();
+        assert(frame.contentDocument.getElementById("resume-button").hidden, "The second profile does not inherit the first profile's check.");
+        frame.contentDocument.getElementById("switch-profile").click();
+        frame.contentWindow.confirm = () => false;
+        frame.contentDocument.querySelector(`[data-remove="${created[1]}"]`).click();
+        assert(localStorage.getItem(secondKey) !== null, "Cancelling removal preserves saved checks.");
+        frame.contentWindow.confirm = () => true;
+        frame.contentDocument.querySelector(`[data-remove="${created[1]}"]`).click();
+        assert(!frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`), "Removal clears the profile from the list.");
+        assert(localStorage.getItem(secondKey) === null, "Removal clears only that profile's saved checks.");
+        assert(frame.contentDocument.querySelector(`[data-profile="${profileId}"]`), "Removal preserves the other profile.");
+        assert(localStorage.getItem(`math-adaptive-v2-p${profileId}-grade1-history`) !== null, "Removal preserves another profile's results.");
+        assert(localStorage.getItem("math-adaptive-v2-laila-history") !== null, "Removal preserves earlier results.");
+        await load();
+        assert(!frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`), "The removed profile stays removed after reload.");
+        output.textContent = "Adaptive browser checks passed: remembered profiles, removal, units, answers, pause, reload, results, and small-screen layout.";
+        output.dataset.result = "passed";
+      } catch (error) {
+        output.textContent = error.stack || String(error);
+        output.dataset.result = "failed";
+      } finally {
+        for (let index = localStorage.length - 1; index >= 0; index--) {
+          const key = localStorage.key(index);
+          if (created.some(id => key.startsWith(`math-adaptive-v2-p${id}-`))) localStorage.removeItem(key);
+        }
+        for (const [key, value] of backup) restore(localStorage, key, value);
+      }
+    })();
+  </script>
+</body>
+</html>

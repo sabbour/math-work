@@ -1,0 +1,482 @@
+(function () {
+  "use strict";
+
+  const engine = window.MathAdaptive;
+  const checker = window.MathAnswerChecker;
+  const catalog = window.MathFoundationProfiles;
+  const tasks = window.MathSectionTasks;
+  const profiles = window.MathProfiles;
+  // Results saved before the grade picker belong to these grades.
+  const LEGACY = { 1: "laila", 5: "moustafa" };
+  const $ = id => document.getElementById(id);
+  const screens = ["profile-screen", "start-screen", "intro-screen", "question-screen", "pause-screen", "done-screen"];
+  const banks = {};
+  // null: no profile chosen. { id: null }: answers saved on this browser before profiles existed.
+  let owner = null;
+  let grade = null;
+  let state = null;
+  let current = null;
+  let response = "";
+  let completed = null;
+
+  const key = (version, owner, part) => `math-adaptive-v${version}-${owner}-${part}`;
+  const profilePrefix = id => `math-adaptive-v2-p${id}-`;
+  const gradeKey = (g, part) => owner && owner.id ? `${profilePrefix(owner.id)}grade${g}-${part}` : key(2, `grade${g}`, part);
+
+  function bank(g, units) {
+    const id = `${g}|${(units || []).join(",")}`;
+    if (!banks[id]) banks[id] = engine.createBank(g, tasks, catalog.makeFastFact, units);
+    return banks[id];
+  }
+
+  function allUnits(g) {
+    return engine.gradeUnits(g, tasks);
+  }
+
+  function savedUnits(g) {
+    const ids = allUnits(g).map(engine.unitId);
+    const saved = load(gradeKey(g, "units"), null);
+    return Array.isArray(saved) ? saved.filter(id => ids.includes(id)) : ids;
+  }
+
+  function selectedUnits() {
+    return [...$("unit-list").querySelectorAll("input:checked")].map(input => input.value);
+  }
+
+  function unitsChanged() {
+    const chosen = selectedUnits();
+    const total = allUnits(grade).length;
+    if (!$("units-all").hidden) localStorage.setItem(gradeKey(grade, "units"), JSON.stringify(chosen));
+    $("unit-count").textContent = chosen.length === total ? `all ${total}` : `${chosen.length} of ${total}`;
+    $("unit-message").textContent = chosen.length ? "" : "Choose at least one unit.";
+    $("begin-button").disabled = !chosen.length;
+  }
+
+  function renderUnits(g, paused) {
+    const chosen = paused ? (paused.units || allUnits(g).map(engine.unitId)) : savedUnits(g);
+    const grades = [...new Set(allUnits(g).map(unit => unit.grade))];
+    $("unit-list").innerHTML = grades.map(unitGrade => `<fieldset><legend>Grade ${unitGrade}</legend>${allUnits(g)
+      .filter(unit => unit.grade === unitGrade)
+      .map(unit => `<label><input type="checkbox" value="${engine.unitId(unit)}"${chosen.includes(engine.unitId(unit)) ? " checked" : ""}${paused ? " disabled" : ""}> Unit ${unit.unit}: ${escapeHtml(unit.title)}</label>`)
+      .join("")}</fieldset>`).join("");
+    $("unit-picker").open = false;
+    $("units-all").hidden = $("units-none").hidden = Boolean(paused);
+    unitsChanged();
+  }
+
+  function load(name, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(name));
+      return value === null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function savedCheck(g) {
+    const saved = load(gradeKey(g, "current"), null);
+    return saved && !saved.finished && saved.answers ? saved : null;
+  }
+
+  function history(g) {
+    const legacy = LEGACY[g] && !(owner && owner.id) ? load(key(2, LEGACY[g], "history"), []).concat(load(key(1, LEGACY[g], "history"), [])) : [];
+    return load(gradeKey(g, "history"), []).concat(legacy);
+  }
+
+  function save() {
+    if (state) localStorage.setItem(gradeKey(state.grade, "current"), JSON.stringify(state));
+  }
+
+  function clearCheck(g) {
+    localStorage.removeItem(gradeKey(g, "current"));
+  }
+
+  function show(id) {
+    for (const screen of screens) $(screen).hidden = screen !== id;
+    const testing = id === "question-screen";
+    $("progress-area").hidden = !testing && id !== "pause-screen";
+    $("pause-button").hidden = !testing;
+    $("parent-area").hidden = id !== "done-screen";
+    $("switch-profile").hidden = !owner || !["start-screen", "intro-screen", "done-screen"].includes(id);
+    if (id === "start-screen" || id === "profile-screen") {
+      completed = null;
+      $("parent-area").open = false;
+      $("parent-results").replaceChildren();
+    }
+    const who = owner ? (owner.id ? owner.name : "Earlier results") : "";
+    const level = grade && !["start-screen", "profile-screen"].includes(id) ? `Grade ${grade}` : "";
+    $("learner-name").textContent = id === "profile-screen" ? "" : [who, level].filter(Boolean).join(" · ");
+    const heading = $(id).querySelector("h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function refreshStart() {
+    for (const g of engine.GRADES) {
+      const saved = savedCheck(g);
+      const past = history(g)[0];
+      $("learner-list").querySelector(`[data-status="${g}"]`).textContent = saved && (saved.answers.length || saved.current)
+        ? `Paused at question ${saved.answers.length + 1} of ${saved.length}`
+        : past ? `Last check ${new Date(past.summary.finishedAt).toLocaleDateString()}` : "Ready to start";
+    }
+    renderParent();
+  }
+
+  function pickGrade(g) {
+    grade = g;
+    const saved = savedCheck(g);
+    const paused = Boolean(saved && (saved.answers.length || saved.current));
+    $("intro-name").textContent = g;
+    $("begin-button").hidden = paused;
+    $("resume-button").hidden = !paused;
+    $("restart-button").hidden = !paused;
+    renderUnits(g, paused ? saved : null);
+    show("intro-screen");
+  }
+
+  function startCheck() {
+    clearCheck(grade);
+    const b = bank(grade, selectedUnits());
+    state = engine.startState(b);
+    state.units = b.units;
+    nextQuestion();
+  }
+
+  function restart() {
+    const saved = savedCheck(grade);
+    if (saved && !window.confirm(`Start over? The ${saved.answers.length} answers in the paused check will be removed.`)) return;
+    renderUnits(grade, null);
+    $("begin-button").hidden = false;
+    $("resume-button").hidden = true;
+    $("restart-button").hidden = true;
+    $("unit-picker").open = true;
+  }
+
+  function resume() {
+    state = savedCheck(grade);
+    if (state) nextQuestion();
+  }
+
+  function nextQuestion() {
+    engine.restoreState(state, bank(state.grade, state.units));
+    current = state.current;
+    for (let tries = 0; !current && tries < 5; tries++) current = engine.pickNext(state, bank(state.grade, state.units));
+    if (!current) {
+      save();
+      $("pause-title").textContent = "Something went wrong";
+      $("pause-text").textContent = "The next question could not be made. Your answers are saved. Press Continue to try again.";
+      show("pause-screen");
+      return;
+    }
+    state.current = current;
+    save();
+    renderQuestion();
+  }
+
+  function renderProgress() {
+    $("progress-text").textContent = `Question ${state.answers.length + 1} of ${state.length}`;
+    $("progress-bar").setAttribute("aria-valuenow", String(state.answers.length));
+    $("progress-bar").setAttribute("aria-valuemax", String(state.length));
+    $("progress-fill").style.transform = `scaleX(${state.answers.length / state.length})`;
+  }
+
+  function inputHint(question) {
+    if (question.answerType === "fraction") return "Type a fraction, like 3/4.";
+    if (question.answerType === "multipart") return "Type each answer. Put a comma between them.";
+    if (question.answerType === "decimal") return "Type a number. You can use a decimal point.";
+    if (question.answerType === "integer") return "Type a number.";
+    return "Type your answer.";
+  }
+
+  function setResponse(value) {
+    response = value;
+    $("next-button").disabled = !response.trim();
+    if (state) {
+      state.draft = response;
+      save();
+    }
+  }
+
+  function renderQuestion() {
+    const question = current.question;
+    const draft = state && state.draft ? state.draft : "";
+    response = draft;
+    renderProgress();
+    $("question-prompt").textContent = question.prompt;
+    $("question-visual").innerHTML = question.visual && question.visual.svg
+      ? `<figure class="visual" role="img" aria-label="${escapeHtml(question.visual.alt || "Math picture")}">${question.visual.svg}</figure>`
+      : "";
+    const area = $("answer-area");
+    area.innerHTML = "";
+    if (question.choices) {
+      const multiple = question.choiceMode === "multiple";
+      const picked = draft.split(",");
+      const group = document.createElement("fieldset");
+      group.className = "choices";
+      group.innerHTML = `<legend class="choice-help">${multiple ? "Choose all that are correct." : "Choose one answer."}</legend>`;
+      for (const choice of question.choices) {
+        const label = document.createElement("label");
+        label.className = "choice";
+        label.innerHTML = `<input type="${multiple ? "checkbox" : "radio"}" name="answer" value="${escapeHtml(choice.value)}"><span class="bubble" aria-hidden="true"></span><span class="choice-text"></span>`;
+        label.querySelector(".choice-text").textContent = choice.label;
+        label.querySelector("input").checked = picked.includes(String(choice.value));
+        group.append(label);
+      }
+      group.addEventListener("change", () => setResponse([...group.querySelectorAll("input:checked")].map(input => input.value).join(",")));
+      area.append(group);
+    } else {
+      area.innerHTML = `<label class="typed-label" for="typed-answer">Your answer</label>
+        <input id="typed-answer" class="typed" type="text" autocomplete="off" spellcheck="false" inputmode="${question.answerType === "integer" ? "numeric" : "text"}" aria-describedby="typed-help">
+        <p id="typed-help" class="choice-help">${inputHint(question)}</p>`;
+      const input = $("typed-answer");
+      input.value = draft;
+      input.addEventListener("input", () => setResponse(input.value));
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && response.trim()) submit();
+      });
+    }
+    $("next-button").disabled = !response.trim();
+    show("question-screen");
+    const input = $("typed-answer");
+    if (input) input.focus();
+  }
+
+  function submit() {
+    if (!current || !response.trim()) return;
+    const correct = checker.checkAnswer(current.question, response) === true;
+    delete state.draft;
+    engine.recordAnswer(state, current, response, correct, bank(state.grade, state.units));
+    if (state.finished) finish();
+    else nextQuestion();
+  }
+
+  function finish() {
+    state.finished = true;
+    state.finishedAt = Date.now();
+    const past = load(gradeKey(state.grade, "history"), []);
+    const summary = engine.summarize(state);
+    completed = { summary, answers: state.answers, units: state.units };
+    past.unshift(completed);
+    localStorage.setItem(gradeKey(state.grade, "history"), JSON.stringify(past.slice(0, 20)));
+    clearCheck(state.grade);
+    state = null;
+    current = null;
+    renderDone(summary);
+    show("done-screen");
+    renderParent();
+  }
+
+  function renderDone(summary) {
+    $("done-summary").innerHTML = `<dl class="result-head">
+        <div><dt>Practice difficulty</dt><dd class="estimate">${summary.estimate.text}</dd></div>
+        <div><dt>Correct</dt><dd class="estimate">${summary.correct} of ${summary.total}</dd></div>
+      </dl>
+      <table class="domains"><thead><tr><th scope="col">Area</th><th scope="col">Correct</th></tr></thead><tbody>
+        ${summary.domains.map(row => `<tr><td>${row.name}</td><td>${row.correct} of ${row.total}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="note">Open "Detailed results" to review your answers.</p>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function formatAnswer(question) {
+    const answer = question.answer;
+    const labelFor = value => {
+      const choice = (question.choices || []).find(item => String(item.value) === String(value));
+      return choice ? choice.label : value;
+    };
+    if (Array.isArray(answer)) return question.choices ? answer.map(labelFor).join("; ") : answer.join(", ");
+    if (answer && typeof answer === "object") return `${answer.value} ${answer.unit}`;
+    return question.choices ? labelFor(answer) : String(answer);
+  }
+
+  function formatResponse(question, value) {
+    if (!question.choices) return value;
+    return String(value).split(",").map(part => {
+      const choice = question.choices.find(item => String(item.value) === part);
+      return choice ? choice.label : part;
+    }).join("; ");
+  }
+
+  function pathSvg(summary) {
+    const points = summary.path;
+    if (points.length < 2) return "";
+    const minLevel = Math.min(...points) - 1;
+    const maxLevel = Math.max(...points) + 1;
+    const width = 560;
+    const height = 160;
+    const x = index => 30 + (index / (points.length - 1)) * (width - 40);
+    const y = value => 10 + (1 - (value - minLevel) / (maxLevel - minLevel)) * (height - 30);
+    const gridLines = [];
+    for (let grade = Math.ceil((minLevel + 1) / 3); grade * 3 - 3 <= maxLevel; grade += 1) {
+      const level = grade * 3 - 3;
+      if (level < minLevel) continue;
+      gridLines.push(`<line x1="30" x2="${width - 10}" y1="${y(level)}" y2="${y(level)}" class="grid"/><text x="0" y="${y(level) + 4}">G${grade}</text>`);
+    }
+    const line = points.map((value, index) => `${x(index).toFixed(1)},${y(value).toFixed(1)}`).join(" ");
+    return `<svg class="path" viewBox="0 0 ${width} ${height}" role="img" aria-label="Difficulty during the check, from ${engine.describeLevel(points[0]).text} to ${summary.estimate.text}">${gridLines.join("")}<polyline points="${line}"/></svg>`;
+  }
+
+  function reviewQuestion(answer, index) {
+    const status = answer.correct ? "Correct" : "Incorrect";
+    const mark = answer.correct
+      ? "M5 24 C9 27 13 33 16 37 C23 28 32 15 43 7"
+      : "M35 7 C23 2 9 6 5 20 C1 33 11 43 25 43 C39 44 47 31 43 18 C42 10 34 5 27 5";
+    const question = answer.question;
+    return `<li>
+      <span class="q-number ${answer.correct ? "correct" : "incorrect"}" aria-hidden="true"><span class="q-index">${index + 1}</span>
+        <svg class="q-mark" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="${answer.correct ? "#1d6b3a" : "#b52f35"}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${mark}"/></svg>
+      </span>
+      <div class="q-content">
+        <span class="visually-hidden">Question ${index + 1}: ${status}.</span>
+        ${question ? `<p class="q-meta">${escapeHtml(question.gradeLabel)} · ${escapeHtml(question.standard)}</p>
+          <p class="q-prompt">${escapeHtml(question.prompt)}</p>
+          ${question.visual && question.visual.svg ? `<figure class="visual" role="img" aria-label="${escapeHtml(question.visual.alt || "Math picture")}">${question.visual.svg}</figure>` : ""}
+          <dl class="q-detail">
+            <dt>Answer given</dt><dd>${escapeHtml(formatResponse(question, answer.response))}</dd>
+            <dt>Correct answer</dt><dd>${escapeHtml(formatAnswer(question))}</dd>
+            <dt>How to solve</dt><dd>${escapeHtml(question.solution || "")}</dd>
+          </dl>` : `<p>The question was not stored in this paused check.</p>
+          <p>Answer given: ${escapeHtml(answer.response)}</p>`}
+      </div>
+    </li>`;
+  }
+
+  function renderParent() {
+    if (!completed) {
+      $("parent-results").replaceChildren();
+      return;
+    }
+    const { summary, answers, units } = completed;
+    $("parent-results").innerHTML = `<section class="result">
+        <h2>Grade ${grade}</h2>
+        <dl class="result-head">
+          <div><dt>Practice difficulty</dt><dd class="estimate">${summary.estimate.text}</dd></div>
+          <div><dt>Correct</dt><dd class="estimate">${summary.correct} of ${summary.total}</dd></div>
+          <div><dt>Finished</dt><dd>${new Date(summary.finishedAt).toLocaleString()}</dd></div>
+        </dl>
+        ${unitsNote(grade, units)}
+        ${pathSvg(summary)}
+        <h3>By area</h3>
+        <table class="domains"><thead><tr><th scope="col">Area</th><th scope="col">Correct</th></tr></thead><tbody>
+          ${summary.domains.map(row => `<tr><td>${row.name}</td><td>${row.correct} of ${row.total}</td></tr>`).join("")}
+        </tbody></table>
+        <h3>Your answers (${answers.length})</h3>
+        <p class="note">Green check: correct. Red circle: incorrect.</p>
+        <ol class="answer-review" role="list">${answers.map(reviewQuestion).join("")}</ol>
+      </section>`;
+  }
+
+  function unitsNote(g, units) {
+    if (!units) return "";
+    if (units.length === allUnits(g).length) return `<p class="note">Units: all.</p>`;
+    const names = tasks.units.filter(unit => units.includes(engine.unitId(unit))).map(unit => `Grade ${unit.grade} Unit ${unit.unit}`);
+    return `<p class="note">Units: ${names.join(", ")}.</p>`;
+  }
+
+
+  document.querySelectorAll("[data-grade]").forEach(button => button.addEventListener("click", () => pickGrade(Number(button.dataset.grade))));
+  $("begin-button").addEventListener("click", startCheck);
+  $("resume-button").addEventListener("click", resume);
+  $("restart-button").addEventListener("click", restart);
+  $("back-button").addEventListener("click", () => {
+    show("start-screen");
+    refreshStart();
+  });
+  $("next-button").addEventListener("click", submit);
+  $("unit-list").addEventListener("change", unitsChanged);
+  for (const [id, value] of [["units-all", true], ["units-none", false]]) {
+    $(id).addEventListener("click", () => {
+      $("unit-list").querySelectorAll("input").forEach(input => { input.checked = value; });
+      unitsChanged();
+    });
+  }
+  $("pause-button").addEventListener("click", () => {
+    save();
+    $("pause-title").textContent = "Paused";
+    $("pause-text").textContent = "Your answers are saved. Press Continue when you are ready.";
+    show("pause-screen");
+  });
+  $("continue-button").addEventListener("click", nextQuestion);
+  $("new-check-button").addEventListener("click", () => {
+    grade = null;
+    show("start-screen");
+    refreshStart();
+  });
+
+  const requested = Number(new URLSearchParams(location.search).get("grade"));
+  let pendingGrade = engine.GRADES.includes(requested) ? requested : null;
+
+  function hasEarlierResults() {
+    for (let index = 0; index < localStorage.length; index++) {
+      if (/^math-adaptive-v\d-(grade\d|laila|moustafa)-/.test(localStorage.key(index) || "")) return true;
+    }
+    return false;
+  }
+
+  function renderProfiles() {
+    const rows = profiles.list().map(profile => `<li class="profile-row">
+        <button type="button" class="learner profile-enter" data-profile="${escapeHtml(profile.id)}"><span class="avatar" aria-hidden="true">${escapeHtml(profile.name.charAt(0).toUpperCase())}</span><span class="learner-text"><strong>${escapeHtml(profile.name)}</strong><span class="status">Last used ${new Date(profile.lastUsed).toLocaleDateString()}</span></span></button>
+        <button type="button" class="link-button profile-remove" data-remove="${escapeHtml(profile.id)}" aria-label="Remove ${escapeHtml(profile.name)} from this browser">Remove</button>
+      </li>`);
+    if (hasEarlierResults()) {
+      rows.push(`<li class="profile-row"><button type="button" class="learner profile-enter" data-profile=""><span class="avatar" aria-hidden="true">?</span><span class="learner-text"><strong>Earlier results</strong><span class="status">Saved before profiles</span></span></button></li>`);
+    }
+    $("profile-list").innerHTML = rows.join("");
+    $("profile-list").hidden = !rows.length;
+  }
+
+  function enterProfile(id) {
+    owner = id ? profiles.touch(id) : { id: null };
+    if (!owner) {
+      renderProfiles();
+      return;
+    }
+    grade = null;
+    show("start-screen");
+    refreshStart();
+    if (pendingGrade) {
+      pickGrade(pendingGrade);
+      pendingGrade = null;
+    }
+  }
+
+  function removeProfile(id) {
+    const profile = profiles.list().find(item => item.id === id);
+    if (!profile) return;
+    if (!window.confirm(`Remove ${profile.name} from this browser? Their checks saved on this browser will be deleted.`)) return;
+    profiles.remove(id, profilePrefix(id));
+    renderProfiles();
+    $("profile-name").focus();
+  }
+
+  function showProfiles() {
+    owner = null;
+    grade = null;
+    state = null;
+    current = null;
+    renderProfiles();
+    show("profile-screen");
+  }
+
+  $("profile-list").addEventListener("click", event => {
+    const remove = event.target.closest("[data-remove]");
+    if (remove) return removeProfile(remove.dataset.remove);
+    const enter = event.target.closest("[data-profile]");
+    if (enter) enterProfile(enter.dataset.profile);
+  });
+  $("profile-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const profile = profiles.add($("profile-name").value);
+    if (!profile) return;
+    $("profile-name").value = "";
+    enterProfile(profile.id);
+  });
+  $("switch-profile").addEventListener("click", showProfiles);
+
+  showProfiles();
+})();

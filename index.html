@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="Math practice for Moustafa and Laila.">
+  <title>Math Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="question-controls.css">
+</head>
+<body>
+  <a class="skip-link" href="#questions">Skip to the questions</a>
+  <header class="topbar">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M8 8h32v32H8zM16 8v32M8 18h32M8 29h32"/></svg>
+      <div><strong>Math Practice</strong><span id="profile-curriculum">Grades 4-5</span></div>
+    </div>
+    <div class="top-actions">
+      <label class="profile-switch" for="profile-select">
+        <span>Learner</span>
+        <select id="profile-select" aria-label="Choose learner">
+          <option value="moustafa">Moustafa</option>
+          <option value="laila">Laila</option>
+        </select>
+      </label>
+      <label class="profile-switch" for="bank-select">
+        <span>Practice</span>
+        <select id="bank-select">
+          <option value="mixed">Mixed sessions</option>
+          <option value="unit">By unit</option>
+        </select>
+      </label>
+      <div class="view-switch" aria-label="Choose a view">
+        <a class="adaptive-link" href="adaptive.html">Adaptive check</a>
+        <button type="button" class="active" data-view="student" aria-pressed="true">Practice</button>
+        <button type="button" data-view="parent" aria-pressed="false">Parent</button>
+        <button type="button" id="lock-parent" class="lock-access" hidden>Lock</button>
+      </div>
+      <details class="timer">
+        <summary><span>Timer</span><output id="timer-display">30:00</output></summary>
+        <div class="timer-controls" aria-label="Optional session timer">
+          <button type="button" id="timer-toggle">Start</button>
+          <button type="button" id="timer-reset" class="quiet">Reset</button>
+          <span class="timer-help">The timer does not close your work.</span>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div id="timer-notice" class="timer-notice" hidden role="status"></div>
+
+  <main id="main">
+    <section id="student-view" class="workspace" aria-labelledby="session-heading">
+      <nav class="session-rail" aria-label="Sessions">
+        <div class="rail-heading" id="rail-heading"><span>12 weeks</span><strong>24 mixed sessions</strong></div>
+        <div id="week-overview" class="week-overview"></div>
+        <div id="session-list" class="session-list"></div>
+      </nav>
+
+      <article class="notebook">
+        <div class="mobile-session-control">
+          <label for="mobile-session-select">Session</label>
+          <select id="mobile-session-select"></select>
+        </div>
+        <header class="session-header">
+          <div>
+            <p id="session-meta" class="session-meta"></p>
+            <h1 id="session-heading"></h1>
+            <p id="session-note"></p>
+          </div>
+          <div class="session-progress">
+            <span id="session-progress-label">0 of 30 answered</span>
+            <div class="rule-progress" aria-hidden="true"><span id="session-progress-bar"></span></div>
+          </div>
+        </header>
+
+        <section id="questions" class="questions" aria-label="Session questions"></section>
+        <aside id="repair-panel" class="repair-panel" hidden></aside>
+        <a class="student-pdf-link" id="student-pdf-link" href="math-foundations-student.pdf">Practice sheets — Moustafa (PDF)</a>
+        <span aria-hidden="true"> | </span><a class="student-pdf-link" id="weekly-student-pdf-link" href="print-packets/math-foundations-week-01-student.pdf">Week 1 practice — Moustafa (PDF)</a>
+      </article>
+    </section>
+
+    <section id="parent-view" class="parent-ledger" hidden aria-labelledby="parent-heading">
+      <header class="parent-header">
+        <div>
+          <h1 id="parent-heading">Parent view</h1>
+          <p id="parent-summary">Review Moustafa's latest work and open the next practice question.</p>
+        </div>
+      </header>
+
+      <div id="parent-message" class="notice" hidden role="status"></div>
+      <section class="ledger-section" aria-labelledby="review-heading">
+        <h2 id="review-heading">Needs review</h2>
+        <p class="ledger-note">Review saved notes and the learner's paper work.</p>
+        <div id="manual-review" class="manual-review"></div>
+      </section>
+      <section class="ledger-section" aria-labelledby="repair-heading">
+        <h2 id="repair-heading">Practice next</h2>
+        <p class="ledger-note">This list uses attempted questions marked incorrect or “Not sure.”</p>
+        <div id="repair-bank" class="repair-bank"></div>
+      </section>
+      <section class="ledger-section" aria-labelledby="skill-heading">
+        <h2 id="skill-heading">Latest answers</h2>
+        <div id="skill-progress" class="skill-progress"></div>
+      </section>
+
+      <section class="ledger-section" aria-labelledby="print-heading">
+        <h2 id="print-heading">Print practice sheets</h2>
+        <p id="print-links"></p>
+      </section>
+      <details class="ledger-section saved-work">
+        <summary>Saved work</summary>
+        <div class="parent-settings">
+          <div>
+            <h2 id="settings-heading">Student setting</h2>
+            <p class="ledger-note">Let the learner select “Not sure” instead of entering an answer. Previous “Not sure” responses remain in the results.</p>
+          </div>
+          <label class="setting-toggle" for="show-not-sure-setting">
+            <input id="show-not-sure-setting" type="checkbox">
+            <span>Show “Not sure” button</span>
+          </label>
+        </div>
+        <div class="data-actions">
+          <p>Work saves on this device.</p>
+          <button type="button" id="export-progress">Export saved work</button>
+          <label class="file-button">Import saved work<input id="import-progress" type="file" accept="application/json"></label>
+          <button type="button" id="reset-progress" class="danger">Delete saved work</button>
+        </div>
+      </details>
+      <details class="ledger-section">
+        <summary>Weeks and standards</summary>
+        <div id="parent-week-overview" class="week-grid"></div>
+        <div id="standards-list" class="standards-list"></div>
+      </details>
+      <div id="skill-guidance" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog">
+    <form method="dialog">
+      <h2>Delete all saved work?</h2>
+      <p id="reset-copy">This removes drafts, answers, reviews, timer values, and settings for this learner.</p>
+      <div class="dialog-actions">
+        <button value="cancel">Keep saved work</button>
+        <button value="reset" class="danger">Delete saved work</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="access-dialog" aria-labelledby="access-heading">
+    <form id="access-form">
+      <h2 id="access-heading">Parent access</h2>
+      <label for="access-password">Password</label>
+      <input id="access-password" type="password" autocomplete="current-password" required>
+      <p id="access-error" class="dialog-error" role="alert" hidden>Password not accepted.</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-access" class="quiet-dialog">Cancel</button>
+        <button type="submit">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="section-tasks.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="question-controls.js"></script>
+  <script src="answer-checker.js"></script>
+  <script src="access-control.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

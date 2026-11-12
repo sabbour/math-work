@@ -1,0 +1,46 @@
+PUBLIC SOURCES AND CONTENT LIMITATIONS
+
+PRIMARY SOURCE
+
+The Common Core State Standards site is the curriculum reference.
+The last portable prompt specifies its grade introductions and domain subpages.
+
+Grade 1:
+https://www.thecorestandards.org/Math/Content/1/introduction/
+
+Grade 2:
+https://www.thecorestandards.org/Math/Content/2/introduction/
+
+Grade 3:
+https://www.thecorestandards.org/Math/Content/3/introduction/
+
+Grade 4:
+https://www.thecorestandards.org/Math/Content/4/introduction/
+
+SOURCE PROCEDURE
+
+1. Open each grade introduction.
+2. Read the linked domain pages.
+3. Identify the specific standards for each lesson and question.
+4. Write original practice questions and explanations.
+5. Include standard identifiers and source links in the resource.
+6. Describe the coverage as targeted review rather than exhaustive assessment.
+
+SOURCE STATUS
+
+The earlier web retrieval was interrupted.
+This export contains URLs, not cached standards pages.
+The destination agent must retrieve the source material before it claims source-based alignment.
+
+MISSING CURRICULUM
+
+A prior message referenced math-curriculum.json.
+The file was not available during the attempted continuation.
+The package contains no question dataset and no recovered curriculum content.
+Counts in BUILD-PROMPT.txt are requirements, not proof that those questions exist.
+
+EXCLUDED MATERIAL
+
+This package contains no copied standards text.
+It contains no private Microsoft 365 source documents.
+It contains no student answers, personal profile, or assessment results.

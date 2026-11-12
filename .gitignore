@@ -1,0 +1,10 @@
+.playwright-mcp/
+.impeccable/
+node_modules/
+.env
+.env.*
+!.env.example
+local.settings.json
+*.png
+*.pdf
+print-packets/

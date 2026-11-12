@@ -1,0 +1,160 @@
+BUILD THE MATH FOUNDATIONS RESOURCE
+
+Create a complete math foundations resource for Common Core grades 1-4.
+Give greater emphasis to grades 3-4.
+The resource must identify gaps, strengthen understanding, and help a parent select skills to revisit.
+
+Deliver actual working files.
+Do not substitute a plan, sample, or curriculum pasted into chat.
+
+STARTING STATUS
+
+No application, PDFs, or deployment are included in this handoff.
+A previously referenced curriculum file is unavailable.
+Do not claim to reuse that file unless the user supplies it.
+
+PRIMARY SOURCES
+
+Use https://www.thecorestandards.org/Math/Content/1/introduction/ and its domain subpages.
+Also use the corresponding pages for grades 2, 3, and 4.
+Use SOURCES.txt for the starting URLs.
+Link lessons and questions to specific standards.
+Write original questions and explanations.
+Describe this resource as targeted review, not an exhaustive assessment of every standard.
+
+STRUCTURE
+
+- Eight weeks, with three sessions each week: 24 sessions.
+- Exactly 12 core questions and six additional practice questions per session.
+- 432 session questions: 288 core questions and 144 additional questions.
+- Two parent-reviewed drawing or explanation questions within each session's 12 core questions.
+- 32 targeted repair questions organized by skill.
+- 464 questions across the full resource.
+- A diagnostic in the first session.
+- A checkpoint in the final session of each week.
+- A short worked example, varied practice, and reflection in regular sessions.
+
+Mix fluency, conceptual understanding, word problems, and reasoning.
+Do not substitute repetitive number changes for genuine variety.
+Revisit earlier skills in later sessions.
+Keep prerequisite skills before dependent skills.
+
+Use an approximate 20-minute limit for each session.
+Do not expect the child to finish all 18 questions within that limit.
+Distinguish "not reached," "not sure," and incorrect answers.
+Keep unfinished work available.
+
+COVERAGE
+
+Cover these topics at levels appropriate to grades 1-4:
+
+- Addition and subtraction.
+- Place value.
+- Multiplication and division.
+- Multi-digit operations.
+- Fractions and equivalence.
+- Fraction operations appropriate to these grades.
+- Decimals.
+- Measurement and unit conversion.
+- Time and money.
+- Data interpretation.
+- Area and perimeter.
+- Angles and shapes.
+- Patterns.
+
+DELIVERABLE 1: INTERACTIVE WORKBOOK
+
+Build a polished, responsive static web application for desktop and tablet.
+
+Provide these features:
+
+- An eight-week overview with clear navigation between sessions.
+- Short instructions suitable for a child.
+- Answer entry, useful feedback, hints, and worked solutions.
+- A parent-review workflow for drawings and explanations.
+- A pauseable, optional 20-minute timer.
+- Saved progress within the browser.
+- Progress export and import for backup.
+- A reset action that requires user confirmation.
+- Skill-level progress and targeted repair recommendations.
+- Separate student and parent views.
+- Download links for both PDFs.
+- Accessible labels, keyboard operation, readable typography, and clear contrast.
+
+Never automatically mark drawings or explanations correct.
+Handle equivalent fractions, decimals, units, and multi-part responses appropriately.
+Enforce simplified fractions only when the question requests simplified form.
+Do not let the timer erase work or prevent further work.
+Base repair recommendations on attempted work, not unanswered questions.
+
+Explain likely misconceptions in the parent view.
+Identify a specific lesson or repair activity for each recommendation.
+Do not present a parent-view toggle as protection for answers embedded in static files.
+
+Keep the implementation simple.
+Prefer plain HTML, CSS, and JavaScript unless a framework provides material benefits.
+Do not add accounts, a backend, analytics, advertisements, or external trackers.
+Do not upload student responses.
+Explain that progress stays within the browser and does not automatically sync between devices.
+
+DELIVERABLE 2: PRINTABLE STUDENT PDF
+
+Produce a real PDF with all 24 sessions and repair activities.
+Provide generous space for written work and drawings.
+Use clear page breaks and session labels.
+Exclude answers.
+
+Do not require measurements from diagrams unless the printed scale is controlled.
+Otherwise, provide explicit dimensions.
+
+DELIVERABLE 3: SEPARATE PARENT ANSWER-KEY PDF
+
+Include answers, worked reasoning, and permitted alternatives.
+Include scoring guidance for parent-reviewed items.
+Explain likely misconceptions and specific follow-up activities.
+Include standard references.
+Use identical question IDs in the application and both PDFs.
+
+CONTENT AND APPLICATION QUALITY
+
+Use one canonical question dataset for the application and both PDFs.
+Verify the following properties:
+
+- Exact question counts and unique IDs.
+- Mathematical accuracy.
+- Agreement between each question and its answer.
+- Appropriate standard references.
+- Valid links from recommendations to repair activities.
+- Correct handling of equivalent answers and multi-part responses.
+- Correct handling of parent-reviewed items.
+- Progress persistence after a browser reload.
+- Successful restoration from an exported backup.
+- Correct timer behavior after pause and resume.
+- Confirmation before progress reset.
+- Readable PDF pagination and sufficient space for written work.
+- No answers in the student PDF.
+
+PUBLICATION
+
+Prepare the application for the Free tier of Azure Static Web Apps.
+Keep the published guide generic.
+Exclude identifying information about the student and family.
+Exclude browser progress, credentials, and private source material from deployment files.
+
+Show the finished local preview and the publication contents before publication.
+Request explicit approval.
+After approval, inspect the available Azure credentials and subscription choices.
+Do not expose secrets.
+Do not replace an unrelated site.
+Deploy the approved files.
+Verify the live application and both PDF downloads.
+
+If deployment is blocked, provide the deployable files and exact remaining steps.
+Do not claim that a blocked deployment succeeded.
+
+FINAL HANDOFF
+
+Provide the actual file paths or download links.
+If deployment succeeds, provide the live URL.
+Identify incomplete deliverables explicitly.
+Do not substitute promises or chat content for the requested files.
