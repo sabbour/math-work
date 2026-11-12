@@ -18,6 +18,7 @@
   let state = null;
   let current = null;
   let response = "";
+  let replacingChecks = false;
   let completed = null;
   let profileVersion = 0;
   // True when the page shows one result from a result link. No profile is open then.
@@ -85,6 +86,13 @@
     return saved && !saved.finished && saved.answers ? saved : null;
   }
 
+  function unfinishedChecks() {
+    return engine.GRADES.flatMap(g => {
+      const saved = savedCheck(g);
+      return saved && ((Array.isArray(saved.answers) && saved.answers.length) || saved.current) ? [{ grade: g, state: saved }] : [];
+    });
+  }
+
   function history(g) {
     const legacy = !(owner && owner.id) ? legacyHistoryKeys().flatMap(name => {
       const saved = load(name, []);
@@ -110,6 +118,7 @@
     const name = gradeKey(g, part);
     if (value === null) localStorage.removeItem(name);
     else localStorage.setItem(name, JSON.stringify(value));
+    if (part === "current" && value !== null) setSaveIndicator("device");
     if (owner && owner.id) sync.changed(owner, `grade${g}-${part}`);
   }
 
@@ -127,6 +136,7 @@
     const testing = id === "question-screen";
     $("progress-area").hidden = !testing && id !== "pause-screen";
     $("pause-button").hidden = !testing;
+    $("save-indicator").hidden = !testing;
     $("parent-area").hidden = id !== "done-screen";
     $("switch-profile").hidden = !owner || !["app-screen", "start-screen", "intro-screen", "done-screen"].includes(id);
     $("home-link").textContent = chooser ? "Practice" : "Math Practice";
@@ -162,6 +172,11 @@
   }
 
   function refreshStart() {
+    const unfinished = unfinishedChecks();
+    $("unfinished-area").hidden = !unfinished.length;
+    $("unfinished-list").innerHTML = unfinished.map(({ grade: g, state: saved }) =>
+      `<li><span>Grade ${g} · Question ${saved.answers.length + 1} of ${saved.length}</span><button type="button" class="secondary" data-continue-grade="${g}">Continue</button><button type="button" class="link-button" data-delete-grade="${g}">Delete</button></li>`
+    ).join("");
     const results = engine.GRADES.flatMap(g => history(g).map(result => ({ grade: g, result })))
       .sort((a, b) => b.result.summary.finishedAt - a.result.summary.finishedAt);
     $("saved-results").hidden = !results.length;
@@ -191,16 +206,23 @@
   }
 
   function startCheck() {
-    clearCheck(grade);
+    const unfinished = unfinishedChecks();
+    if (unfinished.length) {
+      const names = unfinished.map(({ grade: g }) => `Grade ${g}`).join(", ");
+      const message = unfinished.length === 1
+        ? `Start a new check? Your unfinished ${names} check will be deleted.`
+        : `Start a new check? Your unfinished checks for ${names} will be deleted.`;
+      if (!window.confirm(message)) return;
+    }
     const b = bank(grade, selectedUnits());
-    state = engine.startState(b);
-    state.units = b.units;
+    const fresh = engine.startState(b);
+    fresh.units = b.units;
+    state = fresh;
+    replacingChecks = true;
     nextQuestion();
   }
 
   function restart() {
-    const saved = savedCheck(grade);
-    if (saved && !window.confirm(`Start over? The ${saved.answers.length} answers in the paused check will be removed.`)) return;
     renderUnits(grade, null);
     $("begin-button").hidden = false;
     $("resume-button").hidden = true;
@@ -209,20 +231,26 @@
   }
 
   function resume() {
+    replacingChecks = false;
     state = savedCheck(grade);
     if (state) nextQuestion();
   }
 
   function nextQuestion() {
+    const replacing = replacingChecks;
     engine.restoreState(state, bank(state.grade, state.units));
     current = state.current;
     for (let tries = 0; !current && tries < 5; tries++) current = engine.pickNext(state, bank(state.grade, state.units));
     if (!current) {
-      save();
+      if (!replacing) save();
       $("pause-title").textContent = "Something went wrong";
       $("pause-text").textContent = "The next question could not be made. Your answers are saved. Press Continue to try again.";
       show("pause-screen");
       return;
+    }
+    if (replacing) {
+      engine.GRADES.forEach(clearCheck);
+      replacingChecks = false;
     }
     state.current = current;
     save();
@@ -458,6 +486,20 @@
   $("begin-button").addEventListener("click", startCheck);
   $("resume-button").addEventListener("click", resume);
   $("restart-button").addEventListener("click", restart);
+  $("unfinished-list").addEventListener("click", event => {
+    const continueButton = event.target.closest("[data-continue-grade]");
+    if (continueButton) {
+      pickGrade(Number(continueButton.dataset.continueGrade));
+      resume();
+      return;
+    }
+    const deleteButton = event.target.closest("[data-delete-grade]");
+    if (!deleteButton) return;
+    const g = Number(deleteButton.dataset.deleteGrade);
+    if (!window.confirm(`Delete the unfinished Grade ${g} check? Its answers will be lost.`)) return;
+    clearCheck(g);
+    refreshStart();
+  });
   $("back-button").addEventListener("click", () => {
     show("start-screen");
     refreshStart();
@@ -649,6 +691,20 @@
   }
 
   let statusText = "";
+  const SAVE_INDICATOR = {
+    device: ["device", "Saved on this device"],
+    saving: ["saving", "Saving online…"],
+    saved: ["saved", "Saved online"],
+    offline: ["offline", "Saved on this device"],
+    missing: ["offline", "Saved on this device"],
+    invalid: ["offline", "Saved on this device"]
+  };
+  function setSaveIndicator(kind) {
+    const [stateName, text] = SAVE_INDICATOR[kind] || SAVE_INDICATOR.device;
+    $("save-indicator").dataset.state = stateName;
+    $("save-indicator").querySelector(".save-indicator-text").textContent = text;
+  }
+
   const STATUS = {
     saving: "Saving online…",
     saved: "Saved online. The link opens this profile and its results on any device.",
@@ -661,6 +717,7 @@
     if (!owner || owner.id !== profile.id) return;
     owner.code = profile.code;
     statusText = STATUS[kind];
+    if (SAVE_INDICATOR[kind]) setSaveIndicator(kind === "saved" && sync.pending(profile.id) ? "device" : kind);
     if (kind === "saving" && !owner.code) statusText = "Making a link for this profile…";
     showShareLink();
     if (updated && !$("start-screen").hidden) refreshStart();

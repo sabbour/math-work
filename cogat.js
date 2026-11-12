@@ -59,6 +59,7 @@
     const chooser = id === "profile-screen" || id === "app-screen";
     const inRun = Boolean(run) && ["section-screen", "ready-screen", "question-screen", "review-screen", "break-screen"].includes(id);
     $("pause-button").hidden = !inRun;
+    $("save-indicator").hidden = !inRun;
     $("switch-profile").hidden = !owner || inRun || id === "pause-screen" || id === "profile-screen";
     $("home-link").textContent = chooser ? "Practice" : "CogAT Practice";
     $("switch-app").hidden = !owner || chooser || inRun || id === "pause-screen";
@@ -82,6 +83,7 @@
     const name = prefix(owner.id) + part;
     if (value === null) localStorage.removeItem(name);
     else localStorage.setItem(name, JSON.stringify(value));
+    if (part === CURRENT && value !== null) setSaveIndicator("device");
     sync.changed(owner, part);
   }
   const history = () => (Array.isArray(read(HISTORY)) ? read(HISTORY).filter(item => item && item.id && Array.isArray(item.parts)) : []);
@@ -399,7 +401,9 @@
     const current = read(CURRENT);
     const unfinished = current && Array.isArray(current.parts) && C.LEVELS.includes(current.level) ? current : null;
     $("resume-area").hidden = !unfinished;
-    $("resume-text").textContent = unfinished ? `You have an unfinished ${batteryName(unfinished.battery).toLowerCase()} for ${C.levelName(unfinished.level)} (${C.gradeName(unfinished.level)}).` : "";
+    $("resume-text").textContent = unfinished
+      ? `You have an unfinished ${batteryName(unfinished.battery).toLowerCase()} for ${C.levelName(unfinished.level)} (${C.gradeName(unfinished.level)}). Part ${unfinished.part + 1} of ${unfinished.parts.length}.`
+      : "";
     renderHistory();
     show("level-screen");
     showShareLink();
@@ -466,6 +470,11 @@
   }
 
   function startRun(battery) {
+    const unfinished = read(CURRENT);
+    if (unfinished && Array.isArray(unfinished.parts) && C.LEVELS.includes(unfinished.level)) {
+      const oldBattery = batteryName(unfinished.battery);
+      if (!window.confirm(`Start a new check? Your unfinished ${oldBattery.toLowerCase()} for ${C.levelName(unfinished.level)} will be deleted.`)) return;
+    }
     const length = chosenLength();
     const useTimer = C.timed(level) && $("timer-on").checked;
     const seed = crypto.getRandomValues(new Uint32Array(1))[0];
@@ -820,10 +829,25 @@
     missing: "Saved on this browser. The online copy of this profile was not found.",
     invalid: "Saved on this browser. The online save did not accept this data."
   };
+  const SAVE_INDICATOR = {
+    device: ["device", "Saved on this device"],
+    saving: ["saving", "Saving online…"],
+    saved: ["saved", "Saved online"],
+    offline: ["offline", "Saved on this device"],
+    missing: ["offline", "Saved on this device"],
+    invalid: ["offline", "Saved on this device"]
+  };
+  function setSaveIndicator(kind) {
+    const [stateName, text] = SAVE_INDICATOR[kind] || SAVE_INDICATOR.device;
+    $("save-indicator").dataset.state = stateName;
+    $("save-indicator").querySelector(".save-indicator-text").textContent = text;
+  }
+
   sync.onStatus((profile, kind, updated) => {
     if (!owner || owner.id !== profile.id) return;
     owner.code = profile.code;
     statusText = kind === "saving" && !owner.code ? "Making a link for this profile…" : STATUS[kind];
+    if (SAVE_INDICATOR[kind]) setSaveIndicator(kind === "saved" && sync.pending(profile.id) ? "device" : kind);
     showShareLink();
     if (updated && !$("level-screen").hidden) showLevels();
   });
