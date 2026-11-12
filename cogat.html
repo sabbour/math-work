@@ -8,8 +8,8 @@
   <meta name="description" content="CogAT practice for kids, from Kindergarten to Grade 6.">
   <title>CogAT Practice</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="adaptive.css?v=11">
-  <link rel="stylesheet" href="cogat.css?v=3">
+  <link rel="stylesheet" href="adaptive.css?v=12">
+  <link rel="stylesheet" href="cogat.css?v=4">
 </head>
 <body>
   <header class="test-bar">
@@ -25,6 +25,12 @@
     <div class="test-bar-right">
       <button type="button" id="switch-app" class="bar-button" hidden>Switch app</button>
       <button type="button" id="switch-profile" class="bar-button" hidden>Switch profile</button>
+      <span class="save-indicator" id="save-indicator" role="status" aria-live="polite" hidden>
+        <svg class="save-icon save-device-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="save-icon save-spinner-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="30 14"/></svg>
+        <svg class="save-icon save-warning-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14.5h11.3a3 3 0 0 0 .1-6 4.7 4.7 0 0 0-9.1-1.1A3.6 3.6 0 0 0 3 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 9.5v2.7m0 1.7v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="save-indicator-text">Saved on this device</span>
+      </span>
       <button type="button" id="pause-button" class="bar-button" hidden>Pause</button>
     </div>
   </header>
@@ -62,11 +68,14 @@
 
     <section id="level-screen" class="stage" aria-labelledby="level-title" hidden>
       <h1 id="level-title">Which level?</h1>
-      <div class="actions" id="resume-area" hidden>
-        <button type="button" id="resume-button" class="primary">Continue my check</button>
-        <button type="button" id="discard-button" class="link-button">Delete the unfinished check</button>
+      <div id="resume-area" class="unfinished-card" hidden>
+        <h2>Continue your unfinished check</h2>
+        <p class="note" id="resume-text"></p>
+        <div class="actions">
+          <button type="button" id="resume-button" class="primary">Continue my check</button>
+          <button type="button" id="discard-button" class="link-button">Delete the unfinished check</button>
+        </div>
       </div>
-      <p class="note" id="resume-text"></p>
       <div class="learners" id="level-list"></div>
       <p class="note" id="save-status" role="status"></p>
       <p class="message" id="result-message" role="status"></p>
@@ -207,6 +216,6 @@
   <script src="result-share.js?v=1"></script>
   <script src="qrcodegen.js"></script>
   <script src="cogat-items.js?v=2"></script>
-  <script src="cogat.js?v=6"></script>
+  <script src="cogat.js?v=7"></script>
 </body>
 </html>

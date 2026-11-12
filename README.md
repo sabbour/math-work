@@ -217,7 +217,11 @@ Older `adaptive.html?profile=Name` links still open the profile with that name o
 - Each answer updates a probability model. A correct answer raises the difficulty. A wrong answer lowers it.
 - The check rotates across math areas and skips parent-reviewed explanation questions.
 - The result shows practice difficulty, the number correct, and results by area on the final screen.
-- **Pause** saves the check. A reload offers **Continue my check**.
+- Answers and typed drafts save automatically after each change.
+- One unfinished check per profile appears above the grade list with **Continue** and **Delete**.
+- Starting a new check asks before replacing unfinished work.
+- The save icon shows **Saved on this device**, **Saving online…**, or **Saved online**.
+- Online failures keep the icon at **Saved on this device**.
 - **Detailed results** appears after the check, with no password. It shows only that check, with units, a difficulty graph, and every answer with its worked solution. Each question number has a green check for a correct answer or a red circle for an incorrect answer.
 - The browser keeps results under `math-adaptive-v2-p<profile-id>-grade<N>-current`, `-history`, and `-units`. `profile-sync.js` saves them through `api/profiles` to a private Azure Storage container, one file per code. Each profile has separate checks and unit choices. Older saved data remains available through **Earlier results** and is not assigned to a new profile.
 
@@ -272,7 +276,11 @@ All questions are original and made by `cogat-items.js`.
 - **Short practice** has 8 questions in each type. **Real test length** uses the real number of questions for that level.
 - Inside a question type, the learner can go back and change answers. A check screen shows unanswered questions. After the learner finishes a question type, they cannot go back to it.
 - Right answers are shown only at the end, in the review list.
-- **Pause** stops the clock and saves the check. A reload offers **Continue my check**.
+- Answers and drafts save automatically after each change. **Pause** stops the clock.
+- One unfinished check per profile appears at the top with **Continue my check** and **Delete the unfinished check**.
+- Starting a new check asks before replacing unfinished work.
+- The save icon shows **Saved on this device**, **Saving online…**, or **Saved online**.
+- Online failures keep the icon at **Saved on this device**.
 - Profiles, profile links, QR codes, and online saving are the same as in Math practice. Results are kept under `cogat-history` (20 newest) and `cogat-current` for each profile.
 - `tests/cogat-items.test.cjs` checks that every question has one right answer and different choices.
 

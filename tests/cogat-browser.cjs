@@ -76,8 +76,15 @@ const server = http.createServer((req, res) => {
     await call("Runtime.enable");
     await call("Log.enable");
     await call("Page.addScriptToEvaluateOnNewDocument", { source: `
+      window.holdSync = null;
+      window.syncRejected = false;
       window.fetch = async (url, options = {}) => {
         url = String(url);
+        if (url.startsWith("/api/profiles")) {
+          if (window.holdSync) await window.holdSync;
+          window.syncRejected = true;
+          throw new Error("offline");
+        }
         if (!url.startsWith("/api/results") || !sessionStorage.getItem("results-online")) throw new Error("offline");
         const stored = JSON.parse(sessionStorage.getItem("results") || "{}");
         if (options.method === "POST") {
@@ -172,6 +179,43 @@ const server = http.createServer((req, res) => {
     assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "Selecting a remembered profile opens the neutral app chooser.");
     await evaluate(`document.querySelector("#app-cogat").click()`);
     await waitFor(visible("level-screen"));
+    await evaluate(`document.querySelector('[data-level="6"]').click();
+      window.holdSync = new Promise(resolve => window.releaseSync = resolve);
+      window.syncRejected = false;
+      document.querySelector('[data-battery="verbal"]').click();`);
+    await waitFor(`document.querySelector("#save-indicator").textContent.includes("Saving online…")`);
+    assert.equal(await evaluate(`!document.querySelector("#save-indicator").hidden && document.querySelector("#save-indicator").dataset.state === "saving"`), true, "The save indicator shows the online spinner while sync waits.");
+    await evaluate(`window.releaseSync(); window.holdSync = null;`);
+    await waitFor(`window.syncRejected`);
+    await sleep(100);
+    assert.equal(await evaluate(`document.querySelector("#save-indicator").textContent.includes("Saved on this device")`), true, "A rejected online save returns the indicator to local storage.");
+    await evaluate(`document.querySelector("#practice-button").click()`);
+    for (let practice = 0; practice < 2; practice++) {
+      await evaluate(`document.querySelector("#answer-area input").click(); document.querySelector("#check-button").click(); document.querySelector("#next-button").click()`);
+    }
+    await waitFor(visible("ready-screen"));
+    await evaluate(`document.querySelector("#start-part-button").click(); document.querySelector("#answer-area input").click(); document.querySelector("#next-button").click()`);
+    const pausedKey = `math-adaptive-v2-p${firstId}-cogat-current`;
+    const savedRun = await evaluate(`localStorage.getItem("${pausedKey}")`);
+    assert.equal(await evaluate(`JSON.parse(localStorage.getItem("${pausedKey}")).parts[0].answers[0] !== null`), true, "The unfinished run contains one answered question.");
+    await call("Page.navigate", { url: base + "cogat.html?app=cogat" });
+    await waitFor(visible("level-screen"));
+    assert.equal(await evaluate(`document.querySelector("#resume-area h2").textContent`), "Continue your unfinished check", "The resume card has a clear heading.");
+    assert.equal(await evaluate(`document.querySelector("#resume-text").textContent.includes("verbal part") &&
+      document.querySelector("#resume-text").textContent.includes("Level 5/6") &&
+      document.querySelector("#resume-text").textContent.includes("Part 1 of 3")`), true, "The resume card names the battery, level, and part progress.");
+    await evaluate(`document.querySelector('[data-level="10"]').click();
+      window.confirm = message => { window.confirmMessage = message; return false; };
+      document.querySelector('[data-battery="full"]').click();`);
+    assert.equal(await evaluate(`window.confirmMessage.includes("verbal part") && window.confirmMessage.includes("Level 5/6")`), true, "Replacing a CogAT check names its battery and level.");
+    assert.equal(await evaluate(`localStorage.getItem("${pausedKey}") === ${JSON.stringify(savedRun)} && !document.querySelector("#part-screen").hidden`), true, "Canceling replacement keeps the exact saved run and stays on the part screen.");
+    await evaluate(`window.confirm = () => true; document.querySelector('[data-battery="full"]').click();`);
+    assert.equal(await evaluate(`JSON.parse(localStorage.getItem("${pausedKey}")).level === 10 &&
+      JSON.parse(localStorage.getItem("${pausedKey}")).battery === "full" &&
+      JSON.parse(localStorage.getItem("${pausedKey}")).id !== JSON.parse(${JSON.stringify(savedRun)}).id`), true, "Confirming replacement starts a new CogAT run.");
+    await call("Page.navigate", { url: base + "cogat.html?app=cogat" });
+    await waitFor(visible("level-screen"));
+    await evaluate(`window.confirm = () => true;`);
     const seen = new Set();
     let shareLink = "";
     for (const [level, width] of [[6, 1100], [10, 375]]) {

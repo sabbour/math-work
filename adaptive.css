@@ -49,6 +49,21 @@ h1:focus { outline: none; }
 .progress-track { height: 10px; margin-top: 4px; border-radius: 99px; background: rgba(255, 255, 255, .25); overflow: hidden; }
 #progress-fill { height: 100%; width: 100%; background: #ffffff; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .test-bar-right { justify-self: end; }
+.save-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; line-height: 1.2; white-space: nowrap; }
+.save-icon { display: none; width: 16px; height: 16px; flex: none; }
+.save-indicator[data-state="device"] .save-device-icon,
+.save-indicator[data-state="saved"] .save-device-icon { display: block; }
+.save-indicator[data-state="saving"] .save-spinner-icon { display: block; }
+.save-indicator[data-state="offline"] .save-warning-icon { display: block; }
+.save-indicator[data-state="saving"] .save-spinner-icon { animation: save-spin 1s linear infinite; }
+@keyframes save-spin { to { transform: rotate(360deg); } }
+.unfinished-card { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #f8fbfe; }
+.unfinished-card h2 { margin: 0 0 8px; }
+.unfinished-card .note { margin: 0 0 10px; }
+.unfinished-list { list-style: none; padding: 0; margin: 0; }
+.unfinished-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; min-height: 44px; border-top: 1px solid var(--line); }
+.unfinished-list li > span { flex: 1 1 220px; }
+.unfinished-list .actions { margin: 0; }
 .bar-button { min-height: 44px; border: 2px solid var(--bar-ink); background: transparent; color: var(--bar-ink); border-radius: 10px; padding: 6px 18px; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .bar-button:hover { background: rgba(255, 255, 255, .14); }
 
@@ -178,6 +193,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
   #progress-fill, .learner, .choice { transition: none; }
+  .save-indicator[data-state="saving"] .save-spinner-icon { animation: none; }
 }
 
 .profile-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 640px; margin: 28px 0 24px; padding: 0; }
