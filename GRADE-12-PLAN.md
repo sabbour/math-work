@@ -3,6 +3,7 @@
 Status: Grade 6 · Math 6+ is now in the adaptive check (`math6plus-tasks.js`).
 The user chose the full course, including its Grade 7-standard sections. There is no Grade 7 button.
 The exact school edition is not confirmed. Later grades remain a plan only.
+Today, selecting Grade 6 opens Math 6+; the app does not offer a separate course selector.
 
 ## Goal
 
@@ -42,44 +43,74 @@ Sources reviewed on November 11, 2026:
 
 The current adoption lists name materials. They do not give every lesson or teaching order.
 The Inglewood page is one school's pathway. Other schools can offer different paths.
-Review the Math 6+ unit outline before mapping questions.
+Review each mapped question against the Math 6+ unit outline.
 Confirm the Grade 6 course path for each school before adding its content.
 
-## Proposed work
+## Milestones
 
-1. **Map Grades 1-6.**
-   Keep the existing Grades 1-5 units and questions.
-   Add Grade 6 units and skills only for courses that a school pathway confirms.
-   Mark each entry as district-confirmed, publisher-confirmed, or not yet confirmed.
-   Keep missing topics visible. Do not invent unit names or course placement.
+### 1. Map the supported content
 
-2. **Keep grade and course separate.**
-   Let the student select a grade and a supported course.
-   Keep course choices, paused checks, and history separate.
-   Preserve old results without assigning them to a new course.
+**Status: In progress.** The app has existing Grades 1-5 content and the eight Math 6+ units with 26 sections.
 
-3. **Add original questions in stages.**
-   Add Grade 6 questions for each confirmed course path.
-   Use current answer controls when they fit the skill.
-   Add new answer controls only when the math needs them.
-   Cover fractions, signs, allowed values, rounding, and unique answer choices.
+Complete when:
 
-4. **Keep checks within the selected course.**
-   Use skill relationships, not grade adjacency, to select questions.
-   Do not add content above the selected course to a check. Math 6+ includes its own Grade 7-standard sections.
-   Do not claim official FastBridge questions, scores, or percentiles.
+- Every included unit and section has a source and a status: district-confirmed, publisher-confirmed, or unconfirmed.
+- The Math 6+ map covers all eight units and 26 sections in the public outline, including its Grade 7-standard sections.
+- The map identifies the Inglewood pathway and the district's adopted material without claiming the exact school edition is confirmed.
+- Missing topics and other unconfirmed school pathways remain visible as gaps. Existing Grades 1-5 content stays available.
 
-5. **Keep the unit name with every answer.**
-   Save the course, unit, skill, question version, and displayed unit name.
-   Show the saved unit name in completed checks, history, and shared results.
-   Keep old result labels when the course map changes.
-   Say when a past unit name is not available. Do not guess.
+### 2. Separate grade and course
 
-6. **Review each course before release.**
-   Match every listed unit and skill to a source and working question type.
-   Review generated answers with repeatable examples and edge cases.
-   Review course selection, pause and resume, old data, and result views.
-   Do not describe an incomplete course as fully supported.
+**Status: Not complete.** Grade 6 currently opens Math 6+ directly.
+
+Complete when:
+
+- A learner can select a grade and a supported course separately.
+- Course choices, unit choices, paused checks, and history stay separate for each course.
+- Old results remain available without assigning them to a new course.
+
+### 3. Complete and check the questions
+
+**Status: In progress.** Math 6+ question generators exist; the full course still needs release review.
+
+Complete when:
+
+- Every mapped section in each supported Grade 6 course has an original working question type.
+- Answer controls fit the questions; new controls are added only when needed.
+- Repeatable checks cover generated answers, fractions, signs, allowed values, rounding, and unique answer choices.
+
+### 4. Select questions by course
+
+**Status: Not complete.** Current checks can draw from adjacent grades.
+
+Complete when:
+
+- Selection uses skill relationships and the selected course rather than grade adjacency.
+- Checks do not add content above the selected course. Grade 7-standard sections that are part of Math 6+ remain available within that course.
+- Tests cover the course boundary and the selected units. The app does not claim official FastBridge questions, scores, or percentiles.
+
+This milestone depends on the content map and course selection.
+
+### 5. Preserve result labels
+
+**Status: Not complete.**
+
+Complete when:
+
+- Every answer saves its course, unit, skill, question version, and displayed unit name.
+- Completed checks, history, and shared results show the saved unit name even if the course map later changes.
+- Older results stay readable without inventing missing labels; the app says when a past unit name is unavailable.
+
+### 6. Review before release
+
+**Status: Not complete.** Release review follows the preceding milestones.
+
+Complete when:
+
+- Every listed unit and skill is checked against its source and a working question type.
+- Repeatable examples and edge cases confirm generated answers.
+- Course selection, pause and resume, older data, and completed, historical, and shared result views pass review.
+- Any incomplete course and unconfirmed pathway remains identified as a gap.
 
 ## Completion rule
 
@@ -90,9 +121,11 @@ Unconfirmed courses and missing topics remain visible as gaps.
 Do not claim full LWSD coverage until the Grade 6 school pathways and unit maps are complete.
 
 The existing profile, shared home, storage, history, and sharing work remains separate.
-The Azure deployment access problem is unchanged.
 
-## Remembered profiles
+## Future: remembered profile access
+
+The current profile link has no password. Anyone with the link can open its results and add checks.
+The following describes the intended access behavior, not a login that exists today.
 
 Each browser remembers every profile after a successful login.
 The app home shows remembered profiles for one-click access.

@@ -8,12 +8,12 @@
   <meta name="description" content="Adaptive math check for home practice.">
   <title>Adaptive Math Check</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="adaptive.css?v=6">
+  <link rel="stylesheet" href="adaptive.css?v=11">
 </head>
 <body>
   <header class="test-bar">
     <div class="test-bar-left">
-      <a class="home-link" href="./">Math Practice</a>
+      <a class="home-link" id="home-link" href="./">Practice</a>
       <span id="learner-name" class="learner-name"></span>
     </div>
     <div class="test-bar-center" id="progress-area" hidden>
@@ -21,7 +21,7 @@
       <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-label="Check progress"><div id="progress-fill"></div></div>
     </div>
     <div class="test-bar-right">
-      <a class="bar-button" id="cogat-link" href="cogat.html">CogAT practice</a>
+      <button type="button" id="switch-app" class="bar-button" hidden>Switch app</button>
       <button type="button" id="switch-profile" class="bar-button" hidden>Switch profile</button>
       <button type="button" id="pause-button" class="bar-button" hidden>Pause</button>
     </div>
@@ -42,6 +42,22 @@
       <p class="note">This browser remembers each profile until you remove it. Results are also saved online, so a profile link opens them on any device.</p>
     </section>
 
+    <section id="app-screen" class="stage" aria-labelledby="app-title" hidden>
+      <h1 id="app-title">What do you want to practice?</h1>
+      <div class="app-picker">
+        <button type="button" class="app-choice" id="app-math">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1f4e79"/><path d="M34 26v28M20 40h28M72 40h28M24 74l20 20M44 74 24 94M72 78h28M72 90h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+          <span>Math</span>
+          <span class="status">Grades 1 to 6</span>
+        </button>
+        <button type="button" class="app-choice" id="app-cogat">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1d6b3a"/><circle cx="38" cy="40" r="16" fill="#fff"/><path d="M82 22 100 56H64Z" fill="#fff"/><rect x="24" y="70" width="30" height="30" rx="4" fill="#fff"/><path d="M68 85h28M84 73l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>CogAT</span>
+          <span class="status">Kindergarten to Grade 6</span>
+        </button>
+      </div>
+    </section>
+
     <section id="start-screen" class="stage" aria-labelledby="start-title" hidden>
       <h1 id="start-title">Which grade are you in?</h1>
       <div class="learners" id="learner-list">
@@ -58,6 +74,7 @@
         <summary>Saved results</summary>
         <ul id="result-list" class="saved-results"></ul>
       </details>
+      <div class="score-history" id="score-graph" hidden></div>
       <div class="share" id="share-area" hidden>
         <h2>Share profile</h2>
         <label for="share-link">Link to this profile</label>
@@ -75,7 +92,7 @@
     <section id="intro-screen" class="stage" aria-labelledby="intro-title" hidden>
       <h1 id="intro-title">Grade <span id="intro-name"></span> math check</h1>
       <p class="lead">You will answer 25 to 30 math questions, one at a time. Some are easy and some are tricky. Do your best and keep going.</p>
-      <p class="note" id="course-note" hidden>Grade 6 follows the Math 6+ course outline (Desmos Accelerated 6, 8 units). Inglewood Middle School says all Grade 6 students take Math 6+. Some units use Grade 7 standards. We did not confirm the exact edition your school uses. This is practice, not a school test.</p>
+      <p class="note" id="course-note" hidden>Grade 6 follows the Math 6+ course outline (Desmos Accelerated 6, 8 units). Inglewood Middle School says all Grade 6 students take Math 6+. Some units use Grade 7 standards. The exact edition used at your school is unconfirmed. This is practice, not a school test.</p>
       <ol class="steps">
         <li>Choose or type your answer.</li>
         <li>Press <strong>Next</strong>. You cannot go back.</li>
@@ -121,15 +138,18 @@
       <div id="done-summary" class="done-summary"></div>
       <p class="note" id="result-save-status" role="status"></p>
       <div class="share" id="result-share-area" hidden>
-        <h2>Share results</h2>
-        <label for="result-share-link">Link to this check and its answers</label>
-        <div class="profile-add-row">
-          <input id="result-share-link" type="text" readonly>
-          <button type="button" id="result-share-copy" class="secondary">Copy link</button>
-          <button type="button" id="result-share-send" class="secondary">Share results</button>
+        <h2>Share this result</h2>
+        <p class="note">The link shows only this check and its answers. It does not open the profile or other results.</p>
+        <button type="button" id="result-share-make" class="secondary">Make a link to this result</button>
+        <div id="result-share-ready" hidden>
+          <label for="result-share-link">Link to this result</label>
+          <div class="profile-add-row">
+            <input id="result-share-link" type="text" readonly>
+            <button type="button" id="result-share-copy" class="secondary">Copy link</button>
+            <button type="button" id="result-share-send" class="secondary">Share result</button>
+          </div>
+          <figure class="share-qr" id="result-share-qr" hidden></figure>
         </div>
-        <figure class="share-qr" id="result-share-qr" hidden></figure>
-        <p class="note">This link opens this check, but also gives access to the whole profile. Anyone with it can see all results and add new checks.</p>
         <p class="note" id="result-share-note" role="status"></p>
       </div>
       <button type="button" id="new-check-button" class="secondary">Back to start</button>
@@ -141,14 +161,16 @@
     </details>
   </main>
 
-  <script src="section-tasks.js"></script>
-  <script src="curriculum.js"></script>
+  <script src="section-tasks.js?v=1"></script>
+  <script src="curriculum.js?v=1"></script>
   <script src="answer-checker.js"></script>
   <script src="math6plus-tasks.js?v=1"></script>
   <script src="adaptive-engine.js?v=5"></script>
-  <script src="profiles.js?v=3"></script>
-  <script src="profile-sync.js?v=2"></script>
+  <script src="profiles.js?v=4"></script>
+  <script src="scores.js?v=1"></script>
+  <script src="profile-sync.js?v=3"></script>
+  <script src="result-share.js?v=1"></script>
   <script src="qrcodegen.js"></script>
-  <script src="adaptive.js?v=7"></script>
+  <script src="adaptive.js?v=12"></script>
 </body>
 </html>

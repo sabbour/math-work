@@ -15,60 +15,147 @@
       for (const grade of [1, 2, 3, 4, 5, 6]) {
         for (const part of ["current", "history", "units"]) keys.push(`math-adaptive-v2-grade${grade}-${part}`);
       }
-      const legacyKeys = ["math-adaptive-v1-laila-history", "math-adaptive-v2-laila-history",
-        "math-adaptive-v1-moustafa-history", "math-adaptive-v2-moustafa-history"];
+      const legacyKeys = ["math-adaptive-v1-prior-learner-history", "math-adaptive-v2-previous-device-history",
+        "math-adaptive-v1-invalid-grade-history", "math-adaptive-v2-p0123456789abcdef-grade1-history"];
       keys.push(...legacyKeys, "math-profiles-v1");
       const backup = keys.map(key => [key, localStorage.getItem(key)]);
       const created = [];
       const restore = (storage, key, value) => value === null ? storage.removeItem(key) : storage.setItem(key, value);
       const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const checkProfileTiles = doc => {
+        const rows = [...doc.querySelectorAll("#profile-list .profile-row")];
+        const appScreen = doc.getElementById("app-screen");
+        const hidden = appScreen.hidden;
+        appScreen.hidden = false;
+        try {
+          const appWidth = appScreen.querySelector(".app-choice").getBoundingClientRect().width;
+          for (const row of rows) {
+            const width = row.getBoundingClientRect().width;
+            assert(Math.abs(width - appWidth) <= 1, "Profile tiles match the app tile width without stretching.");
+          }
+        } finally {
+          appScreen.hidden = hidden;
+        }
+        for (const row of rows) {
+          const box = row.getBoundingClientRect();
+          assert(Math.abs(box.width - box.height) <= 1, "Profile tiles are square.");
+          const enter = row.querySelector(".profile-enter");
+          const remove = row.querySelector(".profile-remove");
+          if (enter.dataset.profile === "") {
+            assert(!remove, "Earlier results has no remove button.");
+            continue;
+          }
+          const name = enter.querySelector("strong").textContent;
+          const removeBox = remove.getBoundingClientRect();
+          const avatarBox = enter.querySelector(".avatar").getBoundingClientRect();
+          assert(remove === enter.nextElementSibling, "Select and remove controls are siblings.");
+          assert(remove.type === "button" && remove.querySelector("svg"), "The remove control is a button with an icon.");
+          assert(remove.getAttribute("aria-label").includes(name) && remove.title.includes(name), "The remove control names the learner accessibly.");
+          assert(removeBox.width >= 44 && removeBox.height >= 44, "The remove target is at least 44 pixels.");
+          assert(removeBox.left >= avatarBox.right || removeBox.right <= avatarBox.left ||
+            removeBox.top >= avatarBox.bottom || removeBox.bottom <= avatarBox.top, "The remove button does not cover the avatar.");
+        }
+      };
       const load = (query = "") => new Promise(resolve => {
         frame.onload = resolve;
         frame.src = `../index.html?browser-check=${Date.now()}${query}`;
       });
       let profileId = null;
-      const enter = doc => doc.querySelector(`[data-profile="${profileId}"]`).click();
+      const pickMath = doc => { if (!doc.getElementById("app-screen").hidden) doc.getElementById("app-math").click(); };
+      const enter = doc => { doc.querySelector(`[data-profile="${profileId}"]`).click(); pickMath(doc); };
       try {
         for (const key of legacyKeys) localStorage.removeItem(key);
         localStorage.removeItem("math-profiles-v1");
-        const earlier = text => [{ summary: { finishedAt: Date.now(), estimate: { text }, correct: 0, total: 1, path: [], domains: [] }, answers: [] }];
-        localStorage.setItem("math-adaptive-v2-laila-history", JSON.stringify(earlier("Earlier Grade 1")));
-        localStorage.setItem("math-adaptive-v1-moustafa-history", JSON.stringify(earlier("Earlier Grade 5")));
+        const earlier = (text, grade, total = 1) => [{ summary: {
+          grade, finishedAt: Date.now() + grade * 10 + total, estimate: { grade, text },
+          correct: 0, total, path: [], domains: []
+        }, answers: [] }];
+        localStorage.setItem("math-adaptive-v1-prior-learner-history", JSON.stringify(earlier("Earlier Grade 1", 1, 2)));
+        localStorage.setItem("math-adaptive-v2-previous-device-history", JSON.stringify(earlier("Earlier Grade 5", 5, 3)));
+        localStorage.setItem("math-adaptive-v1-invalid-grade-history", JSON.stringify([
+          { summary: { finishedAt: 1, estimate: { grade: 1 }, correct: 0, total: 4 }, answers: [] },
+          { summary: { grade: "2", finishedAt: 2, estimate: { grade: 2 }, correct: 0, total: 5 }, answers: [] },
+          { summary: { grade: 7, finishedAt: 3, estimate: { grade: 1 }, correct: 0, total: 6 }, answers: [] }
+        ]));
+        localStorage.setItem("math-adaptive-v2-p0123456789abcdef-grade1-history", JSON.stringify(earlier("Profile-owned Grade 1", 1, 7)));
         for (const grade of [1, 2, 3, 4, 5, 6]) {
-          localStorage.setItem(`math-adaptive-v2-grade${grade}-history`, JSON.stringify(earlier(`Earlier saved Grade ${grade}`)));
+          localStorage.setItem(`math-adaptive-v2-grade${grade}-history`, JSON.stringify(earlier(`Earlier saved Grade ${grade}`, grade)));
         }
         await load();
         assert(!frame.contentDocument.getElementById("profile-screen").hidden, "The page opens on the profile list.");
+        assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "The initial header is neutral.");
+        assert(frame.contentDocument.getElementById("switch-app").hidden, "The cross-app link is hidden on the profile chooser.");
         assert(frame.contentDocument.querySelector('[data-profile=""]'), "Results saved before profiles stay available.");
+        frame.style.width = "1100px";
+        checkProfileTiles(frame.contentDocument);
+        frame.style.width = "375px";
+        checkProfileTiles(frame.contentDocument);
+        assert(frame.contentDocument.documentElement.scrollWidth <= frame.clientWidth, "The profile chooser has no horizontal overflow at 375px.");
         assert(frame.contentDocument.getElementById("parent-area").getClientRects().length === 0, "Saved results stay hidden before a new check.");
         assert(frame.contentDocument.getElementById("parent-results").childElementCount === 0, "Earlier results are not rendered.");
+        frame.contentDocument.querySelector('[data-profile=""]').click();
+        const resultGrades = [...frame.contentDocument.querySelectorAll("#result-list [data-result-grade]")].map(button => Number(button.dataset.resultGrade));
+        assert(resultGrades.length === 8, "Only histories with a supported summary grade are shown.");
+        assert(resultGrades.filter(grade => grade === 1).length === 2, "Valid Grade 1 history stays with Grade 1.");
+        assert(resultGrades.filter(grade => grade === 5).length === 2, "Valid Grade 5 history stays with Grade 5.");
+        assert([2, 3, 4, 6].every(grade => resultGrades.filter(item => item === grade).length === 1), "Legacy history does not cross grade boundaries.");
+        frame.contentDocument.getElementById("switch-profile").click();
 
         for (const name of ["Test learner", "Second learner"]) {
           frame.contentDocument.getElementById("profile-name").value = name;
           frame.contentDocument.getElementById("profile-form").requestSubmit();
-          assert(!frame.contentDocument.getElementById("start-screen").hidden, "Adding a profile opens the grade picker.");
+          assert(!frame.contentDocument.getElementById("app-screen").hidden, "Adding a profile opens the app chooser.");
+          assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "The app chooser keeps a neutral header.");
+          assert(frame.contentDocument.getElementById("switch-app").hidden, "The app chooser hides cross-app navigation.");
+          pickMath(frame.contentDocument);
+          assert(!frame.contentDocument.getElementById("start-screen").hidden, "Picking Math opens the grade picker.");
+          assert(frame.contentDocument.getElementById("home-link").textContent === "Math Practice", "Selecting Math restores its subject header.");
+          assert(!frame.contentDocument.getElementById("switch-app").hidden, "Selecting Math shows Switch app.");
           assert(frame.contentDocument.getElementById("learner-name").textContent === name, "The header shows the profile name.");
           created.push(JSON.parse(localStorage.getItem("math-profiles-v1"))[0].id);
           frame.contentDocument.getElementById("switch-profile").click();
+          assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "Switching profiles restores a neutral header.");
+          assert(frame.contentDocument.getElementById("switch-app").hidden, "Switching profiles hides cross-app navigation.");
         }
         profileId = created[0];
         await load();
         const remembered = [...frame.contentDocument.querySelectorAll("[data-profile]:not([data-profile=''])")];
         assert(remembered.length === 2, "This browser remembers both profiles after a reload.");
+        checkProfileTiles(frame.contentDocument);
         enter(frame.contentDocument);
         assert(!frame.contentDocument.getElementById("start-screen").hidden, "One click opens a remembered profile.");
         assert(!frame.contentDocument.getElementById("share-area").hidden, "The start screen has a place for this profile's link.");
         assert(frame.contentDocument.getElementById("save-status").textContent !== "", "The start screen says where results are saved.");
         await load("&profile=test%20LEARNER");
+        assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "A profile URL opens with a neutral app chooser header.");
+        assert(frame.contentDocument.getElementById("switch-app").hidden, "A profile URL chooser hides cross-app navigation.");
+        pickMath(frame.contentDocument);
         assert(!frame.contentDocument.getElementById("start-screen").hidden, "A profile link opens the grade picker.");
         assert(frame.contentDocument.getElementById("learner-name").textContent === "Test learner", "A profile link opens the matching profile.");
         assert(JSON.parse(localStorage.getItem("math-profiles-v1")).length === 2, "A link to a known profile does not add a copy.");
         await load("&profile=Linked%20learner");
+        pickMath(frame.contentDocument);
         const profilesNow = JSON.parse(localStorage.getItem("math-profiles-v1"));
         created.push(profilesNow[0].id);
         assert(profilesNow.length === 3 && profilesNow[0].name === "Linked learner", "A link to a new name adds that profile on this browser.");
         assert(frame.contentDocument.getElementById("learner-name").textContent === "Linked learner", "A link to a new name opens it.");
         frame.contentDocument.getElementById("switch-profile").click();
+        const longName = "Neutral learner " + "x".repeat(24);
+        frame.contentDocument.getElementById("profile-name").value = longName;
+        frame.contentDocument.getElementById("profile-form").requestSubmit();
+        assert(JSON.parse(localStorage.getItem("math-profiles-v1"))[0].name.length === 40, "Profile names retain the 40-character limit.");
+        assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "Adding a long-named profile keeps the chooser neutral.");
+        frame.contentDocument.getElementById("switch-profile").click();
+        frame.style.width = "1100px";
+        checkProfileTiles(frame.contentDocument);
+        frame.style.width = "375px";
+        checkProfileTiles(frame.contentDocument);
+        assert(frame.contentDocument.documentElement.scrollWidth <= frame.clientWidth, "Long profile names do not overflow at 375px.");
+        frame.style.width = "320px";
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        checkProfileTiles(frame.contentDocument);
+        assert(frame.contentDocument.documentElement.scrollWidth <= frame.clientWidth, "Long profile names do not overflow at 320px.");
+        frame.style.width = "375px";
         assert(!new URL(frame.contentWindow.location.href).searchParams.has("profile"), "Switching profiles removes the name from the address bar.");
 
         for (const grade of [1, 2, 3, 4, 5, 6]) {
@@ -175,19 +262,22 @@
         const secondKey = `math-adaptive-v2-p${created[1]}-grade1-current`;
         localStorage.setItem(secondKey, JSON.stringify({ answers: [] }));
         frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`).click();
+        pickMath(frame.contentDocument);
         frame.contentDocument.querySelector('[data-grade="1"]').click();
         assert(frame.contentDocument.getElementById("resume-button").hidden, "The second profile does not inherit the first profile's check.");
         frame.contentDocument.getElementById("switch-profile").click();
         frame.contentWindow.confirm = () => false;
         frame.contentDocument.querySelector(`[data-remove="${created[1]}"]`).click();
         assert(localStorage.getItem(secondKey) !== null, "Cancelling removal preserves saved checks.");
+        assert(!frame.contentDocument.getElementById("profile-screen").hidden && frame.contentDocument.getElementById("app-screen").hidden, "Canceling removal does not select the learner.");
+        assert(frame.contentDocument.getElementById("home-link").textContent === "Practice", "Canceling removal keeps the neutral chooser header.");
         frame.contentWindow.confirm = () => true;
         frame.contentDocument.querySelector(`[data-remove="${created[1]}"]`).click();
         assert(!frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`), "Removal clears the profile from the list.");
         assert(localStorage.getItem(secondKey) === null, "Removal clears only that profile's saved checks.");
         assert(frame.contentDocument.querySelector(`[data-profile="${profileId}"]`), "Removal preserves the other profile.");
         assert(localStorage.getItem(`math-adaptive-v2-p${profileId}-grade1-history`) !== null, "Removal preserves another profile's results.");
-        assert(localStorage.getItem("math-adaptive-v2-laila-history") !== null, "Removal preserves earlier results.");
+        assert(localStorage.getItem("math-adaptive-v1-prior-learner-history") !== null, "Removal preserves earlier results.");
         await load();
         assert(!frame.contentDocument.querySelector(`[data-profile="${created[1]}"]`), "The removed profile stays removed after reload.");
         output.textContent = "Adaptive browser checks passed: remembered profiles, profile links, removal, Grade 6 Math 6+, units, answers, pause, reload, results, and small-screen layout.";

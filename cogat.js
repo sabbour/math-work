@@ -4,11 +4,14 @@
   const C = window.CogatItems;
   const profiles = window.MathProfiles;
   const sync = window.MathSync;
+  const scores = window.MathScores;
+  const share = window.MathShare;
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const prefix = id => `math-adaptive-v2-p${id}-`;
   const HISTORY = "cogat-history";
   const CURRENT = "cogat-current";
+  const SCORES = "cogat-scores";
   const SCREENS = [...document.querySelectorAll("main > section")].map(section => section.id);
   const LETTERS = "ABCDE";
   const RUN_PHASES = ["intro", "practice", "ready", "test", "review", "break"];
@@ -24,6 +27,7 @@
   let timerId = null;
   let lastTick = 0;
   let lastSave = 0;
+  let shared = false;
 
   // ---------- Safe DOM building ----------
   function el(tag, attrs = {}, ...kids) {
@@ -37,6 +41,9 @@
     node.append(...kids.flat().filter(kid => kid !== null && kid !== undefined));
     return node;
   }
+  // Keeps short labels like "Grade 4" or "10 minutes" on one line.
+  const keep = text => String(text).replace(/ /g, "\u00a0");
+  const levelTitle = lvl => `${keep(C.levelName(lvl))}\u00a0· ${keep(C.gradeName(lvl))}`;
   const NS = "http://www.w3.org/2000/svg";
   function svg(tag, attrs = {}, ...kids) {
     const node = document.createElementNS(NS, tag);
@@ -47,11 +54,14 @@
   const clamp = (n, low, high) => Math.min(high, Math.max(low, Number(n) || 0));
 
   function show(id) {
+    hush();
     for (const screen of SCREENS) $(screen).hidden = screen !== id;
+    const chooser = id === "profile-screen" || id === "app-screen";
     const inRun = Boolean(run) && ["section-screen", "ready-screen", "question-screen", "review-screen", "break-screen"].includes(id);
     $("pause-button").hidden = !inRun;
     $("switch-profile").hidden = !owner || inRun || id === "pause-screen" || id === "profile-screen";
-    $("math-link").hidden = inRun || id === "pause-screen";
+    $("home-link").textContent = chooser ? "Practice" : "CogAT Practice";
+    $("switch-app").hidden = !owner || chooser || inRun || id === "pause-screen";
     $("progress-area").hidden = !(inRun && ["question-screen", "review-screen"].includes(id));
     $("learner-name").textContent = owner ? owner.name || "" : "";
     if (!inRun) stopTimer();
@@ -133,15 +143,23 @@
     const [x0, y0, x1, y1] = region.map(n => n * 30);
     out.append(svg("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "#fff", stroke: "#142536", "stroke-width": 2.5 }));
     if (options.fold === "v") {
-      out.append(svg("line", { x1: 60, y1: y0, x2: 60, y2: y1, stroke: "#1f6fb2", "stroke-width": 2.5, "stroke-dasharray": "6 5" }));
+      const mid = (x0 + x1) / 2;
+      const half = (x1 - x0) / 2;
       const y = (y0 + y1) / 2;
-      out.append(svg("path", { d: `M24 ${y} Q60 ${y - 34} 92 ${y}`, fill: "none", stroke: "#1f6fb2", "stroke-width": 3 }));
-      out.append(svg("polygon", { points: `98,${y + 2} 84,${y - 4} 90,${y + 10}`, fill: "#1f6fb2" }));
+      const a = mid - half * 0.6;
+      const b = mid + half * 0.53;
+      out.append(svg("line", { x1: mid, y1: y0, x2: mid, y2: y1, stroke: "#1f6fb2", "stroke-width": 2.5, "stroke-dasharray": "6 5" }));
+      out.append(svg("path", { d: `M${a} ${y} Q${mid} ${y - 34} ${b} ${y}`, fill: "none", stroke: "#1f6fb2", "stroke-width": 3 }));
+      out.append(svg("polygon", { points: `${b + 6},${y + 2} ${b - 8},${y - 4} ${b - 2},${y + 10}`, fill: "#1f6fb2" }));
     } else if (options.fold === "h") {
-      out.append(svg("line", { x1: x0, y1: 60, x2: x1, y2: 60, stroke: "#1f6fb2", "stroke-width": 2.5, "stroke-dasharray": "6 5" }));
+      const mid = (y0 + y1) / 2;
+      const half = (y1 - y0) / 2;
       const x = (x0 + x1) / 2;
-      out.append(svg("path", { d: `M${x} 24 Q${x + 34} 60 ${x} 92`, fill: "none", stroke: "#1f6fb2", "stroke-width": 3 }));
-      out.append(svg("polygon", { points: `${x - 2},98 ${x + 4},84 ${x - 10},90`, fill: "#1f6fb2" }));
+      const a = mid - half * 0.6;
+      const b = mid + half * 0.53;
+      out.append(svg("line", { x1: x0, y1: mid, x2: x1, y2: mid, stroke: "#1f6fb2", "stroke-width": 2.5, "stroke-dasharray": "6 5" }));
+      out.append(svg("path", { d: `M${x} ${a} Q${x + 34} ${mid} ${x} ${b}`, fill: "none", stroke: "#1f6fb2", "stroke-width": 3 }));
+      out.append(svg("polygon", { points: `${x - 2},${b + 6} ${x + 4},${b - 8} ${x - 10},${b - 2}`, fill: "#1f6fb2" }));
     }
     for (const [c, r] of options.holes || []) {
       out.append(svg("circle", { cx: clamp(c, 0, 3) * 30 + 15, cy: clamp(r, 0, 3) * 30 + 15, r: 7, fill: "#142536" }));
@@ -150,12 +168,12 @@
   }
 
   function paperSteps(v) {
-    const folds = (Array.isArray(v.folds) ? v.folds : []).filter(f => f === "v" || f === "h").slice(0, 2);
+    const folds = (Array.isArray(v.folds) ? v.folds : []).filter(f => f === "v" || f === "h").slice(0, 3);
     let region = [0, 0, 4, 4];
     const steps = [];
     folds.forEach((fold, i) => {
       steps.push(el("figure", { class: "cg-step" }, sheet(region, { fold, ghost: i > 0, label: fold === "v" ? "Fold the left side over to the right" : "Fold the top down" }), el("figcaption", { text: `${i + 1}. Fold` })));
-      region = fold === "v" ? [2, region[1], 4, region[3]] : [region[0], 2, region[2], 4];
+      region = fold === "v" ? [(region[0] + region[2]) / 2, region[1], region[2], region[3]] : [region[0], (region[1] + region[3]) / 2, region[2], region[3]];
     });
     steps.push(el("figure", { class: "cg-step" }, sheet(region, { ghost: true, holes: v.holes, label: "Holes are punched in the folded paper" }), el("figcaption", { text: `${folds.length + 1}. Punch` })));
     return el("div", { class: "cg-paper-steps" }, steps);
@@ -164,6 +182,15 @@
   const blank = () => el("span", { class: "cg-blank", text: "?", "aria-label": "missing" });
   const arrow = () => el("span", { class: "cg-arrow", text: "→", "aria-hidden": "true" });
   const cell = item => el("div", { class: "cg-cell" }, visual(item));
+
+  function beadString(n, b, label) {
+    const count = clamp(n, 0, 20);
+    const bead = { ...(b || {}), rot: 0 };
+    return el("span", { class: "cg-string", role: "img", "aria-label": `${count} ${describe(bead)} beads` },
+      el("span", { class: "cg-string-beads", "aria-hidden": "true" }, Array.from({ length: count }, () => shape(bead, 16))),
+      label ? el("span", { class: "cg-string-count", text: String(count), "aria-hidden": "true" }) : null);
+  }
+  const duo = d => el("span", { class: "cg-duo" }, (d || []).slice(0, 2).map(figure));
 
   function visual(v) {
     if (!v) return blank();
@@ -191,6 +218,10 @@
       case "beads": return el("span", { class: "cg-beads", role: "img", "aria-label": (v.b || []).map(describe).join(", ") }, (v.b || []).map(b => shape({ ...b, rot: 0 }, 34)));
       case "fig": return figure(v.f || {});
       case "figs": return el("div", { class: "cg-figs" }, (v.f || []).map(f => el("div", { class: "cg-cell" }, figure(f))));
+      case "string": return beadString(v.n, v.b, v.label);
+      case "strings": return el("div", { class: "cg-strings" }, (v.n || []).map(n => el("div", { class: "cg-cell" }, beadString(n, v.b, v.label))), el("div", { class: "cg-cell" }, blank()));
+      case "duo": return duo(v.d);
+      case "duos": return el("div", { class: "cg-figs" }, (v.d || []).map(d => el("div", { class: "cg-cell" }, duo(d))));
       case "paper": return paperSteps(v);
       case "holes": return sheet([0, 0, 4, 4], { holes: v.h || [], label: `Open paper with ${(v.h || []).length} holes` });
       default: return el("span");
@@ -199,14 +230,25 @@
 
   // ---------- Reading out loud ----------
   const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
-  function speak(words) {
+  function speak(words, onstart) {
     if (!canSpeak || !words) return;
     window.speechSynthesis.cancel();
     const talk = new SpeechSynthesisUtterance(words);
     talk.rate = 0.9;
+    if (onstart) talk.onstart = onstart;
     window.speechSynthesis.speak(talk);
   }
   const hush = () => canSpeak && window.speechSynthesis.cancel();
+
+  function speakOnce(words) {
+    if (!run || (run.spoken || []).includes(words)) return;
+    const active = run;
+    speak(words, () => {
+      if (run !== active) return;
+      run.spoken = [...new Set([...(run.spoken || []), words])];
+      saveRun();
+    });
+  }
 
   // ---------- Directions for each part (written for this app) ----------
   function directions(kind, lvl) {
@@ -219,7 +261,7 @@
       "verbal-classification": "The three words are alike in some way. Pick the word that belongs with them.",
       "number-analogies": small ? "The two boxes on top go together in some way. Pick the box that goes with the bottom box in the same way." : "Each pair of numbers follows the same rule. Find the rule. Then pick the number that follows the rule for the last pair.",
       "number-puzzles": lvl <= 7 ? "The second train must carry the same number of things as the first train. Pick the car that makes them the same." : "Pick the number that should go in place of the question mark.",
-      "number-series": small ? "The beads on the string make a pattern. Pick the bead that comes next." : "The numbers make a pattern. Pick the number that comes next.",
+      "number-series": small ? "Each string has some beads. Pick the string of beads that comes next." : lvl === 9 ? "The numbers or the strings of beads make a pattern. Pick the one that comes next." : "The numbers make a pattern. Pick the number that comes next.",
       "figure-matrices": "The two shapes on top go together in some way. Pick the shape that goes with the bottom shape in the same way.",
       "paper-folding": "A sheet of paper is folded, and then holes are punched in it. Pick the picture that shows the paper when it is opened up.",
       "figure-classification": "The shapes on top are alike in some way. Pick the shape that belongs with them."
@@ -243,13 +285,16 @@
       el("button", { type: "button", class: "learner profile-enter", "data-profile": profile.id },
         el("span", { class: "avatar", "aria-hidden": "true", text: profile.name.charAt(0).toUpperCase() }),
         el("span", { class: "learner-text" }, el("strong", { text: profile.name }), el("span", { class: "status", text: `Last used ${new Date(profile.lastUsed).toLocaleDateString()}` }))),
-      el("button", { type: "button", class: "link-button profile-remove", "data-remove": profile.id, "aria-label": `Remove ${profile.name} from this browser`, text: "Remove" })));
+      el("button", { type: "button", class: "profile-remove", "data-remove": profile.id, "aria-label": `Remove ${profile.name} from this browser`, title: `Remove ${profile.name}` },
+        svg("svg", { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true", focusable: "false" },
+          svg("path", { d: "M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" })))));
     $("profile-list").replaceChildren(...rows);
     $("profile-list").hidden = !rows.length;
   }
 
   function showProfiles(message) {
     profileVersion++;
+    profiles.clearCurrent();
     owner = null;
     run = null;
     viewing = null;
@@ -276,7 +321,7 @@
     $("profile-name").focus();
   }
 
-  async function enterProfile(id) {
+  async function enterProfile(id, direct) {
     const version = ++profileVersion;
     owner = profiles.touch(id);
     if (!owner) return renderProfiles();
@@ -285,6 +330,7 @@
     $("profile-message").textContent = "";
     $("result-message").textContent = "";
     showLevels();
+    if (!direct && pendingResult === null) show("app-screen");
     if (pendingResult !== null) {
       const wanted = pendingResult;
       pendingResult = null;
@@ -309,7 +355,7 @@
         if (result) showResult(result, false);
         else {
           showLevels();
-          $("result-message").textContent = "This result was not found. It may be older than the 20 newest results.";
+          $("result-message").textContent = "This result was not found. Only the 20 newest results are kept.";
         }
       } catch {
         loadingResult = false;
@@ -347,8 +393,8 @@
     hush();
     const buttons = C.LEVELS.map(lvl => el("button", { type: "button", class: "learner", "data-level": lvl },
       el("span", { class: "avatar", "aria-hidden": "true", text: lvl === 6 ? "K" : String(lvl - 6) }),
-      el("span", { class: "learner-text" }, el("strong", { text: `${C.levelName(lvl)} · ${C.gradeName(lvl)}` }),
-        el("span", { class: "status", text: C.timed(lvl) ? "Words and numbers · 10 minutes for each part" : "Pictures · Read out loud · No time limit" }))));
+      el("span", { class: "learner-text" }, el("strong", { text: keep(C.levelName(lvl)) }), el("span", { class: "cg-grade", text: C.gradeName(lvl) }),
+        el("span", { class: "status", text: C.timed(lvl) ? `Words and numbers\u00a0· ${keep("10 minutes")} for each part` : `Pictures\u00a0· ${keep("Read out loud")}\u00a0· ${keep("No time limit")}` }))));
     $("level-list").replaceChildren(...buttons);
     const current = read(CURRENT);
     const unfinished = current && Array.isArray(current.parts) && C.LEVELS.includes(current.level) ? current : null;
@@ -377,14 +423,26 @@
       return el("li", {}, el("button", { type: "button", class: "link-button", "data-result": result.id,
         text: `${new Date(result.summary.finishedAt).toLocaleDateString()} · ${C.levelName(result.level)} · ${batteryName(result.battery)} · ${right} of ${total} right` }));
     }));
+    scores.render($("score-graph"), scoreEntries(), "CogAT");
+  }
+
+  function scoreEntries() {
+    const found = history().map(result => ({
+      id: result.id, at: result.summary.finishedAt, ...score(result),
+      label: `${C.levelName(result.level)} · ${batteryName(result.battery)}`
+    }));
+    const saved = read(SCORES) || [];
+    const all = scores.add(saved, found);
+    if (JSON.stringify(all) !== JSON.stringify(saved)) write(SCORES, all);
+    return all;
   }
 
   function pickLevel(lvl) {
     level = lvl;
-    $("part-title").textContent = `${C.levelName(lvl)} · ${C.gradeName(lvl)}`;
+    $("part-title").textContent = levelTitle(lvl);
     $("part-lead").textContent = C.timed(lvl)
-      ? "Each part starts with practice questions. Then you have a time limit, like the real test. You can go back and change answers inside a part."
-      : "Each part starts with practice questions. Every question is read out loud. There is no time limit, like the real test.";
+      ? "Each part starts with practice questions. Then you have a time limit. You can go back and change answers inside a part."
+      : "Each part starts with practice questions. Each text is read out loud once. Press Read to me to hear it again. There is no time limit.";
     $("timer-option").hidden = !C.timed(lvl);
     renderParts();
     show("part-screen");
@@ -395,7 +453,7 @@
   function renderParts() {
     const length = chosenLength();
     const count = kinds => kinds.reduce((sum, kind) => sum + (length === "real" ? C.realCount(level, kind) : C.SHORT_COUNT), 0);
-    $("real-length-note").textContent = `${count(C.subtestsFor(level, "full"))} questions in the full test, the same as the real test`;
+    $("real-length-note").textContent = `${count(C.subtestsFor(level, "full"))} questions in the full test`;
     const options = ["verbal", "quantitative", "nonverbal", "full"].map(battery => {
       const kinds = C.subtestsFor(level, battery);
       const name = battery === "full" ? "Full test" : C.BATTERIES[battery].name;
@@ -445,14 +503,14 @@
       $("section-title").textContent = C.SUBTESTS[p.kind].name;
       $("section-directions").textContent = directions(p.kind, run.level);
       const rules = [`First, try ${p.practice.length} practice questions. They do not count.`];
-      if (C.primary(run.level)) rules.push("Every question is read out loud. Press Read to me to hear it again.", `Then answer ${p.questions.length} questions. There is no time limit.`);
+      if (C.primary(run.level)) rules.push("Each text is read out loud once. Press Read to me to hear it again.", `Then answer ${p.questions.length} questions. There is no time limit.`);
       else if (p.seconds) rules.push(`Then you have ${minuteWords(p.seconds)} for ${p.questions.length} questions. The clock shows the time left.`, "Do not spend too long on one question. If you are stuck, skip it and come back.");
       else rules.push(`Then answer ${p.questions.length} questions. You turned off the time limit.`);
       if (!C.primary(run.level)) rules.push("You can go back and change answers inside this part.");
       $("section-rules").replaceChildren(...rules.map(rule => el("li", { text: rule })));
       $("read-directions").hidden = !canSpeak;
       show("section-screen");
-      if (spoken && C.primary(run.level)) speak(directions(p.kind, run.level));
+      if (spoken && C.primary(run.level)) speakOnce(directions(p.kind, run.level));
       return;
     }
     if (run.phase === "ready") {
@@ -462,7 +520,7 @@
       $("ready-text").textContent = text;
       $("read-ready").hidden = !canSpeak;
       show("ready-screen");
-      if (spoken && C.primary(run.level)) speak(text);
+      if (spoken && C.primary(run.level)) speakOnce(text);
       return;
     }
     if (run.phase === "practice" || run.phase === "test") return showQuestion(spoken);
@@ -525,7 +583,7 @@
     setProgress();
     show("question-screen");
     if (run.phase === "test") startTimer();
-    if (spoken && C.primary(run.level)) speak(q.say || q.prompt);
+    if (spoken && C.primary(run.level)) speakOnce(q.say || q.prompt);
   }
 
   function showFeedback(q, chosen) {
@@ -603,6 +661,7 @@
     const results = [result, ...history().filter(item => item.id !== result.id)].slice(0, 20);
     while (results.length > 1 && JSON.stringify(results).length > 1500000) results.pop();
     write(HISTORY, results);
+    scoreEntries();
     write(CURRENT, null);
     run = null;
     showResult(result, true);
@@ -649,11 +708,13 @@
     level = result.level;
     const { right, total } = score(result);
     $("done-title").textContent = fresh ? "All done!" : "Saved results";
-    $("done-lead").textContent = `${owner.name} · ${C.levelName(result.level)} (${C.gradeName(result.level)}) · ${batteryName(result.battery)}. ${right} of ${total} right. ${new Date(result.summary.finishedAt).toLocaleString()}.`;
+    const finished = new Date(result.summary.finishedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    $("done-lead").textContent = `${owner ? `${owner.name}\u00a0· ` : ""}${keep(C.levelName(result.level))} (${keep(C.gradeName(result.level))})\u00a0· ${keep(batteryName(result.battery))}. ${keep(`${right} of ${total}`)} right. ${keep(finished)}.`;
     $("done-rows").replaceChildren(...result.parts.map(p => {
       const got = p.questions.filter((q, i) => p.answers[i] === q.answer).length;
-      const note = p.timedOut ? " (time ran out)" : p.seconds ? ` (used ${minutes(p.seconds - p.left)} of ${minutes(p.seconds)})` : "";
-      return el("tr", {}, el("td", { text: C.SUBTESTS[p.kind] ? C.SUBTESTS[p.kind].name : "" }), el("td", { text: `${got} of ${p.questions.length}${note}` }));
+      const note = p.timedOut ? "Time ran out" : p.seconds ? `Used ${minutes(p.seconds - p.left)} of ${minutes(p.seconds)}` : "";
+      return el("tr", {}, el("td", { text: C.SUBTESTS[p.kind] ? C.SUBTESTS[p.kind].name : "" }),
+        el("td", {}, `${got} of ${p.questions.length}`, note ? el("span", { class: "cg-used", text: note }) : null));
     }));
     let number = 0;
     $("review-list").replaceChildren(...result.parts.flatMap(p => p.questions.map((q, i) => {
@@ -677,11 +738,23 @@
 
   // ---------- Sharing ----------
   const profileLink = code => new URL(`cogat.html?p=${code}`, location.href).href;
-  const resultLink = () => {
-    const url = new URL(profileLink(owner.code));
-    url.searchParams.set("result", viewing.id);
-    return url.href;
-  };
+  async function makeResultLink() {
+    const area = $("result-share-area");
+    const key = area.dataset.key;
+    $("result-share-make").disabled = true;
+    $("result-share-note").textContent = "Making the link…";
+    try {
+      const link = await share.create("cogat", key, { result: viewing });
+      if (area.dataset.key !== key) return;
+      $("result-share-make").hidden = true;
+      $("result-share-ready").hidden = false;
+      renderShare("result-share", link, "Scan to open this result");
+    } catch {
+      if (area.dataset.key !== key) return;
+      $("result-share-make").disabled = false;
+      $("result-share-note").textContent = "Could not make the link. Check the internet connection, then try again.";
+    }
+  }
 
   function renderShare(name, link, caption) {
     const input = $(`${name}-link`);
@@ -711,14 +784,26 @@
   }
 
   function showShareLink() {
+    if (shared) {
+      $("share-area").hidden = $("result-share-area").hidden = true;
+      return;
+    }
     const linked = Boolean(owner && owner.id && owner.code);
     $("share-area").hidden = !owner;
     renderShare("share", linked ? profileLink(owner.code) : "", "Scan to open this profile");
     const onDone = !$("done-screen").hidden && viewing;
-    $("result-share-area").hidden = !(owner && onDone);
-    const ready = linked && onDone && !sync.pending(owner.id);
-    renderShare("result-share", ready ? resultLink() : "", "Scan to open these results");
-    $("result-save-status").textContent = onDone && !ready ? `Save these results online before sharing. ${statusText}` : statusText;
+    const area = $("result-share-area");
+    area.hidden = !(owner && onDone);
+    const key = owner && onDone ? `${owner.id}-${viewing.id}` : "";
+    if (area.dataset.key !== key) {
+      area.dataset.key = key;
+      $("result-share-make").hidden = false;
+      $("result-share-make").disabled = false;
+      $("result-share-ready").hidden = true;
+      renderShare("result-share", "", "");
+      $("result-share-note").textContent = "";
+    }
+    $("result-save-status").textContent = statusText;
     $("save-status").textContent = owner ? statusText : "";
     if (loadingResult || pendingResult !== null) return;
     const url = new URL(location.href);
@@ -731,8 +816,9 @@
   const STATUS = {
     saving: "Saving online…",
     saved: "Saved online. The link opens this profile and its results on any device.",
-    offline: "Saved on this browser. It could not be saved online yet. It will try again.",
-    missing: "Saved on this browser. The online copy of this profile was not found."
+    offline: "Saved on this browser. It will save online when it can.",
+    missing: "Saved on this browser. The online copy of this profile was not found.",
+    invalid: "Saved on this browser. The online save did not accept this data."
   };
   sync.onStatus((profile, kind, updated) => {
     if (!owner || owner.id !== profile.id) return;
@@ -760,7 +846,7 @@
   async function shareLink(name) {
     if (!navigator.share) return copyShareLink(name);
     try {
-      await navigator.share({ title: `${owner.name} - ${name === "share" ? "CogAT practice profile" : "CogAT practice results"}`, url: $(`${name}-link`).value });
+      await navigator.share({ title: name === "share" ? `${owner.name} - CogAT practice profile` : "CogAT practice result", url: $(`${name}-link`).value });
       $(`${name}-note`).textContent = "Link shared.";
     } catch (error) {
       $(`${name}-note`).textContent = error.name === "AbortError" ? "Sharing canceled." : "The link could not be shared. Use Copy link instead.";
@@ -782,6 +868,10 @@
     enterProfile(profile.id);
   });
   $("switch-profile").addEventListener("click", () => showProfiles());
+  $("switch-app").addEventListener("click", () => show("app-screen"));
+  $("app-cogat").addEventListener("click", showLevels);
+  $("app-math").addEventListener("click", () => location.assign(profiles.appLink("math")));
+  $("result-share-make").addEventListener("click", makeResultLink);
   $("level-list").addEventListener("click", event => {
     const button = event.target.closest("[data-level]");
     if (button) pickLevel(Number(button.dataset.level));
@@ -848,7 +938,7 @@
     saveRun();
     showQuestion(false);
     const q = p.practice[run.at];
-    if (C.primary(run.level)) speak(`${p.tries[run.at] === q.answer ? "That is right!" : "Not this time."} ${q.explain}`);
+    if (C.primary(run.level)) speakOnce(`${p.tries[run.at] === q.answer ? "That is right!" : "Not this time."} ${q.explain}`);
     $("next-button").focus();
   });
   $("next-button").addEventListener("click", next);
@@ -888,15 +978,45 @@
     $("pause-button").hidden = true;
   });
   $("continue-button").addEventListener("click", () => showPhase(false));
-  $("new-check-button").addEventListener("click", showLevels);
+  $("new-check-button").addEventListener("click", () => {
+    if (shared) return location.assign(new URL("cogat.html", location.href).href);
+    showLevels();
+  });
   for (const name of ["share", "result-share"]) {
     $(`${name}-copy`).addEventListener("click", () => copyShareLink(name));
     $(`${name}-send`).addEventListener("click", () => shareLink(name));
   }
 
+  async function openShared(id) {
+    shared = true;
+    $("done-title").textContent = "Opening the shared result…";
+    $("done-lead").textContent = "";
+    $("new-check-button").textContent = "Open CogAT practice";
+    show("done-screen");
+    showShareLink();
+    try {
+      const data = await share.load(id, "cogat");
+      if (!data) {
+        $("done-title").textContent = "Result not found";
+        $("done-lead").textContent = "This link does not open a result. Ask for a new link.";
+        return;
+      }
+      showResult(data.result, false);
+      $("done-title").textContent = "Shared CogAT result";
+      $("review-area").open = true;
+    } catch {
+      $("done-title").textContent = "Could not open the result";
+      $("done-lead").textContent = "Check the internet connection, then reload the page.";
+    }
+  }
+
   const code = params.get("p");
-  if (code) {
+  const sharedId = params.get("share");
+  const signedIn = params.get("app") === "cogat" ? profiles.current() : null;
+  if (sharedId !== null) openShared(sharedId);
+  else if (code) {
     showProfiles();
     openCode(code);
-  } else showProfiles();
+  } else if (signedIn) enterProfile(signedIn.id, true);
+  else showProfiles();
 })();

@@ -27,15 +27,15 @@ try {
   $student = ([Uri](Join-Path $root "print-student.html")).AbsoluteUri
   $parent = ([Uri](Join-Path $root "print-parent.html")).AbsoluteUri
   $pdfs = @(
-    @{ Path = "$root\math-foundations-student.pdf"; Url = "${student}?profile=moustafa"; Label = "Moustafa student" },
-    @{ Path = "$root\math-foundations-parent-key.pdf"; Url = "${parent}?profile=moustafa"; Label = "Moustafa parent" },
-    @{ Path = "$root\laila-math-foundations-student.pdf"; Url = "${student}?profile=laila"; Label = "Laila student" },
-    @{ Path = "$root\laila-math-foundations-parent-key.pdf"; Url = "${parent}?profile=laila"; Label = "Laila parent" }
+    @{ Path = "$root\math-foundations-student.pdf"; Url = "${student}?profile=grade5"; Label = "Grade 5 student" },
+    @{ Path = "$root\math-foundations-parent-key.pdf"; Url = "${parent}?profile=grade5"; Label = "Grade 5 parent" },
+    @{ Path = "$root\grade1-math-foundations-student.pdf"; Url = "${student}?profile=grade1"; Label = "Grade 1 student" },
+    @{ Path = "$root\grade1-math-foundations-parent-key.pdf"; Url = "${parent}?profile=grade1"; Label = "Grade 1 parent" }
   )
   $packetRoot = Join-Path $root "print-packets"
   New-Item -ItemType Directory -Path $packetRoot -Force | Out-Null
-  foreach ($profile in @("moustafa", "laila")) {
-    $prefix = if ($profile -eq "laila") { "laila-math-foundations" } else { "math-foundations" }
+  foreach ($profile in @("grade5", "grade1")) {
+    $prefix = if ($profile -eq "grade1") { "grade1-math-foundations" } else { "math-foundations" }
     for ($week = 1; $week -le 12; $week++) {
       $packet = "{0:D2}" -f $week
       $pdfs += @{

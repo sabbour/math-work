@@ -2,6 +2,7 @@
 
 // Saves each profile and its results online under a short code, so a link opens them on any device.
 const crypto = require("crypto");
+const { profileData } = require("../shared/validation");
 
 // No 0, O, 1, I, or L, so codes are easy to read and type.
 const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -53,7 +54,7 @@ async function handle(req, store) {
   const method = String(req.method || "").toUpperCase();
   const code = String((req.params && req.params.code) || "").toUpperCase();
   const raw = typeof req.rawBody === "string" ? req.rawBody : req.body ? JSON.stringify(req.body) : "";
-  if (raw.length > MAX_BYTES) return json(413, { error: "Too much data." });
+  if (Buffer.byteLength(raw) > MAX_BYTES) return json(413, { error: "Too much data." });
   let body = {};
   if (method !== "GET") {
     try {
@@ -61,7 +62,9 @@ async function handle(req, store) {
     } catch {
       return json(400, { error: "The data is not valid." });
     }
-    if (!body || typeof body.data !== "object" || Array.isArray(body.data) || !body.data) return json(400, { error: "The data is not valid." });
+    if (!body || !profileData(body.data) || (body.name !== undefined && (typeof body.name !== "string" || body.name.length > 40))) {
+      return json(400, { error: "The data is not valid." });
+    }
   }
 
   if (method === "POST" && !code) {

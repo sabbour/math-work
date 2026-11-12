@@ -17,9 +17,9 @@ for (const id of catalog.profileOrder) {
     if (!section.taskFamilies.includes(q.family)) section.taskFamilies.push(q.family);
     section.questionIds.push(q.id);
   }
-  if (id === "laila") for (const week of [1, 8]) {
+  if (id === "grade1") for (const week of [1, 8]) {
     const qs = data.sessions.filter(s => s.week === week).flatMap(s => [...s.core, ...s.additional, ...s.fastFacts]);
-    fs.writeFileSync(path.join(root, `laila-week-${week}-prompts.txt`), qs.map(line).join("\n") + "\n");
+    fs.writeFileSync(path.join(root, `grade1-week-${week}-prompts.txt`), qs.map(line).join("\n") + "\n");
   }
 }
 fs.writeFileSync(path.join(out, "im-sections.json"), JSON.stringify(Object.values(coverage), null, 2) + "\n");

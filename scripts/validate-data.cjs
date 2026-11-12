@@ -16,8 +16,12 @@ assert.notEqual(calculationKey(sum), calculationKey({ ...sum, prompt: "Amir adds
 
 for (const profileId of catalog.profileOrder) {
   const data = catalog.profiles[profileId];
-  const mainGrade = profileId === "laila" ? 1 : 5;
-  const gradeCounts = profileId === "laila" ? { 1: 648, 2: 72 } : { 4: 144, 5: 576 };
+  const mainGrade = profileId === "grade1" ? 1 : 5;
+  const gradeCounts = profileId === "grade1" ? { 1: 648, 2: 72 } : { 4: 144, 5: 576 };
+  const expectedPrefix = profileId === "grade1" ? "G1P" : "G5P";
+  assert.equal(data.id, profileId);
+  assert.equal(data.name, profileId === "grade1" ? "Grade 1 practice" : "Grade 5 practice");
+  assert.equal(data.generation.idPrefix, expectedPrefix);
   assert.equal(data.version, "7.1.0");
   assert.equal(data.sessions.length, 24);
   assert.equal(data.unitSessions.length, 16);
@@ -48,6 +52,7 @@ for (const profileId of catalog.profileOrder) {
     }
   }
   for (const q of [...mixed, ...data.unitSessions.flatMap(questionsFor), ...data.repairs]) {
+    assert.ok(q.id.startsWith(`${expectedPrefix}-`), `${q.id} profile prefix`);
     assert.ok(!ids.has(q.id), `duplicate ID ${q.id}`);
     ids.add(q.id);
     assert.ok(Object.hasOwn(gradeCounts, q.grade), `${q.id} unassigned grade`);
@@ -107,7 +112,7 @@ for (const profileId of catalog.profileOrder) {
       assert.equal(source.url, meta.url);
       (coverage[meta.id] ||= []).push(q.id);
     } else assert.equal(q.section, "fastFacts", `${q.id} missing section mapping`);
-    if (profileId === "laila") assert.doesNotMatch(q.prompt, /\bdraw\b/i);
+    if (profileId === "grade1") assert.doesNotMatch(q.prompt, /\bdraw\b/i);
   }
   for (const unit of data.coverageUnits) for (const section of unit.sections) {
     assert.ok(mixed.some(q => q.imSection?.id === section.id), `mixed bank missing ${section.id}`);

@@ -65,10 +65,25 @@ const server = http.createServer((req, res) => {
       const summary = { finishedAt: 100, estimate: { text: "Grade 1" }, correct: 1, total: 1, path: [], domains: [] };
       const check = id => ({ id, summary, answers: [{ correct: true, response: id, question: { prompt: id, answer: id, gradeLabel: "Grade 1", standard: "1.OA", solution: "Count." } }] });
       const online = { code: "ABC234", name: "Share test", etag: '"1"', data: { "grade1-history": { v: [check("newest"), check("older")], at: 1 } } };
+      const stored = JSON.parse(sessionStorage.getItem("test-results") || "{}");
+      window.posted = [];
       const realFetch = window.fetch;
       window.fetch = async (url, options = {}) => {
-        if (!String(url).startsWith("/api/profiles")) return realFetch(url, options);
-        if (window.testOffline) throw new Error("offline");
+        url = String(url);
+        if (url.startsWith("/api/results")) {
+          if (sessionStorage.getItem("test-offline")) throw new Error("offline");
+          if (options.method === "POST") {
+            const id = (Object.keys(stored).length + 1).toString(16).padStart(32, "0");
+            stored[id] = JSON.parse(options.body);
+            window.posted.push(stored[id]);
+            sessionStorage.setItem("test-results", JSON.stringify(stored));
+            return { status: 201, json: async () => ({ id }) };
+          }
+          const id = url.split("/").pop();
+          return stored[id] ? { status: 200, json: async () => stored[id] } : { status: 404, json: async () => ({}) };
+        }
+        if (!url.startsWith("/api/profiles")) return realFetch(url, options);
+        if (sessionStorage.getItem("test-offline")) throw new Error("offline");
         if (options.method === "PUT") online.data = JSON.parse(options.body).data;
         return { status: 200, json: async () => online };
       };
@@ -78,42 +93,54 @@ const server = http.createServer((req, res) => {
     ` });
     const navigate = async query => {
       await call("Page.navigate", { url: base + query });
-      await waitFor(`document.querySelector("#result-list") && !document.querySelector("#done-screen").hidden`);
+      await waitFor(`document.querySelector("#result-list") && !document.querySelector("#done-screen").hidden && document.querySelector(".q-prompt")`);
     };
+    // Old result links that hold the profile code still open the exact check.
     await navigate("?p=abc234&grade=1&result=older");
     assert.equal(await evaluate(`document.querySelector(".q-prompt").textContent`), "older", "A fresh device opens the exact check, not the newest.");
+    assert.equal(await evaluate(`document.querySelector("#result-share-ready").hidden && !document.querySelector("#result-share-make").hidden`), true, "A result link is made only when asked.");
+
+    // Making a result link while offline shows a clear message and lets the user try again.
+    await evaluate(`sessionStorage.setItem("test-offline", "1"); document.querySelector("#result-share-make").click()`);
+    await waitFor(`document.querySelector("#result-share-note").textContent.includes("Could not make the link")`);
+    assert.equal(await evaluate(`document.querySelector("#result-share-make").disabled`), false);
+    await evaluate(`sessionStorage.removeItem("test-offline"); document.querySelector("#result-share-make").click()`);
     await waitFor(`!document.querySelector("#result-share-send").disabled`);
-    assert.equal(new URL(await evaluate(`document.querySelector("#result-share-link").value`)).searchParams.get("result"), "older");
+    const link = new URL(await evaluate(`document.querySelector("#result-share-link").value`));
+    assert.match(link.searchParams.get("share"), /^[a-f0-9]{32}$/);
+    assert.deepEqual([...link.searchParams.keys()], ["share"], "A result link holds no profile code, name, or grade.");
+    const body = await evaluate(`window.posted[0]`);
+    assert.equal(JSON.stringify(body).includes("ABC234") || JSON.stringify(body).includes("Share test"), false, "The saved copy has no profile code or name.");
+    assert.equal(body.result.answers[0].question.prompt, "older");
     await evaluate(`document.querySelector("#result-share-send").click()`);
     await waitFor(`window.sent.length === 1`);
-    assert.equal(new URL(await evaluate(`window.sent[0].url`)).searchParams.get("result"), "older");
+    assert.equal(await evaluate(`window.sent[0].url`), link.href);
     await evaluate(`document.querySelector("#result-share-copy").click()`);
     await waitFor(`!!window.copied`);
-    assert.equal(await evaluate(`window.copied`), await evaluate(`document.querySelector("#result-share-link").value`));
-
-    // The same known profile must refresh before looking for a newly shared check.
-    await evaluate(`localStorage.setItem("math-adaptive-v2-p" + MathProfiles.byCode("ABC234").id + "-grade1-history", "[]")`);
-    await navigate("?p=ABC234&grade=1&result=newest");
-    assert.equal(await evaluate(`document.querySelector(".q-prompt").textContent`), "newest");
+    assert.equal(await evaluate(`window.copied`), link.href);
+    assert.match(await evaluate(`document.querySelector("#result-share-qr svg").outerHTML`), /Scan to open this result/);
     await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true);
-    const qr = await evaluate(`document.querySelector("#result-share-qr svg").outerHTML`);
-    const payload = await evaluate(`document.querySelector("#result-share-link").value`);
-    assert.match(qr, /Scan to open this check and its answers/);
-    if (process.env.SHARE_CAPTURE_DIR) {
-      fs.mkdirSync(process.env.SHARE_CAPTURE_DIR, { recursive: true });
-      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "qr.svg"), qr);
-      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "qr-url.txt"), payload);
-      await evaluate(`document.querySelector("#result-share-area").scrollIntoView()`);
-      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "mobile.png"), Buffer.from((await call("Page.captureScreenshot")).data, "base64"));
-      await call("Emulation.setDeviceMetricsOverride", { width: 1100, height: 1000, deviceScaleFactor: 1, mobile: false });
-      fs.writeFileSync(path.join(process.env.SHARE_CAPTURE_DIR, "desktop.png"), Buffer.from((await call("Page.captureScreenshot")).data, "base64"));
-    }
-    await evaluate(`window.testOffline = true; const profile = MathProfiles.byCode("ABC234"); MathSync.changed(profile, "grade1-history"); MathSync.sync(profile)`);
-    assert.equal(await evaluate(`document.querySelector("#result-share-send").disabled && document.querySelector("#result-share-qr").hidden`), true, "Unsaved results cannot be shared.");
-    assert.match(await evaluate(`document.querySelector("#result-save-status").textContent`), /could not be saved online/);
-    await evaluate(`window.testOffline = false; MathSync.sync(MathProfiles.byCode("ABC234"))`);
-    await waitFor(`!document.querySelector("#result-share-send").disabled`);
+    await call("Emulation.setDeviceMetricsOverride", { width: 1100, height: 1000, deviceScaleFactor: 1, mobile: false });
+
+    // The person who opens a result link sees only that check, and no profile is opened or changed.
+    const profilesBefore = await evaluate(`localStorage.getItem("math-profiles-v1")`);
+    await call("Page.navigate", { url: link.href });
+    await waitFor(`document.querySelector(".q-prompt")?.textContent === "older"`);
+    assert.equal(await evaluate(`localStorage.getItem("math-profiles-v1")`), profilesBefore, "Opening a result link does not add or change profiles.");
+    assert.equal(await evaluate(`document.querySelector("#share-area").hidden && document.querySelector("#result-share-area").hidden && document.querySelector("#switch-profile").hidden`), true, "A shared result has no profile tools.");
+    assert.equal(await evaluate(`document.body.innerText.includes("Share test")`), false, "A shared result does not show the learner's name.");
+    await evaluate(`document.querySelector("#new-check-button").click()`);
+    await waitFor(`!new URL(location.href).searchParams.has("share")`);
+
+    // A missing result link does not show another result.
+    await call("Page.navigate", { url: base + "?share=" + "f".repeat(32) });
+    await waitFor(`document.querySelector("#done-title").textContent === "Result not found"`);
+    assert.equal(await evaluate(`document.querySelectorAll(".q-prompt").length`), 0, "Missing links do not show another result.");
+
+    // Profile links still work for the profile owner.
+    await navigate("?p=ABC234&grade=1&result=newest");
+    assert.equal(await evaluate(`document.querySelector(".q-prompt").textContent`), "newest");
     await evaluate(`document.querySelector("#new-check-button").click(); document.querySelector("#share-send").click()`);
     await waitFor(`window.sent.length === 1`);
     assert.equal(new URL(await evaluate(`window.sent[0].url`)).searchParams.has("result"), false, "Profile sharing has no result filter.");
@@ -125,8 +152,8 @@ const server = http.createServer((req, res) => {
     await waitFor(`document.querySelector("#share-note").textContent === "Sharing canceled."`);
     await call("Page.navigate", { url: base + "?p=ABC234&grade=1&result=missing" });
     await waitFor(`document.querySelector("#result-message")?.textContent.includes("not found")`);
-    assert.equal(await evaluate(`document.querySelector("#done-screen").hidden`), true, "Missing links do not show another result.");
-    console.log("Sharing browser checks passed: exact results on fresh/known devices, native share, copy fallback, offline save, missing results, and mobile layout.");
+    assert.equal(await evaluate(`document.querySelector("#done-screen").hidden`), true, "Missing old links do not show another result.");
+    console.log("Sharing browser checks passed: result links without profile access, offline retry, read-only shared view, old links, profile sharing, and mobile layout.");
     await call("Browser.close");
   } finally {
     if (socket) socket.close();

@@ -42,8 +42,8 @@ try {
   node (Join-Path $root "tests\sharing-browser.cjs") $EdgePath
   if ($LASTEXITCODE -ne 0) { throw "Sharing browser tests failed." }
   $sampleUrl = "http://127.0.0.1:$port/sample-session.html"
-  foreach ($profile in @("moustafa", "laila")) {
-    $prefix = if ($profile -eq "moustafa") { "MOU" } else { "LAI" }
+  foreach ($profile in @("grade5", "grade1")) {
+    $prefix = if ($profile -eq "grade5") { "G5P" } else { "G1P" }
     $sampleDom = Get-BrowserDom "${sampleUrl}?profile=$profile" $profile 5000
     $sampleCount = ([regex]::Matches($sampleDom, "data-question-id=`"${prefix}-S\d{2}-[CAF]\d{2}`"")).Count
     if ($sampleCount -ne 30) {

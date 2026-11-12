@@ -143,15 +143,15 @@
     </form>
   </dialog>
 
-  <script src="section-tasks.js"></script>
-  <script src="curriculum.js"></script>
+  <script src="section-tasks.js?v=1"></script>
+  <script src="curriculum.js?v=1"></script>
   <script src="question-controls.js"></script>
   <script src="answer-checker.js"></script>
   <script src="access-control.js"></script>
   <script>
     "use strict";
 
-    const profileId = new URLSearchParams(location.search).get("profile") === "laila" ? "laila" : "moustafa";
+    const profileId = new URLSearchParams(location.search).get("profile") === "grade1" ? "grade1" : "grade5";
     const profile = MathFoundationProfiles.getProfile(profileId);
     const session = profile.sessions[0];
     const questions = [...session.core, ...session.additional, ...session.fastFacts];

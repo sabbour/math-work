@@ -41,22 +41,37 @@ const solvers = {
       const total = q.stem.a.reduce((s, d) => s + d.n, 0);
       return choice => q.stem.b[0].n + choice.n === total;
     }
-    const s = q.stem.s;
-    const m = s.match(/^If ■ = (\d+) and ▲ = (.+), then \? = (.+)$/);
+    const math = s => s.replace(/−/g, "-").replace(/×/g, "*");
+    const m = q.stem.s.match(/^If (.+), then (.+)$/);
+    let sum = q.stem.s;
     if (m) {
-      const square = Number(m[1]);
-      const triangle = Function("s", `return ${m[2].replace("■", "s").replace("×", "*")}`)(square);
-      const result = Function("s", "t", `return ${m[3].replace("▲", "t").replace("■", "s").replace("×", "*").replace("−", "-")}`)(square, triangle);
-      return choice => value(choice) === result;
+      // Put each shape's number in place of the shape, in order, then do the same in the sum.
+      const known = {};
+      const fill = s => s.replace(/[■●▲]/g, sym => `(${known[sym]})`);
+      for (const part of m[1].split(" and ")) {
+        const [sym, expr] = part.split(" = ");
+        known[sym] = Function(`return ${math(fill(expr))}`)();
+      }
+      sum = fill(m[2]);
     }
-    const [left, right] = s.replace(/−/g, "-").replace(/×/g, "*").split("=");
+    const [left, right] = math(sum).split("=");
     return choice => Function(`return ${left.replace("?", choice.s)} === ${right}`)();
   },
   "number-series": (q, level) => {
-    if (C.primary(level)) {
-      const beads = q.stem.b.map(key);
-      const period = [1, 2, 3, 4].find(p => beads.every((b, i) => i < p || b === beads[i - p]));
-      return choice => key(choice.b[0]) === beads[beads.length - period];
+    if (q.stem.t === "strings") {
+      // Every simple rule that fits the strings must agree on the next one.
+      const n = q.stem.n;
+      const last = n.length - 1;
+      const diffs = n.slice(1).map((x, i) => x - n[i]);
+      const seconds = diffs.slice(1).map((x, i) => x - diffs[i]);
+      const same = list => list.every(x => x === list[0]);
+      const next = new Set();
+      if (same(diffs)) next.add(n[last] + diffs[0]);
+      if (n.every((x, i) => i === 0 || x === n[0] * (n[1] / n[0]) ** i)) next.add(n[last] * (n[1] / n[0]));
+      if (n.every((x, i) => i < 2 || x === n[i - 2])) next.add(n[last - 1]);
+      if (diffs.every((x, i) => i < 2 || x === diffs[i - 2])) next.add(n[last] + diffs[diffs.length - 2]);
+      if (seconds.length > 1 && same(seconds)) next.add(n[last] + diffs[diffs.length - 1] + seconds[0]);
+      return choice => next.has(choice.n) && key(choice.b) === key(q.stem.b);
     }
     return choice => choice.s === q.explain.match(/next number is (\d+)/)[1];
   },
@@ -65,12 +80,18 @@ const solvers = {
     const expect = { ...b };
     if (a.fill !== a2.fill) expect.fill = b.fill === "white" ? "black" : "white";
     if (a.size !== a2.size) expect.size = b.size === "small" ? "big" : "small";
+    if (a.sh !== a2.sh) expect.sh = a2.sh;
     expect.rot = (b.rot + a2.rot - a.rot + 360) % 360;
     expect.n = b.n + a2.n - a.n;
     return choice => key(choice.f) === key(expect);
   },
   "paper-folding": q => choice => key(choice.h) === key(C.unfold(q.stem.holes, q.stem.folds)),
   "figure-classification": q => {
+    if (q.stem.t === "duos") {
+      const kind = ([x, y]) => (x.sh === y.sh && x.fill !== y.fill ? "sh" : x.fill === y.fill && x.sh !== y.sh ? "fill" : "none");
+      const want = kind(q.stem.d[0]);
+      return choice => want !== "none" && q.stem.d.every(d => kind(d) === want) && kind(choice.d) === want;
+    }
     const shared = ["sh", "fill", "size"].filter(k => new Set(q.stem.f.map(f => f[k])).size === 1);
     return choice => shared.every(k => choice.f[k] === q.stem.f[0][k]);
   }
@@ -83,7 +104,7 @@ for (const level of C.LEVELS) {
         const q = C.makeQuestion(kind, level, seed);
         const where = `${kind} level ${level} seed ${seed}: ${key(q)}`;
         assert.equal(q.kind, kind, where);
-        assert.equal(q.choices.length, C.primary(level) ? 3 : 5, where);
+        assert.equal(q.choices.length, level === 8 && kind === "number-puzzles" ? 4 : C.primary(level) ? 3 : 5, where);
         assert.equal(new Set(q.choices.map(key)).size, q.choices.length, where);
         assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.choices.length, where);
         assert.ok(q.prompt && q.explain, where);
@@ -125,4 +146,5 @@ test("the same seed makes the same question", () => {
 test("unfolding mirrors the holes", () => {
   assert.deepEqual(C.unfold([[2, 1]], ["v"]), [[1, 1], [2, 1]]);
   assert.deepEqual(C.unfold([[3, 3]], ["v", "h"]), [[0, 0], [3, 0], [0, 3], [3, 3]]);
+  assert.equal(C.unfold([[3, 3]], ["v", "v", "h"]).length, 8);
 });
