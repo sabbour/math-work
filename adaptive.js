@@ -6,6 +6,7 @@
   const catalog = window.MathFoundationProfiles;
   const tasks = window.MathSectionTasks;
   const profiles = window.MathProfiles;
+  const sync = window.MathSync;
   // Results saved before the grade picker belong to these grades.
   const LEGACY = { 1: "laila", 5: "moustafa" };
   const $ = id => document.getElementById(id);
@@ -43,10 +44,10 @@
     return [...$("unit-list").querySelectorAll("input:checked")].map(input => input.value);
   }
 
-  function unitsChanged() {
+  function unitsChanged(event) {
     const chosen = selectedUnits();
     const total = allUnits(grade).length;
-    if (!$("units-all").hidden) localStorage.setItem(gradeKey(grade, "units"), JSON.stringify(chosen));
+    if (event && !$("units-all").hidden) put(grade, "units", chosen);
     $("unit-count").textContent = chosen.length === total ? `all ${total}` : `${chosen.length} of ${total}`;
     $("unit-message").textContent = chosen.length ? "" : "Choose at least one unit.";
     $("begin-button").disabled = !chosen.length;
@@ -84,12 +85,20 @@
     return load(gradeKey(g, "history"), []).concat(legacy);
   }
 
+  // Save on this browser, and online for a profile.
+  function put(g, part, value) {
+    const name = gradeKey(g, part);
+    if (value === null) localStorage.removeItem(name);
+    else localStorage.setItem(name, JSON.stringify(value));
+    if (owner && owner.id) sync.changed(owner, `grade${g}-${part}`);
+  }
+
   function save() {
-    if (state) localStorage.setItem(gradeKey(state.grade, "current"), JSON.stringify(state));
+    if (state) put(state.grade, "current", state);
   }
 
   function clearCheck(g) {
-    localStorage.removeItem(gradeKey(g, "current"));
+    if (localStorage.getItem(gradeKey(g, "current")) !== null) put(g, "current", null);
   }
 
   function show(id) {
@@ -261,7 +270,7 @@
     const summary = engine.summarize(state);
     completed = { summary, answers: state.answers, units: state.units };
     past.unshift(completed);
-    localStorage.setItem(gradeKey(state.grade, "history"), JSON.stringify(past.slice(0, 20)));
+    put(state.grade, "history", past.slice(0, 20));
     clearCheck(state.grade);
     state = null;
     current = null;
@@ -395,7 +404,7 @@
   for (const [id, value] of [["units-all", true], ["units-none", false]]) {
     $(id).addEventListener("click", () => {
       $("unit-list").querySelectorAll("input").forEach(input => { input.checked = value; });
-      unitsChanged();
+      unitsChanged(true);
     });
   }
   $("pause-button").addEventListener("click", () => {
@@ -441,6 +450,7 @@
       return;
     }
     grade = null;
+    $("profile-message").textContent = "";
     showShareLink();
     show("start-screen");
     refreshStart();
@@ -448,30 +458,50 @@
       pickGrade(pendingGrade);
       pendingGrade = null;
     }
+    if (owner.id) sync.sync(owner);
   }
 
-  // A profile link holds only the name. Profiles have no password, and results do not sync between browsers.
-  function profileLink(name) {
-    const url = new URL(location.href);
-    url.search = "";
-    url.hash = "";
-    url.searchParams.set("profile", name);
-    return url.href;
+  // A profile link holds a short code. Anyone with the link can open the profile and its results.
+  function profileLink(code) {
+    return new URL(`./?p=${code}`, location.href).href;
   }
 
   function showShareLink() {
-    $("share-area").hidden = !(owner && owner.id);
     const url = new URL(location.href);
     url.searchParams.delete("grade");
-    if (owner && owner.id) {
-      url.searchParams.set("profile", owner.name);
-      $("share-link").value = profileLink(owner.name);
-      $("share-note").textContent = "This link opens this profile on any browser. Results stay on the browser where the check was done.";
-    } else {
-      url.searchParams.delete("profile");
-    }
+    url.searchParams.delete("profile");
+    url.searchParams.delete("p");
+    const linked = Boolean(owner && owner.id && owner.code);
+    $("share-area").hidden = !(owner && owner.id);
+    $("share-link").value = linked ? profileLink(owner.code) : "";
+    $("share-copy").disabled = !linked;
+    if (linked) url.searchParams.set("p", owner.code);
+    $("save-status").textContent = !owner ? "" : owner.id ? statusText : "These results are saved only on this browser.";
     window.history.replaceState(null, "", url.href);
   }
+
+  let statusText = "";
+  const STATUS = {
+    saving: "Saving online…",
+    saved: "Saved online. The link opens this profile and its results on any device.",
+    offline: "Saved on this browser. It could not be saved online yet. It will try again.",
+    missing: "Saved on this browser. The online copy of this profile was not found."
+  };
+
+  sync.onStatus((profile, kind, updated) => {
+    if (!owner || owner.id !== profile.id) return;
+    owner.code = profile.code;
+    statusText = kind === "saving" && statusText === STATUS.saved ? statusText : STATUS[kind];
+    if (kind === "saving" && !owner.code) statusText = "Making a link for this profile…";
+    showShareLink();
+    if (updated && !$("start-screen").hidden) refreshStart();
+  });
+
+  function syncAgain() {
+    if (owner && owner.id && document.visibilityState !== "hidden" && $("question-screen").hidden) sync.sync(owner);
+  }
+  window.addEventListener("online", syncAgain);
+  document.addEventListener("visibilitychange", syncAgain);
 
   async function copyShareLink() {
     const input = $("share-link");
@@ -487,19 +517,25 @@
   function removeProfile(id) {
     const profile = profiles.list().find(item => item.id === id);
     if (!profile) return;
-    if (!window.confirm(`Remove ${profile.name} from this browser? Their checks saved on this browser will be deleted.`)) return;
+    const message = profile.code && !sync.pending(id)
+      ? `Remove ${profile.name} from this browser? Their results stay saved online, and their link still opens them.`
+      : `Remove ${profile.name} from this browser? Their checks saved on this browser will be deleted.`;
+    if (!window.confirm(message)) return;
     profiles.remove(id, profilePrefix(id));
+    sync.forget(id);
     renderProfiles();
     $("profile-name").focus();
   }
 
-  function showProfiles() {
+  function showProfiles(message) {
     owner = null;
     grade = null;
     state = null;
     current = null;
+    statusText = "";
     showShareLink();
     renderProfiles();
+    $("profile-message").textContent = message || "";
     show("profile-screen");
   }
 
@@ -516,10 +552,32 @@
     $("profile-name").value = "";
     enterProfile(profile.id);
   });
-  $("switch-profile").addEventListener("click", showProfiles);
+  $("switch-profile").addEventListener("click", () => showProfiles());
   $("share-copy").addEventListener("click", copyShareLink);
 
-  const linked = params.get("profile") ? profiles.open(params.get("profile")) : null;
-  if (linked) enterProfile(linked.id);
+  // Open a link like ?p=7FK9Q2. Codes match without regard to case.
+  async function openCode(raw) {
+    const code = sync.normalize(raw);
+    const known = code && profiles.byCode(code);
+    if (known) return enterProfile(known.id);
+    if (!code) return showProfiles(`The link code "${raw}" is not valid.`);
+    $("profile-message").textContent = "Opening the profile…";
+    try {
+      const online = await sync.fetchProfile(code);
+      if (!online) return showProfiles(`No profile has the code ${code}.`);
+      const profile = profiles.byCode(code) || profiles.addLinked(online.name, code);
+      sync.store(profile.id, online.data || {}, online.etag, sync.meta(profile.id).rev);
+      enterProfile(profile.id);
+    } catch {
+      showProfiles("Could not open this link. Check the internet connection, then reload the page.");
+    }
+  }
+
+  const code = params.get("p");
+  const linked = !code && params.get("profile") ? profiles.open(params.get("profile")) : null;
+  if (code) {
+    showProfiles();
+    openCode(code);
+  } else if (linked) enterProfile(linked.id);
   else showProfiles();
 })();

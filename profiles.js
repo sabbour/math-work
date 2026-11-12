@@ -47,6 +47,26 @@
     return profile;
   }
 
+  // Each profile saved online has a short code, matched without regard to case.
+  function byCode(code) {
+    const clean = String(code || "").toUpperCase();
+    return clean ? list().find(item => item.code === clean) || null : null;
+  }
+
+  function setCode(id, code) {
+    const profiles = list();
+    const profile = profiles.find(item => item.id === id);
+    if (!profile) return null;
+    profile.code = String(code).toUpperCase();
+    write(profiles);
+    return profile;
+  }
+
+  function addLinked(name, code) {
+    const profile = add(name);
+    return profile ? setCode(profile.id, code) : null;
+  }
+
   function remove(id, dataPrefix) {
     write(list().filter(item => item.id !== id));
     if (!dataPrefix) return;
@@ -56,5 +76,5 @@
     }
   }
 
-  window.MathProfiles = { STORE, list, add, open, touch, remove };
+  window.MathProfiles = { STORE, list, add, open, touch, remove, byCode, setCode, addLinked };
 })();

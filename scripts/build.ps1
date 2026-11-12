@@ -19,7 +19,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "Answer-checker validation failed." }
   node ".\scripts\validate-language.cjs"
   if ($LASTEXITCODE -ne 0) { throw "Language validation failed." }
-  node --test ".\tests\adaptive-engine.test.cjs"
+  node --test ".\tests\adaptive-engine.test.cjs" ".\tests\profile-sync.test.cjs"
   if ($LASTEXITCODE -ne 0) { throw "Adaptive check validation failed." }
   & ".\scripts\validate-browser.ps1" -EdgePath $edge
   if ($LASTEXITCODE -ne 0) { throw "Browser access validation failed." }

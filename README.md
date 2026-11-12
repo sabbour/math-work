@@ -1,6 +1,9 @@
 # Math Practice
 
-This static app has two learner profiles.
+The published site at https://practice.azure.sabbour.me is the [adaptive check](#adaptive-check) only.
+The fixed practice sessions below (`practice-sessions.html`) and the print pages are local tools. They are not published.
+
+The fixed practice sessions have two learner profiles.
 
 - Moustafa uses Common Core Grades 4 and 5.
 - Laila uses Common Core Grades 1 and 2.
@@ -180,7 +183,7 @@ The reference links do not change this app's license.
 
 ## Adaptive check
 
-`adaptive.html` provides a 25-to-30-question check for Grades 1 to 6 that adjusts difficulty.
+`index.html` provides a 25-to-30-question check for Grades 1 to 6 that adjusts difficulty.
 The flow follows the FastBridge aMath steps.
 
 **Grade 6 · Math 6+** follows the public outline of the Desmos Accelerated Grade 6 course used in Inglewood.
@@ -188,12 +191,15 @@ It has 8 units and 26 sections in `math6plus-tasks.js`. Some sections use Grade 
 There is no separate Grade 7 button. The Grade 6 check also includes Grade 5 units for review and has no Grade 6 fact questions.
 The exact school edition is not confirmed. These are original practice questions, not school tests.
 
-**Profile links:** `adaptive.html?profile=Name` opens that profile, or adds it on this browser if it is new. Names match without regard to case.
-The start screen shows **Link to this profile** with a **Copy link** button. The link is a shortcut, not a sign-in. Results stay on the browser where the check was done.
+**Profile links:** Each profile gets a 6-character code, such as `https://practice.azure.sabbour.me/?p=7FK9Q2`.
+The code works in capital or small letters. It opens the profile and its saved results on any device.
+The start screen shows **Link to this profile** with a **Copy link** button. There is no password: anyone with the link can see and add to that profile's results.
+Older `adaptive.html?profile=Name` links still open the profile with that name on the same browser.
 
 - The learner adds a name or selects a saved profile, then taps their grade. A short intro explains the steps.
-- This browser remembers profiles for one-click return. **Switch profile** returns to the list. **Remove** asks for confirmation, then deletes that profile and its checks from this browser.
-- These are browser-local profiles, not sign-in accounts. Profiles and results do not move between devices.
+- This browser remembers profiles for one-click return. **Switch profile** returns to the list. **Remove** asks for confirmation, then removes that profile from this browser. Results saved online stay, and the link still opens them.
+- Results are saved on the browser and online. The start screen shows whether the online save worked. If the device is offline, results stay on the browser and are saved online later.
+- When two devices change the same profile, finished checks from both are kept. For other saved values, such as a paused check or unit choices, the newest change is kept.
 - A grown-up can open **Units in this check** and choose which units to include. The choice is saved for each grade.
 - There is no practice question before the check.
 - Each check makes new questions as it goes. Original question rules vary numbers, shapes, diagrams, story details, and answer choices.
@@ -204,7 +210,7 @@ The start screen shows **Link to this profile** with a **Copy link** button. The
 - The result shows practice difficulty, the number correct, and results by area on the final screen.
 - **Pause** saves the check. A reload offers **Continue my check**.
 - **Detailed results** appears after the check, with no password. It shows only that check, with units, a difficulty graph, and every answer with its worked solution. Each question number has a green check for a correct answer or a red circle for an incorrect answer.
-- Results stay in this browser under `math-adaptive-v2-p<profile-id>-grade<N>-current`, `-history`, and `-units`. Each profile has separate checks and unit choices. Older saved data remains available through **Earlier results** and is not assigned to a new profile.
+- The browser keeps results under `math-adaptive-v2-p<profile-id>-grade<N>-current`, `-history`, and `-units`. `profile-sync.js` saves them through `api/profiles` to a private Azure Storage container, one file per code. Each profile has separate checks and unit choices. Older saved data remains available through **Earlier results** and is not assigned to a new profile.
 
 Each check uses the chosen grade and the available grades just below and above it. It starts at the chosen grade.
 
@@ -239,7 +245,8 @@ This app requires an answer before **Next** and has no back button.
 `tests\adaptive-engine.test.cjs` checks answers, different questions across checks, adaptive estimates, selected units, stopping limits, saved-model recovery, and the Math 6+ course.
 `scripts\validate-generators.cjs` samples 400 versions per generator and requires at least 150 distinct questions in each sample.
 It checks 133,200 generated answers, numeric types, choices, visuals, and language.
-`tests\adaptive-browser.html` checks Grades 1 to 6, the course note, and profile links in a browser.
+`tests\adaptive-browser.html` checks Grades 1 to 6, the course note, and profiles in a browser.
+`tests\profile-sync.test.cjs` checks codes, two devices saving at the same time, and failed online saves.
 
 ## Local data
 
@@ -293,7 +300,9 @@ Parent answer-key links appear only after parent unlock.
 2. Open `http://localhost:4173`.
 3. Open `http://localhost:4173/sample-session.html?profile=moustafa` for the Moustafa sample.
 4. Open `http://localhost:4173/sample-session.html?profile=laila` for the Laila sample.
-5. Open `http://localhost:4173/adaptive.html` for the adaptive check.
+5. Open `http://localhost:4173/practice-sessions.html` for the fixed practice sessions.
+
+`http://localhost:4173` opens the adaptive check. Online saving needs the Azure Functions API, so a local preview keeps results on the browser only.
 
 ## Build
 
@@ -316,11 +325,8 @@ The repository keeps current desktop and mobile screenshots for both learners.
 - `laila-student-mobile.png`
 - `laila-parent-mobile.png`
 
-## Azure publication artifact
+## Azure publication
 
-Publish the repository root as a static artifact.
-Include the HTML, CSS, JavaScript, configuration, four full-edition PDFs, the `print-packets` folder, and current screenshots.
-
-Do not publish `.playwright-mcp`, `scripts`, or `tests` in a trimmed production artifact.
-
-The Azure workflow runs only through `workflow_dispatch`. This build does not deploy or run that workflow.
+Run `.\scripts\publish.ps1`. It publishes only the adaptive check files and the `api` folder to the `math-practice-app` Static Web App in the `math-practice-rg` resource group.
+The `MATH_STORAGE` app setting holds the storage connection string. It is not in the repository.
+The old pages, print pages, PDFs, scripts, and tests are not published.

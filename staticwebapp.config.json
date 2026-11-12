@@ -7,14 +7,15 @@
   ],
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/math-foundations-student.pdf", "/math-foundations-parent-key.pdf", "/*.{css,js,pdf,png,json}"]
+    "exclude": ["/api/*", "/*.{css,js,json}"]
+  },
+  "platform": {
+    "apiRuntime": "node:20"
   },
   "globalHeaders": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-  },
-  "mimeTypes": {
-    ".pdf": "application/pdf"
   }
 }

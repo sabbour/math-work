@@ -24,7 +24,7 @@
       const assert = (condition, message) => { if (!condition) throw new Error(message); };
       const load = (query = "") => new Promise(resolve => {
         frame.onload = resolve;
-        frame.src = `../adaptive.html?browser-check=${Date.now()}${query}`;
+        frame.src = `../index.html?browser-check=${Date.now()}${query}`;
       });
       let profileId = null;
       const enter = doc => doc.querySelector(`[data-profile="${profileId}"]`).click();
@@ -57,9 +57,8 @@
         assert(remembered.length === 2, "This browser remembers both profiles after a reload.");
         enter(frame.contentDocument);
         assert(!frame.contentDocument.getElementById("start-screen").hidden, "One click opens a remembered profile.");
-        const link = frame.contentDocument.getElementById("share-link").value;
-        assert(!frame.contentDocument.getElementById("share-area").hidden && new URL(link).searchParams.get("profile") === "Test learner", "The start screen shows a link to this profile.");
-        assert(new URL(frame.contentWindow.location.href).searchParams.get("profile") === "Test learner", "The address bar holds the profile link.");
+        assert(!frame.contentDocument.getElementById("share-area").hidden, "The start screen has a place for this profile's link.");
+        assert(frame.contentDocument.getElementById("save-status").textContent !== "", "The start screen says where results are saved.");
         await load("&profile=test%20LEARNER");
         assert(!frame.contentDocument.getElementById("start-screen").hidden, "A profile link opens the grade picker.");
         assert(frame.contentDocument.getElementById("learner-name").textContent === "Test learner", "A profile link opens the matching profile.");

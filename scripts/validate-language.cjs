@@ -77,7 +77,7 @@ function sourceText(file, source) {
   }
 }
 
-for (const file of ["index.html", "sample-session.html", "print-student.html", "print-parent.html"]) {
+for (const file of ["index.html", "practice-sessions.html", "sample-session.html", "print-student.html", "print-parent.html"]) {
   for (const [index, text] of visibleHtmlText(file).entries()) validateText(`${file} text ${index + 1}`, text, 25);
 }
 
