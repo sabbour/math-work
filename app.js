@@ -453,7 +453,7 @@
     const input = question.manual
       ? `<textarea id="${inputId}" data-answer-input="${question.id}" aria-describedby="${helpId} ${errorId}">${escapeHTML(response)}</textarea>`
       : question.choices ? MathQuestionControls.choices(question, response, `${helpId} ${errorId}`)
-      : `<input id="${inputId}" data-answer-input="${question.id}" inputmode="${question.answerType === "integer" || question.answerType === "decimal" ? "decimal" : "text"}" value="${escapeHTML(response)}" autocomplete="off" aria-describedby="${helpId} ${errorId}">`;
+      : `<input id="${inputId}" data-answer-input="${question.id}" ${MathAnswerChecker.inputAttributes(question)} value="${escapeHTML(response)}" aria-describedby="${helpId} ${errorId}">`;
     const actionButtons = question.manual
       ? `<button type="submit">Save response notes</button>`
       : `<button type="submit">Submit answer</button>${state.settings.showNotSure ? `<button type="button" class="not-sure-button" data-not-sure="${question.id}">Not sure</button>` : ""}`;
@@ -528,7 +528,7 @@
       <details class="question-details"><summary>Practice details</summary><p>${repair.id} · ${repair.standard}</p></details>
       <form id="repair-form" class="answer-form">
         ${repair.choices ? MathQuestionControls.choices(repair, state.drafts[repair.id] ?? latest?.response ?? "")
-          : `<label for="repair-input">${answerLabel(repair)}</label><input id="repair-input" autocomplete="off" value="${escapeHTML(state.drafts[repair.id] ?? latest?.response ?? "")}">`}
+          : `<label for="repair-input">${answerLabel(repair)}</label><input id="repair-input" ${MathAnswerChecker.inputAttributes(repair)} value="${escapeHTML(state.drafts[repair.id] ?? latest?.response ?? "")}">`}
         <div class="answer-actions"><button type="submit">Submit answer</button>${state.settings.showNotSure ? `<button type="button" id="repair-not-sure" class="not-sure-button">Not sure</button>` : ""}</div>
       </form>
       <div id="repair-feedback">${latest ? feedbackHTML(repair, latest) : ""}</div>`;

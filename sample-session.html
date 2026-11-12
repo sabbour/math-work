@@ -146,7 +146,7 @@
   <script src="section-tasks.js?v=1"></script>
   <script src="curriculum.js?v=1"></script>
   <script src="question-controls.js"></script>
-  <script src="answer-checker.js"></script>
+  <script src="answer-checker.js?v=2"></script>
   <script src="access-control.js"></script>
   <script>
     "use strict";
@@ -218,7 +218,7 @@
           ${question.manual
             ? `<textarea id="answer-${question.id}">${escapeHTML(response)}</textarea>`
             : question.choices ? MathQuestionControls.choices(question, response)
-            : `<input id="answer-${question.id}" value="${escapeHTML(response)}" autocomplete="off">`}
+            : `<input id="answer-${question.id}" ${MathAnswerChecker.inputAttributes(question)} value="${escapeHTML(response)}">`}
           <p class="sample-error" role="alert" hidden></p>
           <div class="answer-actions">
             <button type="submit">${question.manual ? "Save response notes" : "Submit answer"}</button>
