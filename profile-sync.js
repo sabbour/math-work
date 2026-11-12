@@ -76,6 +76,8 @@
         }
         const results = [...found.values()].sort((x, y) => finishedAt(y) - finishedAt(x)).slice(0, 20);
         out[part] = { v: results, at: Math.max(a.at || 0, b.at || 0) };
+      } else if (part.endsWith("-scores")) {
+        out[part] = { v: window.MathScores.add(a.v, b.v), at: Math.max(a.at || 0, b.at || 0) };
       } else {
         out[part] = (a.at || 0) >= (b.at || 0) ? a : b;
       }
@@ -137,6 +139,7 @@
       const local = snapshot(id);
       if (!profile.code) {
         const made = await request("POST", API, { name: profile.name, data: local });
+        if (made.status === 400 || made.status === 413) throw failure("invalid");
         if (made.status !== 201) throw failure("offline");
         window.MathProfiles.setCode(id, made.data.code);
         profile.code = made.data.code;
@@ -151,6 +154,7 @@
       if (!same(merged, online.data.data)) {
         const saved = await request("PUT", `${API}/${profile.code}`, { name: profile.name, data: merged }, etag);
         if (saved.status === 412) continue;
+        if (saved.status === 400 || saved.status === 413) throw failure("invalid");
         if (saved.status !== 200) throw failure("offline");
         etag = saved.data.etag;
       }

@@ -1649,8 +1649,8 @@
     return `${q.family}|${values ? values.sort((a, b) => Number(a) - Number(b)).join(",") : concept}`;
   }
   function buildProfile(profile, fastFact) {
-    const assignedGrades = profile.id === "laila" ? [1, 2] : [4, 5];
-    const mainGrade = profile.id === "laila" ? 1 : 5;
+    const assignedGrades = profile.id === "grade1" ? [1, 2] : [4, 5];
+    const mainGrade = profile.id === "grade1" ? 1 : 5;
     const profileUnits = units.filter(unit => assignedGrades.includes(unit.grade));
     const sectionsByGrade = Object.fromEntries(assignedGrades.map(grade => [grade,
       profileUnits.filter(unit => unit.grade === grade).flatMap(unit => unit.sections.map(section => ({ unit, section }))) ]));
@@ -1685,7 +1685,7 @@
     }
     const sessions = Array.from({ length: 24 }, (_, index) => {
       const number = index + 1;
-      const grades = profile.id === "laila" ? [...Array(19).fill(1), ...Array(3).fill(2)] : [...Array(18).fill(5), ...Array(4).fill(4)];
+      const grades = profile.id === "grade1" ? [...Array(19).fill(1), ...Array(3).fill(2)] : [...Array(18).fill(5), ...Array(4).fill(4)];
       const core = grades.map((grade, position) => {
         const occurrence = occurrences[grade]++;
         const entries = sectionsByGrade[grade];
@@ -1695,8 +1695,8 @@
       const manualIndex = core.findIndex((q, i) => i >= 10 && q.grade === mainGrade && !q.choices);
       core[manualIndex] = explain(core[manualIndex]);
       const facts = Array.from({ length: 8 }, (_, i) => {
-        const grade = profile.id === "laila" ? 1 : i < 2 ? 4 : 5;
-        const operation = profile.id === "laila" ? ["addition", "subtraction"][i % 2] : ["addition", "subtraction", "multiplication", "division"][i % 4];
+        const grade = profile.id === "grade1" ? 1 : i < 2 ? 4 : 5;
+        const operation = profile.id === "grade1" ? ["addition", "subtraction"][i % 2] : ["addition", "subtraction", "multiplication", "division"][i % 4];
         const content = fastFact(operation, grade, profile.fixedSeed + number * 53 + i * 19, (number + i) % 8);
         const code = grade === 1 ? "1.OA.C.6" : `${grade}.NBT.B.${operation === "multiplication" ? 5 : operation === "division" ? 6 : grade === 5 ? 7 : 4}`;
         const skill = `facts-${grade}-${operation}`;
@@ -1734,17 +1734,17 @@
         { bank: "unit", unit: unit.unit, unitPart: part, unitTitle: unit.title, title: `Unit ${unit.unit}: ${unit.title} · Practice ${part}`, week: null, checkpoint: false });
     }));
     const repairs = Array.from({ length: 32 }, (_, i) => {
-      const grade = profile.id === "laila" ? i < 29 ? 1 : 2 : i < 26 ? 5 : 4;
+      const grade = profile.id === "grade1" ? i < 29 ? 1 : 2 : i < 26 ? 5 : 4;
       const entries = sectionsByGrade[grade];
       return question(entries[i % entries.length], i + 9, `${profile.prefix}-R${String(i + 1).padStart(2, "0")}`, 0, i + 1, "repair", "repair");
     });
     const weeks = Array.from({ length: 12 }, (_, i) => ({
       week: i + 1, sessions: [i * 2 + 1, i * 2 + 2], checkpoint: i * 2 + 2,
       difficulty: { level: 6, label: "Steady practice" }, grades: assignedGrades,
-      factOperations: profile.id === "laila" ? ["addition", "subtraction"] : ["addition", "subtraction", "multiplication", "division"]
+      factOperations: profile.id === "grade1" ? ["addition", "subtraction"] : ["addition", "subtraction", "multiplication", "division"]
     }));
     return { id: profile.id, name: profile.name, title: profile.title,
-      curriculumLabel: profile.id === "laila" ? "90% Grade 1 · 10% Grade 2 · Grade 1 unit practice" : "80% Grade 5 · 20% Grade 4 · Grade 5 unit practice",
+      curriculumLabel: profile.id === "grade1" ? "90% Grade 1 · 10% Grade 2 · Grade 1 unit practice" : "80% Grade 5 · 20% Grade 4 · Grade 5 unit practice",
       version: "7.1.0", timerLimitSeconds: 1800, generation: { fixedSeed: profile.fixedSeed, idPrefix: profile.prefix, templateBankVersion: 4 },
       standardsSource: "https://www.thecorestandards.org/Math/", standards, skillNames, skillGuidance,
       weeks, sessions, unitSessions, units: profileUnits.filter(unit => unit.grade === mainGrade), coverageUnits: profileUnits, repairs };

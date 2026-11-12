@@ -11,7 +11,7 @@ catalog = json.loads(subprocess.check_output([
     "node", "-e",
     "console.log(JSON.stringify(require('./curriculum.js').profiles))"
 ], cwd=root, text=True, encoding="utf-8"))
-id_pattern = re.compile(r"\b(?:MOU|LAI)-(?:S\d{2}-[CAF]\d{2}|U\d{2}-S\d-Q\d{2}|R\d{2})\b")
+id_pattern = re.compile(r"\b(?:G5P|G1P)-(?:S\d{2}-[CAF]\d{2}|U\d{2}-S\d-Q\d{2}|R\d{2})\b")
 
 
 def normalize(text):
@@ -26,7 +26,7 @@ now = datetime.now()
 protected_value = str(int(f"{now.day:02d}{now.month:02d}{str(now.year)[-2:]}") * 20)
 results = []
 for profile_id, data in catalog.items():
-    prefix = "laila-math-foundations" if profile_id == "laila" else "math-foundations"
+    prefix = "grade1-math-foundations" if profile_id == "grade1" else "math-foundations"
     mixed = [q for s in data["sessions"] for q in questions(s)]
     packets = [("", mixed + data["repairs"])]
     packets += [(f"week-{week:02d}", [q for s in data["sessions"] if s["week"] == week for q in questions(s)]
@@ -73,7 +73,7 @@ for profile_id, data in catalog.items():
                 for label in ("answer:", "acceptable answers:", "worked solution:", "common error:", "next practice:"):
                     assert lower.count(label) == len(expected), f"{path.name}: missing {label}"
             assert protected_value not in text, f"{path.name}: protected access data"
-            assert not re.search(r"\bGrade [123]\b" if profile_id == "moustafa" else r"\bGrade [345]\b|\bKindergarten\b", text), f"{path.name}: unassigned grade"
+            assert not re.search(r"\bGrade [123]\b" if profile_id == "grade5" else r"\bGrade [345]\b|\bKindergarten\b", text), f"{path.name}: unassigned grade"
             results.append({"file": path.name, "pages": len(pages), "questions": len(ids)})
 
 assert len(results) == 84

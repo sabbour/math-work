@@ -79,7 +79,14 @@
     return { ...question, choices, answer: choices.findIndex(choice => key(choice) === key(right)) };
   }
 
-  const choiceCount = level => (primary(level) ? 3 : 5);
+  // Levels 5/6 to 8 use 3 choices, except Level 8 Number Puzzles, which use 4. Levels 9 and up use 5.
+  const choiceCount = (level, kind) => (level === 8 && kind === "number-puzzles" ? 4 : primary(level) ? 3 : 5);
+
+  // Upper levels mostly use the questions made for that level, and sometimes an easier one.
+  function pickForLevel(r, list, level) {
+    const near = list.filter(entry => entry.min >= level - 1);
+    return near.length && level >= 10 && r.next() < 0.75 ? r.pick(near) : r.pick(list);
+  }
   const pics = s => ({ t: "pics", s });
   const text = s => ({ t: "text", s: String(s) });
 
@@ -184,12 +191,20 @@
     { min: 12, s: "A scientist tests an idea by doing an ___.", a: "experiment", d: ["errand", "accident", "apology", "exercise"] },
     { min: 12, s: "The team was ___ for the game because it practiced every day.", a: "prepared", d: ["lost", "absent", "confused", "careless"] },
     { min: 12, s: "A person who is generous likes to ___.", a: "share", d: ["hide", "complain", "argue", "sleep"] },
-    { min: 12, s: "A map uses a ___ to show what each symbol means.", a: "key", d: ["lock", "door", "song", "coin"] }
+    { min: 12, s: "A map uses a ___ to show what each symbol means.", a: "key", d: ["lock", "door", "song", "coin"] },
+    { min: 11, s: "A person who studies the stars is an ___.", a: "astronomer", d: ["architect", "athlete", "author", "actor"] },
+    { min: 11, s: "A caterpillar changes into a butterfly, and a tadpole changes into a ___.", a: "frog", d: ["fish", "snake", "bird", "turtle"] },
+    { min: 11, s: "The opposite of rare is ___.", a: "common", d: ["raw", "strange", "valuable", "small"] },
+    { min: 12, s: "The bridge was closed because the storm made it ___ to cross.", a: "unsafe", d: ["easy", "popular", "cheap", "quiet"] },
+    { min: 12, s: "Because the directions were unclear, many students were ___.", a: "confused", d: ["certain", "finished", "patient", "grateful"] },
+    { min: 12, s: "Unlike a lake, an ocean has ___ water.", a: "salty", d: ["fresh", "frozen", "sweet", "shallow"] },
+    { min: 12, s: "A good detective notices small ___ that other people miss.", a: "details", d: ["meals", "songs", "vehicles", "seasons"] },
+    { min: 12, s: "The library was so silent that even a whisper sounded ___.", a: "loud", d: ["soft", "dark", "heavy", "slow"] }
   ];
 
   function sentenceCompletion(r, level) {
     const bank = primary(level) ? PICTURE_SENTENCES : WORD_SENTENCES;
-    const item = r.pick(bank.filter(entry => entry.min <= level));
+    const item = pickForLevel(r, bank.filter(entry => entry.min <= level), level);
     const make = primary(level) ? value => pics([value]) : text;
     return finish(r, {
       kind: "sentence-completion",
@@ -206,7 +221,8 @@
     clothes: ["👕", "👖", "🧦", "👗", "🧢", "👟", "🧤", "🧣"],
     "music makers": ["🎸", "🥁", "🎺", "🎻", "🎹", "🎷"],
     "sea animals": ["🐙", "🐬", "🦀", "🐳", "🦈", "🐠"],
-    birds: ["🐦", "🦆", "🦉", "🦅", "🐧", "🦜"],
+    // No penguins here: a penguin also fits with sea animals, so it could make two right answers.
+    birds: ["🐦", "🦆", "🦉", "🦅", "🦜", "🐓"],
     bugs: ["🐝", "🐞", "🦋", "🐜", "🐛", "🦗"],
     sweets: ["🍰", "🍪", "🍩", "🍦", "🍫", "🧁"]
   };
@@ -230,19 +246,20 @@
     "grows up from": { min: 9, about: "The second word is the baby of the first.", pairs: [["dog", "puppy"], ["cat", "kitten"], ["cow", "calf"], ["sheep", "lamb"], ["horse", "foal"], ["bear", "cub"], ["frog", "tadpole"]] },
     "lives in": { min: 9, about: "The first one lives in the second one.", pairs: [["bee", "hive"], ["bird", "nest"], ["dog", "kennel"], ["horse", "stable"], ["spider", "web"], ["lion", "den"]] },
     "uses": { min: 10, about: "The worker uses the tool.", pairs: [["painter", "brush"], ["writer", "pen"], ["doctor", "stethoscope"], ["carpenter", "hammer"], ["farmer", "plow"], ["baker", "oven"]] },
-    "group": { min: 10, about: "The second word names a group of the first.", pairs: [["wolf", "pack"], ["fish", "school"], ["goose", "gaggle"], ["cattle", "herd"], ["lion", "pride"]] },
+    "group": { min: 10, about: "The second word names a group of the first.", pairs: [["wolf", "pack"], ["fish", "school"], ["goose", "gaggle"], ["cattle", "herd"], ["lion", "pride"], ["bee", "swarm"]] },
     "is part of": { min: 11, about: "The first one is part of the second one.", pairs: [["page", "book"], ["petal", "flower"], ["key", "keyboard"], ["branch", "tree"], ["finger", "hand"], ["wheel", "bicycle"]] },
     "means the same as": { min: 11, about: "The words mean the same thing.", pairs: [["big", "large"], ["fast", "quick"], ["small", "tiny"], ["glad", "happy"], ["begin", "start"], ["shout", "yell"]] },
-    "measures": { min: 12, about: "The first tool measures the second thing.", pairs: [["thermometer", "temperature"], ["scale", "weight"], ["clock", "time"], ["ruler", "length"], ["speedometer", "speed"]] },
+    "measures": { min: 12, about: "The first tool measures the second thing.", pairs: [["thermometer", "temperature"], ["scale", "weight"], ["clock", "time"], ["ruler", "length"], ["speedometer", "speed"], ["rain gauge", "rainfall"]] },
     "is a stronger form of": { min: 12, about: "The second word is a stronger form of the first.", pairs: [["tired", "exhausted"], ["hungry", "starving"], ["afraid", "terrified"], ["angry", "furious"], ["dirty", "filthy"], ["sad", "miserable"]] }
   };
 
   function verbalAnalogy(r, level) {
-    const relations = Object.keys(WORD_PAIRS).filter(name => WORD_PAIRS[name].min <= level);
-    const relation = r.pick(relations);
+    const relations = Object.keys(WORD_PAIRS).filter(name => WORD_PAIRS[name].min <= level).map(name => ({ name, min: WORD_PAIRS[name].min }));
+    const relation = pickForLevel(r, relations, level).name;
     const [top, bottom] = r.shuffle(WORD_PAIRS[relation].pairs).slice(0, 2);
-    const words = relations.flatMap(name => WORD_PAIRS[name].pairs.flat());
-    const wrong = r.shuffle([...new Set(words)].filter(word => word !== bottom[1] && word !== bottom[0] && !WORD_PAIRS[relation].pairs.some(pair => pair[0] === bottom[0] && pair[1] === word)));
+    // Wrong answers are the same kind of word, taken from the other pairs of this relation.
+    // Words from other relations are not used, since one could also fit (writer and keyboard).
+    const wrong = r.shuffle(WORD_PAIRS[relation].pairs.map(pair => pair[1]).filter(word => word !== bottom[1] && word !== top[1]));
     return finish(r, {
       kind: "verbal-analogies",
       prompt: "The first two words go together. Which word goes with the third word in the same way?",
@@ -271,7 +288,7 @@
 
   function verbalClassification(r, level) {
     const names = Object.keys(WORD_GROUPS).filter(name => WORD_GROUPS[name].min <= level);
-    const group = r.pick(names);
+    const group = pickForLevel(r, names.map(name => ({ name, min: WORD_GROUPS[name].min })), level).name;
     const [a, b, c, right] = r.shuffle(WORD_GROUPS[group].words);
     const wrong = r.shuffle(names.filter(name => name !== group)).map(name => text(r.pick(WORD_GROUPS[name].words)));
     return finish(r, {
@@ -352,7 +369,7 @@
         prompt: "The second train must carry as many things as the first train. Which car should go on the second train?",
         stem: { t: "trains", a: first.map(n => dots(n, e)), b: [dots(given, e)] },
         explain: `The first train has ${total}. The second train has ${given}, so it needs ${right} more.`
-      }, dots(right, e), wrong.map(n => dots(n, e)), choiceCount(level));
+      }, dots(right, e), wrong.map(n => dots(n, e)), choiceCount(level, "number-puzzles"));
     }
     let shown;
     let right;
@@ -365,6 +382,22 @@
       else if (form === 1) { shown = `${a + b} − ? = ${a}`; right = b; }
       else { shown = `? − ${a} = ${b}`; right = a + b; }
       about = `Put ${right} in place of ? and both sides are equal.`;
+    } else if (level <= 10 && r.next() < 0.5) {
+      // Substitution: put the given numbers in place of the shapes, then find the missing number.
+      const square = r.int(2, 9);
+      const k = r.int(2, 9);
+      if (level === 9) {
+        const total = square + r.int(3, 15);
+        if (r.next() < 0.5) { right = total - square; shown = `If ■ = ${square}, then ? + ■ = ${total}`; }
+        else { right = total + square; shown = `If ■ = ${square}, then ? − ■ = ${total}`; }
+      } else {
+        const circle = r.int(2, 9);
+        if (r.next() < 0.5) { right = circle + k - square; shown = `If ■ = ${square} and ● = ${circle}, then ? + ■ = ● + ${k}`; }
+        else { right = square + k + circle; shown = `If ■ = ${square} and ● = ${circle}, then ? − ● = ■ + ${k}`; }
+      }
+      if (right < 1) return null;
+      const filled = shown.replace(/^If .*, then /, "").replace(/■/g, square).replace(/●/g, () => shown.match(/● = (\d+)/)[1]);
+      about = `Put the numbers in place of the shapes: ${filled.replace("?", right)}. Both sides are equal.`;
     } else if (level <= 10) {
       const a = r.int(2, 12);
       const b = r.int(2, 12);
@@ -392,30 +425,62 @@
       prompt: "Which number should replace the question mark?",
       stem: text(shown),
       explain: about
-    }, text(right), wrong.map(text), choiceCount(level));
+    }, text(right), wrong.map(text), choiceCount(level, "number-puzzles"));
   }
 
   const BEADS = [["circle", "white"], ["circle", "black"], ["square", "white"], ["square", "black"], ["triangle", "white"], ["triangle", "black"], ["diamond", "gray"], ["star", "gray"]]
     .map(([sh, fill]) => ({ sh, fill }));
-  const UNITS = { 6: ["AB", "ABC"], 7: ["ABC", "AAB", "ABB"], 8: ["AABB", "ABAC", "ABCC", "AABC"] };
+  // Strings of beads. Each string has a number of beads, and the numbers make a pattern.
+  const BEAD_RULES = {
+    6: ["up 1", "down 1"],
+    7: ["up 1", "down 1", "up 2", "take turns"],
+    8: ["up 2", "down 2", "up 3", "take turns", "add 1, then 2"],
+    9: ["up 2", "up 3", "down 2", "down 3", "double", "add 1, then 2", "add 1, then 2, then 3"]
+  };
+  const BEAD_ABOUT = {
+    "up 1": "each string has 1 more bead", "down 1": "each string has 1 fewer bead",
+    "up 2": "each string has 2 more beads", "down 2": "each string has 2 fewer beads",
+    "up 3": "each string has 3 more beads", "down 3": "each string has 3 fewer beads",
+    "take turns": "the strings take turns between two numbers of beads", "double": "each string has double the beads",
+    "add 1, then 2": "add 1 bead, then 2 beads, then 1, then 2", "add 1, then 2, then 3": "add 1 bead, then 2, then 3, and so on"
+  };
+  const beadString = (n, b, label) => ({ t: "string", n, b, label });
 
-  function numberSeries(r, level) {
-    if (primary(level)) {
-      const unit = r.pick(UNITS[level]);
-      const letters = [...new Set(unit)];
-      const chosen = r.shuffle(BEADS).slice(0, letters.length);
-      const bead = letter => chosen[letters.indexOf(letter)];
-      const length = unit.length * 2 + r.int(0, unit.length - 1);
-      const shown = [...Array(length)].map((_, i) => bead(unit[i % unit.length]));
-      const right = bead(unit[length % unit.length]);
-      const wrong = r.shuffle([...chosen, ...BEADS]).map(item => ({ t: "beads", b: [item] }));
+  function beadSeries(r, level) {
+    const most = level >= 9 ? 16 : 10;
+    const count = level >= 9 ? 5 : 4;
+    for (let tries = 0; tries < 50; tries++) {
+      const rule = r.pick(BEAD_RULES[level]);
+      const start = r.int(1, rule.startsWith("down") ? most : 5);
+      const other = r.int(1, 6);
+      const term = n => ({
+        "up 1": start + n, "down 1": start - n, "up 2": start + 2 * n, "down 2": start - 2 * n,
+        "up 3": start + 3 * n, "down 3": start - 3 * n, "take turns": n % 2 ? other : start,
+        "double": start * 2 ** n, "add 1, then 2": start + n + Math.floor(n / 2), "add 1, then 2, then 3": start + (n * (n + 1)) / 2
+      })[rule];
+      if (rule === "take turns" && Math.abs(other - start) < 2) continue;
+      const shown = [...Array(count)].map((_, n) => term(n));
+      const right = term(count);
+      if (shown.concat(right).some(n => n < 1 || n > most)) continue;
+      const label = level >= 9;
+      const bead = r.pick(BEADS);
+      const last = shown[count - 1];
+      const wrong = [...new Set(r.shuffle([right + 1, right - 1, last, right + 2, right - 2, shown[count - 2]])
+        .concat(r.shuffle([right + 3, right - 3, right + 4, right - 4])))]
+        .filter(n => n !== right && n >= 1 && n <= most);
+      if (wrong.length < choiceCount(level) - 1) continue;
       return finish(r, {
         kind: "number-series",
-        prompt: "The beads make a pattern. Which bead comes next?",
-        stem: { t: "beads", b: shown },
-        explain: `The pattern repeats every ${unit.length} beads.`
-      }, { t: "beads", b: [right] }, wrong, choiceCount(level));
+        prompt: "Each string has some beads. The strings make a pattern. Which string comes next?",
+        stem: { t: "strings", n: shown, b: bead, label },
+        explain: `The rule is: ${BEAD_ABOUT[rule]}. The next string has ${right} beads.`
+      }, beadString(right, bead, label), wrong.map(n => beadString(n, bead, label)), choiceCount(level));
     }
+    return null;
+  }
+
+  function numberSeries(r, level) {
+    if (primary(level) || (level === 9 && r.next() < 0.5)) return beadSeries(r, level);
     const kinds = [
       () => { const a = r.int(1, 20); const k = r.int(2, 9); return [`add ${k} each time`, n => a + k * n]; },
       () => { const a = r.int(40, 90); const k = r.int(2, 7); return [`subtract ${k} each time`, n => a - k * n]; },
@@ -461,55 +526,85 @@
     fill: { about: "white and black swap", apply: f => ({ ...f, fill: f.fill === "white" ? "black" : "white" }) },
     size: { about: "small and big swap", apply: f => ({ ...f, size: f.size === "small" ? "big" : "small" }) },
     rot: { about: "it turns a quarter turn", apply: f => ({ ...f, rot: (f.rot + 90) % 360 }) },
+    half: { about: "it turns a half turn", apply: f => ({ ...f, rot: (f.rot + 180) % 360 }) },
     n: { about: "one more is added", apply: f => ({ ...f, n: f.n + 1 }) }
   };
 
   function figureMatrix(r, level) {
     const changeCount = primary(level) ? 1 : level <= 10 ? 2 : 3;
-    const changes = r.shuffle(Object.keys(CHANGES)).slice(0, changeCount);
-    const turns = changes.includes("rot");
+    const names = ["fill", "size", "rot", "n", "shape", ...(level >= 9 ? ["half"] : [])];
+    const changes = [];
+    for (const name of r.shuffle(names)) {
+      if (changes.length === changeCount) break;
+      if ((name === "rot" && changes.includes("half")) || (name === "half" && changes.includes("rot"))) continue;
+      changes.push(name);
+    }
+    const turns = changes.includes("rot") || changes.includes("half");
     const [s1, s2] = r.shuffle(turns ? TURNING : SHAPES);
+    // In a shape change, the first shape becomes the second, and the bottom shape starts as the first.
+    const rules = { ...CHANGES, shape: { about: `the ${s1} becomes a ${s2}`, apply: f => ({ ...f, sh: s2 }) } };
     const fill = r.pick(["white", "black"]);
     const size = r.pick(["small", "big"]);
     const a = fig(s1, fill, size, turns ? r.pick([0, 90, 180, 270]) : 0, r.int(1, 2));
-    // Same features as the first shape, so the change has only one meaning.
-    const b = fig(s2, fill, size, a.rot, a.n);
-    const apply = (f, list) => list.reduce((out, name) => CHANGES[name].apply(out), f);
+    let b = fig(changes.includes("shape") ? s1 : s2, fill, size, a.rot, a.n);
+    // From Level 9, or when the shape changes, the bottom shape also differs in a feature that stays the same.
+    const kept = ["fill", "size"].filter(name => !changes.includes(name));
+    if (kept.length && (level >= 9 || changes.includes("shape"))) b = CHANGES[r.pick(kept)].apply(b);
+    const apply = (f, list) => list.reduce((out, name) => rules[name].apply(out), f);
     const right = apply(b, changes);
     const wrong = [b, apply(a, changes), { ...right, fill: "gray" }];
     for (const name of changes) wrong.push(apply(b, changes.filter(other => other !== name)));
-    for (const name of Object.keys(CHANGES).filter(name => !changes.includes(name) && (name !== "rot" || turns))) wrong.push(apply(right, [name]));
+    for (const name of names.filter(name => !changes.includes(name) && (!["rot", "half"].includes(name) || turns))) wrong.push(apply(right, [name]));
     return finish(r, {
       kind: "figure-matrices",
       prompt: "The top two shapes go together. Which shape goes with the bottom shape in the same way?",
       stem: { t: "grid", cells: [figure(a), figure(apply(a, changes)), figure(b), null] },
-      explain: `From left to right: ${changes.map(name => CHANGES[name].about).join(", and ")}.`
+      explain: `From left to right: ${changes.map(name => rules[name].about).join(", and ")}.`
     }, figure(right), r.shuffle(wrong).map(figure), choiceCount(level));
   }
 
-  // Paper is a 4 by 4 grid. "v" folds the left half over the right. "h" folds the top half down.
+  // Paper is a 4 by 4 grid. "v" folds the left half of the paper over the right half. "h" folds the top half down.
+  // Each fold halves what is left, so a third fold makes a strip one square wide.
+  function foldLines(folds) {
+    let [x0, y0, x1, y1] = [0, 0, 4, 4];
+    return folds.map(fold => {
+      if (fold === "v") { const mid = (x0 + x1) / 2; x0 = mid; return [fold, mid]; }
+      const mid = (y0 + y1) / 2; y0 = mid; return [fold, mid];
+    });
+  }
+  function foldedRegion(folds) {
+    let region = [0, 0, 4, 4];
+    for (const [fold, mid] of foldLines(folds)) region = fold === "v" ? [mid, region[1], region[2], region[3]] : [region[0], mid, region[2], region[3]];
+    return region;
+  }
   function unfold(holes, folds) {
     let out = holes.map(hole => hole.slice());
-    for (const fold of folds.slice().reverse()) {
-      out = out.concat(out.map(([c, rr]) => (fold === "v" ? [3 - c, rr] : [c, 3 - rr])));
+    for (const [fold, mid] of foldLines(folds).reverse()) {
+      out = out.concat(out.map(([c, rr]) => (fold === "v" ? [2 * mid - 1 - c, rr] : [c, 2 * mid - 1 - rr])));
     }
-    const seen = new Map(out.map(hole => [key(hole), hole]));
+    const seen = new Map(out.filter(([c, rr]) => c >= 0 && c <= 3 && rr >= 0 && rr <= 3).map(hole => [key(hole), hole]));
     return [...seen.values()].sort((x, y) => x[1] - y[1] || x[0] - y[0]);
   }
-  const holeSet = list => ({ t: "holes", h: list.slice().sort((x, y) => x[1] - y[1] || x[0] - y[0]) });
+  const holeSet = list => (list.length ? { t: "holes", h: list.slice().sort((x, y) => x[1] - y[1] || x[0] - y[0]) } : null);
 
   function paperFolding(r, level) {
-    const folds = primary(level) ? [r.pick(["v", "h"])] : level === 9 ? [r.pick(["v", "h"])] : r.shuffle(["v", "h"]);
-    const cols = folds.includes("v") ? [2, 3] : [0, 1, 2, 3];
-    const rows = folds.includes("h") ? [2, 3] : [0, 1, 2, 3];
-    const spots = r.shuffle(cols.flatMap(c => rows.map(rr => [c, rr])));
-    const holes = spots.slice(0, level >= 8 && level !== 11 ? r.int(1, 2) : 1);
-    if (level === 11 && r.next() < 0.5) holes.push(spots[1]);
+    let folds;
+    if (level <= 9) folds = [r.pick(["v", "h"])];
+    else if (level === 12 && r.next() < 0.5) folds = r.pick([["v", "v", "h"], ["v", "h", "v"], ["h", "v", "h"], ["h", "h", "v"]]);
+    else folds = r.shuffle(["v", "h"]);
+    const [x0, y0, x1, y1] = foldedRegion(folds);
+    const spots = [];
+    for (let c = x0; c < x1; c++) for (let rr = y0; rr < y1; rr++) spots.push([c, rr]);
+    const mixed = r.shuffle(spots);
+    const holes = mixed.slice(0, folds.length < 3 && level >= 8 ? r.int(1, 2) : 1);
     const right = unfold(holes, folds);
+    const flip = f => (f === "v" ? "h" : "v");
     const wrong = [
+      unfold(holes, folds.slice(1)),
       holes,
-      unfold(holes, folds.map(f => (f === "v" ? "h" : "v"))),
+      unfold(holes, folds.map(flip)),
       right.slice(1),
+      right.slice(0, -1),
       right.map(([c, rr]) => [3 - c, 3 - rr]),
       unfold(holes.map(([c, rr]) => [c, rr === 0 ? 1 : rr - 1]), folds),
       unfold(holes.map(([c, rr]) => [c === 0 ? 1 : c - 1, rr]), folds),
@@ -523,7 +618,39 @@
     }, holeSet(right), wrong, choiceCount(level));
   }
 
+  // Each box has two shapes. What matters is how the two shapes in a box relate to each other:
+  // the same shape in different colors, or different shapes in the same color.
+  function figurePairs(r) {
+    const same = r.pick(["sh", "fill"]);
+    const fills = ["white", "gray", "black"];
+    const pair = alike => {
+      const [s1, s2] = r.shuffle(SHAPES);
+      const [f1, f2] = r.shuffle(fills);
+      return alike === "sh" ? [fig(s1, f1, "small"), fig(s1, f2, "small")] : alike === "fill" ? [fig(s1, f1, "small"), fig(s2, f1, "small")] : [fig(s1, f1, "small"), fig(s2, f2, "small")];
+    };
+    for (let tries = 0; tries < 100; tries++) {
+      const stem = [pair(same), pair(same), pair(same)];
+      // The shared feature must change from box to box, and no one shape or color may be in every box.
+      if (new Set(stem.map(p => p[0][same])).size < 3) continue;
+      const other = same === "sh" ? "fill" : "sh";
+      const inAll = value => stem.every(p => p.some(f => f[other] === value));
+      if ((other === "fill" ? fills : SHAPES).some(inAll)) continue;
+      const right = pair(same);
+      const wrong = [pair("none"), pair("none"), pair("none"), pair("none"), pair("none"), pair("none")];
+      const duo = d => ({ t: "duo", d });
+      if (stem.some(p => key(p) === key(right))) continue;
+      return finish(r, {
+        kind: "figure-classification",
+        prompt: "The top boxes are alike in some way. Which box goes with them?",
+        stem: { t: "duos", d: stem },
+        explain: same === "sh" ? "In each box, the two shapes are the same shape in different colors." : "In each box, the two shapes are different shapes in the same color."
+      }, duo(right), wrong.map(duo), 5);
+    }
+    return null;
+  }
+
   function figureClassification(r, level) {
+    if (level >= 10 && r.next() < 0.4) return figurePairs(r);
     const keys = primary(level) ? [r.pick(["sh", "fill"])] : r.pick([["fill", "size"], ["sh", "size"]]);
     const values = { sh: SHAPES, fill: ["white", "gray", "black"], size: ["small", "big"] };
     const any = () => fig(r.pick(SHAPES), r.pick(values.fill), r.pick(values.size));

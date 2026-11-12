@@ -132,7 +132,7 @@
 
   const templateBank = Object.freeze({
     structures: Object.freeze(["fluency", "conceptual", "word problem", "reasoning"]),
-    moustafaSkillsByGrade: Object.freeze({
+    grade5SkillsByGrade: Object.freeze({
       3: Object.freeze(["g3Time"]),
       4: Object.freeze(["g4Place", "g4Multiply", "g4Division", "g4Fraction", "g4Decimal", "g4Measure", "g4Geometry", "g4Factors"]),
       5: Object.freeze(["g5Place", "g5Multiply", "g5Division", "g5FractionAdd", "g5FractionMultiply", "g5Volume", "g5Coordinate", "g5Expressions"])
@@ -140,7 +140,7 @@
     factForms: Object.freeze(["direct", "unknown-left", "unknown-right", "inverse", "mixed", "factor", "multiple", "reasoning"])
   });
 
-  const lailaGrade2Tasks = Object.freeze({
+  const grade1Grade2Tasks = Object.freeze({
     1: [[2, "g2Groups"]], 2: [[4, "g2Money"]], 3: [[10, "g2Data"], [14, "g2Add"]],
     4: [[8, "g2Time"]], 5: [[2, "g2Measure"]], 6: [[14, "g2Groups"], [16, "g2Shapes"]],
     7: [[8, "g2Place"]], 8: [[14, "g2Add"], [16, "g2Shapes"]],
@@ -154,23 +154,23 @@
   });
 
   const profileDefinitions = Object.freeze({
-    moustafa: Object.freeze({
-      id: "moustafa",
-      prefix: "MOU",
-      name: "Moustafa",
-      title: "Moustafa Math Practice",
+    grade5: Object.freeze({
+      id: "grade5",
+      prefix: "G5P",
+      name: "Grade 5 practice",
+      title: "Grade 5 practice",
       curriculumLabel: "Grades 3-5",
       fixedSeed: 5102026,
-      skillsByGrade: templateBank.moustafaSkillsByGrade,
+      skillsByGrade: templateBank.grade5SkillsByGrade,
       sessionGradeSlots: Object.freeze([5, 3, 4, 5, 5, 4, 4, 5, 4, 3, 4, 5, 5, 4, 4, 5]),
       factGradeSlots: Object.freeze([4, 4, 4, 4, 5, 5, 5, 5]),
       repairCount: 32
     }),
-    laila: Object.freeze({
-      id: "laila",
-      prefix: "LAI",
-      name: "Laila",
-      title: "Laila Math Practice",
+    grade1: Object.freeze({
+      id: "grade1",
+      prefix: "G1P",
+      name: "Grade 1 practice",
+      title: "Grade 1 practice",
       curriculumLabel: "Grade 1 focus, plus Grade 2",
       fixedSeed: 9202026,
       skillsByGrade: Object.freeze({
@@ -761,13 +761,13 @@
   }
 
   function sessionSkillPlan(profile, sessionNumber) {
-    const gradeSlots = number => profile.id === "laila"
-      ? profile.sessionGradeSlots.map((_, index) => (lailaGrade2Tasks[number].some(([position]) => position === index + 1) ? 2 : 1))
+    const gradeSlots = number => profile.id === "grade1"
+      ? profile.sessionGradeSlots.map((_, index) => (grade1Grade2Tasks[number].some(([position]) => position === index + 1) ? 2 : 1))
       : profile.sessionGradeSlots;
     const originalPlan = number => {
       const usedByGrade = {};
       return gradeSlots(number).map((grade, index) => {
-        if (profile.id === "laila" && grade === 2) return lailaGrade2Tasks[number].find(([position]) => position === index + 1)[1];
+        if (profile.id === "grade1" && grade === 2) return grade1Grade2Tasks[number].find(([position]) => position === index + 1)[1];
         const skills = profile.skillsByGrade[grade];
         const occurrence = usedByGrade[grade] || 0;
         usedByGrade[grade] = occurrence + 1;
@@ -780,23 +780,23 @@
     const occupied = new Set();
     for (let day = 0; day < 3; day += 1) {
       const number = firstSession + day;
-      for (const [index, skill] of profile.id === "moustafa"
+      for (const [index, skill] of profile.id === "grade5"
         ? [[2, "g4Fraction"], [5, "g4Multiply"], [10, "g4Division"], [11, "g5Volume"],
           ...(number % 2 === 0 ? [[4, "g5Volume"]] : [])]
         : [[2, "g1Add"], [5, "g1Add"], [10, "g1Place"], [11, "g1Add"]]) {
         plans[day][index] = skill;
         occupied.add(`${day}:${index}`);
       }
-      if (profile.id === "laila") for (const [position, skill] of lailaGrade2Tasks[number]) {
+      if (profile.id === "grade1") for (const [position, skill] of grade1Grade2Tasks[number]) {
         plans[day][position - 1] = skill;
         occupied.add(`${day}:${position - 1}`);
       }
-      if (profile.id === "laila" && number === 1) {
+      if (profile.id === "grade1" && number === 1) {
         plans[day][4] = "g1Shapes";
         occupied.add(`${day}:4`);
       }
     }
-    for (const grade of profile.id === "laila" ? [1] : [4, 5]) {
+    for (const grade of profile.id === "grade1" ? [1] : [4, 5]) {
       const covered = new Set(plans.flatMap((plan, day) => plan.filter((skill, index) =>
         gradeSlots(firstSession + day)[index] === grade && occupied.has(`${day}:${index}`))));
       const missing = profile.skillsByGrade[grade].filter(skill => !covered.has(skill));
@@ -1982,7 +1982,7 @@
     const names = ["Mina", "Omar", "Ana", "Sam", "Nora", "Leo", "Ivy", "Kai"];
     const name = names[week - 1];
     const manual = position === 12;
-    const sourceUnit = profile.id === "laila"
+    const sourceUnit = profile.id === "grade1"
       ? { 3: "grade-1/unit-2", 6: "grade-1/unit-2", 11: "grade-1/unit-4", 12: "grade-1/unit-2" }[position]
       : { 3: "grade-4/unit-2", 5: "grade-5/unit-1", 6: "grade-4/unit-6", 8: "grade-4/unit-6", 11: "grade-4/unit-6", 12: "grade-5/unit-1" }[position];
     const task = (skill, category, family, unknown, representation, context, prompt, type, answer, hint, solution, extra = {}) => ({
@@ -1992,7 +1992,7 @@
         { manual, ...(manual ? { manualKind: "explanation" } : {}),
           imReasoning: category, imInspiration: `https://accessim.org/k-5/${sourceUnit}?a=family`, ...extra })
     });
-    if (profile.id === "laila") {
+    if (profile.id === "grade1") {
       if (position === 3) {
         const start = 6 + seed % 6, joined = 3 + seed % 4, total = start + joined;
         const correct = day === 2 ? `${total} - ${joined} = __` : `__ + ${joined} = ${total}`;
@@ -2298,7 +2298,7 @@
   }
 
   function scheduledStructureForm(profile, sessionNumber, position, variant) {
-    return profile.id === "laila" ? (sessionNumber + position) % 4 : variant % 4;
+    return profile.id === "grade1" ? (sessionNumber + position) % 4 : variant % 4;
   }
 
   function scheduledFactForm(sessionNumber, position) {
@@ -3136,45 +3136,45 @@
   }
 
   const sourcePrioritySlots = {
-    "LAI-S03-C09": ["g1Add", 108], "LAI-S19-C05": ["g1Add", 109],
-    "LAI-S08-A02": ["g2Add", 108], "LAI-S19-C08": ["g2Add", 109],
-    "LAI-S03-C10": ["g2Data", 108], "LAI-S22-C10": ["g2Data", 109],
-    "LAI-S06-A03": ["g1Measure", 108], "LAI-S23-A01": ["g1Measure", 109],
-    "LAI-S09-A04": ["g2Place", 108], "LAI-S23-A04": ["g2Place", 109],
-    "LAI-S06-A02": ["g2Groups", 108], "LAI-S22-A02": ["g2Groups", 109],
-    "LAI-S13-C05": ["g1Data", 101], "LAI-S14-C05": ["g1Time", 101],
-    "LAI-S15-C09": ["g1Shapes", 101],
-    "LAI-S08-C07": ["g1Shapes", 108], "LAI-S16-C01": ["g1Shapes", 109],
-    "LAI-S08-A04": ["g2Shapes", 108], "LAI-S19-C10": ["g2Shapes", 109],
-    "MOU-S04-C09": ["g4Place", 108], "MOU-S22-C07": ["g4Place", 109],
-    "MOU-S04-A04": ["g5Place", 108], "MOU-S22-A01": ["g5Place", 109],
-    "MOU-S09-A04": ["g5Place", 110], "MOU-S18-C01": ["g5Place", 111],
-    "MOU-S11-A04": ["g5Place", 112], "MOU-S16-C01": ["g5Place", 113],
-    "MOU-S03-A04": ["g5Place", 114], "MOU-S16-C08": ["g5Place", 115],
-    "MOU-S04-C02": ["g3Time", 120], "MOU-S22-C02": ["g3Time", 121],
-    "MOU-S08-C02": ["g3Time", 122], "MOU-S20-C02": ["g3Time", 123],
-    "MOU-S11-C09": ["g4Fraction", 124], "MOU-S24-A03": ["g4Fraction", 125],
-    "MOU-S08-A03": ["g4Geometry", 126], "MOU-S20-A02": ["g4Geometry", 127],
-    "MOU-S01-A02": ["g4Geometry", 128], "MOU-S18-A03": ["g4Geometry", 129],
-    "MOU-S11-A03": ["g4Division", 130], "MOU-S22-A03": ["g4Division", 131],
-    "MOU-S08-A01": ["g5Volume", 132], "MOU-S15-C08": ["g5Volume", 133],
-    "MOU-S01-C04": ["g5Multiply", 134], "MOU-S20-A04": ["g5Multiply", 135],
-    "MOU-S07-A04": ["g5FractionMultiply", 136], "MOU-S14-A04": ["g5FractionMultiply", 137],
-    "MOU-S19-A04": ["g5FractionMultiply", 1],
-    "MOU-S04-C01": ["g5Expressions", 138], "MOU-S17-A04": ["g5Expressions", 139],
-    "MOU-S06-C04": ["g5Coordinate", 140], "MOU-S23-A01": ["g5Coordinate", 141],
-    "MOU-S04-A03": ["g4Factors", 142], "MOU-S23-C09": ["g4Factors", 143],
-    "MOU-S12-C08": ["g5Place", 144], "MOU-S18-C08": ["g5Place", 145],
-    "MOU-S04-C07": ["g4Fraction", 146], "MOU-S20-C09": ["g4Fraction", 147],
-    "MOU-S02-C03": ["g4Fraction", 148], "MOU-S20-C03": ["g4Fraction", 149],
-    "MOU-S03-C04": ["g5Volume", 150], "MOU-S19-C05": ["g5Volume", 151],
-    "MOU-S08-A04": ["g5FractionMultiply", 152], "MOU-S20-A01": ["g5FractionMultiply", 153],
-    "MOU-S01-C08": ["g5FractionAdd", 154], "MOU-S21-C05": ["g5FractionAdd", 155],
-    "MOU-S02-A01": ["g5Coordinate", 156], "MOU-S19-A01": ["g5Coordinate", 157],
-    "MOU-S07-A03": ["g4Measure", 158], "MOU-S17-C09": ["g4Measure", 159],
-    "MOU-S21-C09": ["g4Geometry", 161], "MOU-S11-A02": ["g4Geometry", 162],
-    "MOU-S12-C01": ["g5Place", 164], "MOU-S15-A01": ["g5Place", 165],
-    "MOU-S02-C01": ["g5FractionMultiply", 166], "MOU-S19-C01": ["g5FractionMultiply", 167]
+    "G1P-S03-C09": ["g1Add", 108], "G1P-S19-C05": ["g1Add", 109],
+    "G1P-S08-A02": ["g2Add", 108], "G1P-S19-C08": ["g2Add", 109],
+    "G1P-S03-C10": ["g2Data", 108], "G1P-S22-C10": ["g2Data", 109],
+    "G1P-S06-A03": ["g1Measure", 108], "G1P-S23-A01": ["g1Measure", 109],
+    "G1P-S09-A04": ["g2Place", 108], "G1P-S23-A04": ["g2Place", 109],
+    "G1P-S06-A02": ["g2Groups", 108], "G1P-S22-A02": ["g2Groups", 109],
+    "G1P-S13-C05": ["g1Data", 101], "G1P-S14-C05": ["g1Time", 101],
+    "G1P-S15-C09": ["g1Shapes", 101],
+    "G1P-S08-C07": ["g1Shapes", 108], "G1P-S16-C01": ["g1Shapes", 109],
+    "G1P-S08-A04": ["g2Shapes", 108], "G1P-S19-C10": ["g2Shapes", 109],
+    "G5P-S04-C09": ["g4Place", 108], "G5P-S22-C07": ["g4Place", 109],
+    "G5P-S04-A04": ["g5Place", 108], "G5P-S22-A01": ["g5Place", 109],
+    "G5P-S09-A04": ["g5Place", 110], "G5P-S18-C01": ["g5Place", 111],
+    "G5P-S11-A04": ["g5Place", 112], "G5P-S16-C01": ["g5Place", 113],
+    "G5P-S03-A04": ["g5Place", 114], "G5P-S16-C08": ["g5Place", 115],
+    "G5P-S04-C02": ["g3Time", 120], "G5P-S22-C02": ["g3Time", 121],
+    "G5P-S08-C02": ["g3Time", 122], "G5P-S20-C02": ["g3Time", 123],
+    "G5P-S11-C09": ["g4Fraction", 124], "G5P-S24-A03": ["g4Fraction", 125],
+    "G5P-S08-A03": ["g4Geometry", 126], "G5P-S20-A02": ["g4Geometry", 127],
+    "G5P-S01-A02": ["g4Geometry", 128], "G5P-S18-A03": ["g4Geometry", 129],
+    "G5P-S11-A03": ["g4Division", 130], "G5P-S22-A03": ["g4Division", 131],
+    "G5P-S08-A01": ["g5Volume", 132], "G5P-S15-C08": ["g5Volume", 133],
+    "G5P-S01-C04": ["g5Multiply", 134], "G5P-S20-A04": ["g5Multiply", 135],
+    "G5P-S07-A04": ["g5FractionMultiply", 136], "G5P-S14-A04": ["g5FractionMultiply", 137],
+    "G5P-S19-A04": ["g5FractionMultiply", 1],
+    "G5P-S04-C01": ["g5Expressions", 138], "G5P-S17-A04": ["g5Expressions", 139],
+    "G5P-S06-C04": ["g5Coordinate", 140], "G5P-S23-A01": ["g5Coordinate", 141],
+    "G5P-S04-A03": ["g4Factors", 142], "G5P-S23-C09": ["g4Factors", 143],
+    "G5P-S12-C08": ["g5Place", 144], "G5P-S18-C08": ["g5Place", 145],
+    "G5P-S04-C07": ["g4Fraction", 146], "G5P-S20-C09": ["g4Fraction", 147],
+    "G5P-S02-C03": ["g4Fraction", 148], "G5P-S20-C03": ["g4Fraction", 149],
+    "G5P-S03-C04": ["g5Volume", 150], "G5P-S19-C05": ["g5Volume", 151],
+    "G5P-S08-A04": ["g5FractionMultiply", 152], "G5P-S20-A01": ["g5FractionMultiply", 153],
+    "G5P-S01-C08": ["g5FractionAdd", 154], "G5P-S21-C05": ["g5FractionAdd", 155],
+    "G5P-S02-A01": ["g5Coordinate", 156], "G5P-S19-A01": ["g5Coordinate", 157],
+    "G5P-S07-A03": ["g4Measure", 158], "G5P-S17-C09": ["g4Measure", 159],
+    "G5P-S21-C09": ["g4Geometry", 161], "G5P-S11-A02": ["g4Geometry", 162],
+    "G5P-S12-C01": ["g5Place", 164], "G5P-S15-A01": ["g5Place", 165],
+    "G5P-S02-C01": ["g5FractionMultiply", 166], "G5P-S19-C01": ["g5FractionMultiply", 167]
   };
 
   function buildQuestion(profile, sessionNumber, section, position, skillPlan, focusShapes, focusExact, moneyAnswers, sessionPrompts, sessionUnknowns, sessionRepresentations, sessionFamilies, sessionTime, weekTasks) {
@@ -3191,10 +3191,10 @@
     const focusWeek = repeatedSkill && !["g3Time", "g4Place", "g4Multiply", "g5Multiply"].includes(skill) ? 1 : week;
     const reasoningPosition = position;
     const illustrative = section === "core" && ([3, 6, 11, 12].includes(reasoningPosition)
-      || profile.id === "moustafa" && position === 5 && sessionNumber % 2 === 0
-      || profile.id === "moustafa" && sessionNumber === 22 && position === 8)
+      || profile.id === "grade5" && position === 5 && sessionNumber % 2 === 0
+      || profile.id === "grade5" && sessionNumber === 22 && position === 8)
       ? makeIllustrativeTask(profile, sessionNumber, reasoningPosition, seed) : null;
-    const coinStory = profile.id === "laila"
+    const coinStory = profile.id === "grade1"
       && (sessionNumber === 14 && section === "additional" && position === 2
         || sessionNumber === 17 && section === "core" && position === 8)
       ? authored("word problem", "g2Money-change-as-dimes", "group-count", "coin-list", "solve-two-step", "shopping",
@@ -3207,7 +3207,7 @@
           : "75 - 45 = 30 cents, which is 3 dimes.") : null;
     if (illustrative) skill = illustrative.skill;
     if (coinStory) skill = "g2Money";
-    const timeEndpoint = profile.id === "moustafa" && section === "core"
+    const timeEndpoint = profile.id === "grade5" && section === "core"
       && position === 10 && sessionNumber % 3 === 2;
     const timeTask = timeEndpoint ? (() => {
       const cycle = Math.floor((sessionNumber - 1) / 12);
@@ -3231,23 +3231,23 @@
         `${startTime} to ${endTime} lasts ${duration} minutes. The missing minute is ${missingStart ? startMinute : endMinute}.`,
         { timeValues: { startHour, startMinute, endHour, endMinute, duration, missingStart } });
     })() : null;
-    const fractionTask = profile.id === "moustafa" && section === "additional"
+    const fractionTask = profile.id === "grade5" && section === "additional"
       && sessionNumber === 1 && position === 4
       ? authored("reasoning", "unit-fraction-servings", "group-count", "fraction-groups", "interpret-quotient", "servings",
         "A pitcher holds 3 cups. One serving is 1/4 cup. Find the number of full servings.",
         "integer", 12, "Read: What is one serving? Plan: Count fourths in each cup. Solve, then check that 12 fourths make 3 cups.",
         "Each cup has 4 fourth-cup servings. 3 x 4 = 12 servings.", { standard: "5.NF.B.7" })
-      : profile.id === "moustafa" && section === "core" && sessionNumber === 2 && position === 8
+      : profile.id === "grade5" && section === "core" && sessionNumber === 2 && position === 8
         ? authored("reasoning", "mixed-number-common-denominator", "result", "equivalent-fractions", "rename-parts", "pure-math",
           "Add 1 1/2 + 1/4. Give the answer as a fraction in simplest form.",
           "fraction", "7/4", "Rename one half as two fourths. Include the whole before you add.",
           "1 1/2 + 1/4 = 1 3/4 = 7/4.", { standard: "5.NF.A.1", requireSimplest: true })
         : null;
-    if (fractionTask) skill = profile.id === "moustafa" && sessionNumber === 1 ? "g5FractionMultiply" : "g5FractionAdd";
-    const priorityTask = profile.id === "moustafa" && section === "additional"
+    if (fractionTask) skill = profile.id === "grade5" && sessionNumber === 1 ? "g5FractionMultiply" : "g5FractionAdd";
+    const priorityTask = profile.id === "grade5" && section === "additional"
       && sessionNumber === 9 && position === 3 && skill === "g4Fraction"
       ? makeWeeklyFocusTask(skill, seed, variant, 3, 3, true)
-      : profile.id === "moustafa" && (section === "core" && sessionNumber === 17 && position === 4
+      : profile.id === "grade5" && (section === "core" && sessionNumber === 17 && position === 4
         || section === "additional" && sessionNumber === 23 && position === 4)
         ? makeDiagnosticTask("g5FractionMultiply", seed + 1, sessionNumber === 17 ? 0 : 3, false)
         : sourcePrioritySlots[id]
@@ -3256,11 +3256,11 @@
     if (priorityTask && sessionNumber !== 9 && !sourcePrioritySlots[id]) skill = "g5FractionMultiply";
     if (sourcePrioritySlots[id]) skill = sourcePrioritySlots[id][0];
     const diagnostic = skill !== "g3Time" && !illustrative && !coinStory && !timeTask && !fractionTask && !priorityTask && !manual
-      && !(profile.id === "laila" && sessionNumber === 1 && position === 5)
-      && !(profile.id === "laila" && sessionNumber === 2 && section === "core" && position === 5)
+      && !(profile.id === "grade1" && sessionNumber === 1 && position === 5)
+      && !(profile.id === "grade1" && sessionNumber === 2 && section === "core" && position === 5)
       && (planIndex + sessionNumber) % 2 === 0
       ? makeDiagnosticTask(skill, seed, week >= 6 ? variant | 1
-        : week === 3 && profile.id === "laila" && seed % 3 === 0 ? variant & ~1 : variant,
+        : week === 3 && profile.id === "grade1" && seed % 3 === 0 ? variant & ~1 : variant,
       sessionNumber <= 12) : null;
     let baseContent = illustrative && !priorityTask ? enrich(illustrative.content, skill) : coinStory ? enrich(coinStory, skill)
       : timeTask ? enrich(timeTask, skill)
@@ -3268,7 +3268,7 @@
       : fractionTask ? enrich(fractionTask, skill) : diagnostic
       ? enrich(diagnostic, skill) : manual
       ? makeManual(skill, seed, difficultyLevel, focusWeek)
-      : enrich((profile.id === "laila" && sessionNumber === 1 && position === 5
+      : enrich((profile.id === "grade1" && sessionNumber === 1 && position === 5
         ? makeAuthoredTask(skill, seed, 1, difficultyLevel, form) : null)
         || (skill !== "g3Time" && makeAuthoredTask(skill, seed,
           skill === "g4Factors" && sessionNumber === 9 ? 0
@@ -3354,7 +3354,7 @@
       if (!illustrative && gradeForSkill[skill] !== 3) {
         for (const otherSkill of profile.skillsByGrade[gradeForSkill[skill]]) {
           if (otherSkill === skill) continue;
-          if (profile.id === "moustafa" && gradeForSkill[skill] === 4
+          if (profile.id === "grade5" && gradeForSkill[skill] === 4
             && ["g4Multiply", "g4Division"].includes(otherSkill)
               !== ["g4Multiply", "g4Division"].includes(skill)) continue;
           for (let choice = 0; choice < 5; choice += 1) {
@@ -3386,14 +3386,14 @@
         (Number(repeatedAcrossWeeks(a)) - Number(repeatedAcrossWeeks(b))) * 100
         + (Number(!a.practiceReasoning) - Number(!b.practiceReasoning)) * 15
         + (Number(a.structure !== baseContent.structure) - Number(b.structure !== baseContent.structure))
-          * (profile.id === "moustafa" ? 12 : 0)
+          * (profile.id === "grade5" ? 12 : 0)
         + (Number(sessionUnknowns.has(a.unknownPosition)) - Number(sessionUnknowns.has(b.unknownPosition)))
-          * (sessionUnknowns.size < (profile.id === "moustafa" ? 5 : 4) ? 10 : 0)
+          * (sessionUnknowns.size < (profile.id === "grade5" ? 5 : 4) ? 10 : 0)
         + (Number(sessionRepresentations.has(a.representation)) - Number(sessionRepresentations.has(b.representation)))
-          * (sessionRepresentations.size < (profile.id === "moustafa" ? 6 : 5) ? 8 : 0)
+          * (sessionRepresentations.size < (profile.id === "grade5" ? 6 : 5) ? 8 : 0)
         + (Number(skillA !== originalSkill) - Number(skillB !== originalSkill)) * 120
-        + (Math.abs(magnitude(a) - (profile.id === "moustafa" ? 2 : 1.25))
-          - Math.abs(magnitude(b) - (profile.id === "moustafa" ? 2 : 1.25))) * 3);
+        + (Math.abs(magnitude(a) - (profile.id === "grade5" ? 2 : 1.25))
+          - Math.abs(magnitude(b) - (profile.id === "grade5" ? 2 : 1.25))) * 3);
       const selected = available[0];
       if (!selected) throw new Error(`No distinct same-week task for ${id}: ${skill}, ${baseContent.family}, ${candidates.length} candidates`);
       [skill, baseContent] = selected;
@@ -3421,11 +3421,11 @@
   }
 
   function buildFactQuestion(profile, sessionNumber, position) {
-    const operations = profile.id === "laila"
+    const operations = profile.id === "grade1"
       ? ["addition", "subtraction", "addition", "subtraction", "addition", "subtraction", "addition", "subtraction"]
       : ["addition", "subtraction", "multiplication", "division", "multiplication", "division", "multiplication", "division"];
     const operation = operations[position - 1];
-    const grade = profile.id === "laila" && position === (sessionNumber % 2 ? 1 : 2)
+    const grade = profile.id === "grade1" && position === (sessionNumber % 2 ? 1 : 2)
       ? 2 : profile.factGradeSlots[position - 1];
     const skill = factSkills[operation][grade];
     const difficultyLevel = practiceLevel;
@@ -3454,7 +3454,7 @@
   }
 
   function profileSkills(profile) {
-    const grades = profile.id === "laila" ? [1, 2] : Object.keys(profile.skillsByGrade);
+    const grades = profile.id === "grade1" ? [1, 2] : Object.keys(profile.skillsByGrade);
     return [...new Set(grades.flatMap(grade => profile.skillsByGrade[grade]))];
   }
 
@@ -3497,15 +3497,15 @@
     });
 
     for (const skill of profileSkills(profile)) {
-      if (profile.id === "laila" && skill.startsWith("g2")) continue;
+      if (profile.id === "grade1" && skill.startsWith("g2")) continue;
       const questions = sessions.flatMap(session => [...session.core, ...session.additional]);
       const represented = new Set(questions.filter(question => question.skill === skill).map(question => question.structure));
       for (const structure of structures.filter(form => !represented.has(form))) {
         let replaced = false;
         const preferredWeek = 1 + (profileSkills(profile).indexOf(skill) + structures.indexOf(structure) * 3) % 8;
         const targets = questions.filter(question => question.skill === skill && !question.imReasoning
-          && !["MOU-S17-C04", "MOU-S23-A04"].includes(question.id) && !sourcePrioritySlots[question.id]
-          && !(profile.id === "laila" && question.id === "LAI-S01-C05")
+          && !["G5P-S17-C04", "G5P-S23-A04"].includes(question.id) && !sourcePrioritySlots[question.id]
+          && !(profile.id === "grade1" && question.id === "G1P-S01-C05")
           && questions.filter(other => other.skill === skill && other.family === question.family).length > 1
           && (question.structure === "conceptual" || question.structure === "reasoning"))
           .sort((a, b) => Math.abs(Math.ceil(a.session / 3) - preferredWeek)
@@ -3566,7 +3566,7 @@
       return [gradeSkills[(start + occurrence * 3) % gradeSkills.length], deterministicIndex(profile.fixedSeed + index * 149, 32)];
     });
     const repairs = repairPlan.map(([skill, variant], index) => {
-      const repairSession = profile.id === "moustafa" ? { 14: 10, 26: 2, 28: 6, 30: 12, 31: 22 }[index] : null;
+      const repairSession = profile.id === "grade5" ? { 14: 10, 26: 2, 28: 6, 30: 12, 31: 22 }[index] : null;
       if (repairSession) skill = "g5Volume";
       const grade = gradeForSkill[skill];
       const form = variant % 4;
@@ -3638,17 +3638,17 @@
   const profiles = Object.fromEntries(Object.entries(profileDefinitions).map(([id, profile]) =>
     [id, sectionTasks.buildProfile(profile, makeFastFact)]));
   const catalog = {
-    defaultProfileId: "moustafa",
-    profileOrder: ["moustafa", "laila"],
+    defaultProfileId: "grade5",
+    profileOrder: ["grade5", "grade1"],
     profiles,
     taskFingerprint,
     makeFastFact,
     getProfile(profileId) {
-      return profiles[profileId] || profiles.moustafa;
+      return profiles[profileId] || profiles.grade5;
     }
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = catalog;
   root.MathFoundationProfiles = catalog;
-  root.MathFoundationData = profiles.moustafa;
+  root.MathFoundationData = profiles.grade5;
 })(typeof window !== "undefined" ? window : globalThis);

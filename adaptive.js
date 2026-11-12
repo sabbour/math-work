@@ -7,10 +7,10 @@
   const tasks = window.MathSectionTasks;
   const profiles = window.MathProfiles;
   const sync = window.MathSync;
-  // Results saved before the grade picker belong to these grades.
-  const LEGACY = { 1: "laila", 5: "moustafa" };
+  const scores = window.MathScores;
+  const share = window.MathShare;
   const $ = id => document.getElementById(id);
-  const screens = ["profile-screen", "start-screen", "intro-screen", "question-screen", "pause-screen", "done-screen"];
+  const screens = ["profile-screen", "app-screen", "start-screen", "intro-screen", "question-screen", "pause-screen", "done-screen"];
   const banks = {};
   // null: no profile chosen. { id: null }: answers saved on this browser before profiles existed.
   let owner = null;
@@ -20,6 +20,9 @@
   let response = "";
   let completed = null;
   let profileVersion = 0;
+  // True when the page shows one result from a result link. No profile is open then.
+  let shared = false;
+  const SCORES = "math-scores";
   const resultId = result => result.id || String(result.summary.finishedAt);
 
   const key = (version, owner, part) => `math-adaptive-v${version}-${owner}-${part}`;
@@ -83,8 +86,23 @@
   }
 
   function history(g) {
-    const legacy = LEGACY[g] && !(owner && owner.id) ? load(key(2, LEGACY[g], "history"), []).concat(load(key(1, LEGACY[g], "history"), [])) : [];
+    const legacy = !(owner && owner.id) ? legacyHistoryKeys().flatMap(name => {
+      const saved = load(name, []);
+      return Array.isArray(saved) ? saved.filter(result =>
+        Number.isInteger(result?.summary?.grade) && engine.GRADES.includes(result.summary.grade) && result.summary.grade === g) : [];
+    }) : [];
     return load(gradeKey(g, "history"), []).concat(legacy);
+  }
+
+  function legacyHistoryKeys() {
+    const names = [];
+    for (let index = 0; index < localStorage.length; index++) {
+      const name = localStorage.key(index) || "";
+      const match = name.match(/^math-adaptive-v[12]-(.+)-history$/);
+      if (!match || /^grade\d+$/.test(match[1]) || /^p[0-9a-f]{16}-grade\d+$/.test(match[1])) continue;
+      names.push(name);
+    }
+    return names;
   }
 
   // Save on this browser, and online for a profile.
@@ -105,11 +123,14 @@
 
   function show(id) {
     for (const screen of screens) $(screen).hidden = screen !== id;
+    const chooser = id === "profile-screen" || id === "app-screen";
     const testing = id === "question-screen";
     $("progress-area").hidden = !testing && id !== "pause-screen";
     $("pause-button").hidden = !testing;
     $("parent-area").hidden = id !== "done-screen";
-    $("switch-profile").hidden = !owner || !["start-screen", "intro-screen", "done-screen"].includes(id);
+    $("switch-profile").hidden = !owner || !["app-screen", "start-screen", "intro-screen", "done-screen"].includes(id);
+    $("home-link").textContent = chooser ? "Practice" : "Math Practice";
+    $("switch-app").hidden = !owner || !["start-screen", "intro-screen", "done-screen"].includes(id);
     if (id === "start-screen" || id === "profile-screen") {
       completed = null;
       $("parent-area").open = false;
@@ -117,13 +138,27 @@
     }
     showShareLink();
     const who = owner ? (owner.id ? owner.name : "Earlier results") : "";
-    const level = grade && !["start-screen", "profile-screen"].includes(id) ? `Grade ${grade}` : "";
+    const level = grade && !["start-screen", "profile-screen", "app-screen"].includes(id) ? `Grade ${grade}` : "";
     $("learner-name").textContent = id === "profile-screen" ? "" : [who, level].filter(Boolean).join(" · ");
     const heading = $(id).querySelector("h1");
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
+  }
+
+  // Scores for the graph. Checks from the detailed lists are added, so older checks stay after those lists drop them.
+  function scoreEntries() {
+    const found = engine.GRADES.flatMap(g => history(g).map(result => ({ id: resultId(result), at: result.summary.finishedAt, right: result.summary.correct, total: result.summary.total, label: `Grade ${g}` })));
+    if (!(owner && owner.id)) return scores.add([], found);
+    const name = profilePrefix(owner.id) + SCORES;
+    const saved = load(name, []);
+    const all = scores.add(saved, found);
+    if (JSON.stringify(all) !== JSON.stringify(saved)) {
+      localStorage.setItem(name, JSON.stringify(all));
+      sync.changed(owner, SCORES);
+    }
+    return all;
   }
 
   function refreshStart() {
@@ -138,6 +173,7 @@
         ? `Paused at question ${saved.answers.length + 1} of ${saved.length}`
         : past ? `Last check ${new Date(past.summary.finishedAt).toLocaleDateString()}` : "Ready to start";
     }
+    scores.render($("score-graph"), scoreEntries(), "Math");
     renderParent();
   }
 
@@ -278,6 +314,7 @@
     completed = { id: crypto.randomUUID(), summary, answers: state.answers, units: state.units };
     past.unshift(completed);
     put(state.grade, "history", past.slice(0, 20));
+    scoreEntries();
     clearCheck(state.grade);
     state = null;
     current = null;
@@ -301,7 +338,7 @@
   function openResult(g, id) {
     const result = history(g).find(item => resultId(item) === id);
     if (!result) {
-      $("result-message").textContent = "This check was not found. Each grade keeps the 20 newest checks. It may no longer be saved.";
+      $("result-message").textContent = "This check was not found. Each grade keeps the 20 newest checks.";
       return;
     }
     grade = g;
@@ -441,6 +478,7 @@
   });
   $("continue-button").addEventListener("click", nextQuestion);
   $("new-check-button").addEventListener("click", () => {
+    if (shared) return location.assign(new URL("./", location.href).href);
     grade = null;
     show("start-screen");
     refreshStart();
@@ -454,15 +492,19 @@
 
   function hasEarlierResults() {
     for (let index = 0; index < localStorage.length; index++) {
-      if (/^math-adaptive-v\d-(grade\d|laila|moustafa)-/.test(localStorage.key(index) || "")) return true;
+      if (/^math-adaptive-v2-grade[1-6]-history$/.test(localStorage.key(index) || "")) return true;
     }
-    return false;
+    return legacyHistoryKeys().some(name => {
+      const saved = load(name, []);
+      return Array.isArray(saved) && saved.some(result =>
+        Number.isInteger(result?.summary?.grade) && engine.GRADES.includes(result.summary.grade));
+    });
   }
 
   function renderProfiles() {
     const rows = profiles.list().map(profile => `<li class="profile-row">
         <button type="button" class="learner profile-enter" data-profile="${escapeHtml(profile.id)}"><span class="avatar" aria-hidden="true">${escapeHtml(profile.name.charAt(0).toUpperCase())}</span><span class="learner-text"><strong>${escapeHtml(profile.name)}</strong><span class="status">Last used ${new Date(profile.lastUsed).toLocaleDateString()}</span></span></button>
-        <button type="button" class="link-button profile-remove" data-remove="${escapeHtml(profile.id)}" aria-label="Remove ${escapeHtml(profile.name)} from this browser">Remove</button>
+        <button type="button" class="profile-remove" data-remove="${escapeHtml(profile.id)}" aria-label="Remove ${escapeHtml(profile.name)} from this browser" title="Remove ${escapeHtml(profile.name)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
       </li>`);
     if (hasEarlierResults()) {
       rows.push(`<li class="profile-row"><button type="button" class="learner profile-enter" data-profile=""><span class="avatar" aria-hidden="true">?</span><span class="learner-text"><strong>Earlier results</strong><span class="status">Saved before profiles</span></span></button></li>`);
@@ -471,7 +513,8 @@
     $("profile-list").hidden = !rows.length;
   }
 
-  async function enterProfile(id) {
+  // direct: open this app without asking which app, for example after a link from CogAT practice.
+  async function enterProfile(id, direct) {
     const version = ++profileVersion;
     owner = id ? profiles.touch(id) : { id: null };
     if (!owner) {
@@ -483,8 +526,8 @@
     $("profile-message").textContent = "";
     $("result-message").textContent = "";
     showShareLink();
-    show("start-screen");
     refreshStart();
+    show(owner.id && !direct && pendingResult === null && !pendingGrade ? "app-screen" : "start-screen");
     if (pendingResult !== null) {
       const wanted = pendingResult;
       const g = pendingGrade;
@@ -525,11 +568,23 @@
     return new URL(`./?p=${code}`, location.href).href;
   }
 
-  function checkLink() {
-    const url = new URL(profileLink(owner.code));
-    url.searchParams.set("grade", grade);
-    url.searchParams.set("result", resultId(completed));
-    return url.href;
+  // A result link shows a copy of one check. It does not open the profile.
+  async function makeResultLink() {
+    const area = $("result-share-area");
+    const key = area.dataset.key;
+    $("result-share-make").disabled = true;
+    $("result-share-note").textContent = "Making the link…";
+    try {
+      const link = await share.create("math", key, { grade, result: { summary: completed.summary, answers: completed.answers, units: completed.units } });
+      if (area.dataset.key !== key) return;
+      $("result-share-make").hidden = true;
+      $("result-share-ready").hidden = false;
+      renderShare("result-share", link, "Scan to open this result");
+    } catch {
+      if (area.dataset.key !== key) return;
+      $("result-share-make").disabled = false;
+      $("result-share-note").textContent = "Could not make the link. Check the internet connection, then try again.";
+    }
   }
 
   function renderShare(prefix, link, caption) {
@@ -558,6 +613,10 @@
   }
 
   function showShareLink() {
+    if (shared) {
+      $("share-area").hidden = $("result-share-area").hidden = true;
+      return;
+    }
     const url = new URL(location.href);
     url.searchParams.delete("grade");
     url.searchParams.delete("profile");
@@ -572,10 +631,18 @@
     const linked = Boolean(owner && owner.id && owner.code);
     $("share-area").hidden = !(owner && owner.id);
     renderShare("share", linked ? profileLink(owner.code) : "", "Scan to open this profile");
-    $("result-share-area").hidden = !(owner && owner.id && completed);
-    const ready = linked && completed && !sync.pending(owner.id);
-    renderShare("result-share", ready ? checkLink() : "", "Scan to open this check and its answers");
-    $("result-save-status").textContent = owner && owner.id ? (completed && !ready ? "Save this check online before sharing. " : "") + statusText : "These results are saved only on this browser.";
+    const area = $("result-share-area");
+    area.hidden = !(owner && completed);
+    const key = owner && completed ? `${owner.id || "local"}-${grade}-${resultId(completed)}` : "";
+    if (area.dataset.key !== key) {
+      area.dataset.key = key;
+      $("result-share-make").hidden = false;
+      $("result-share-make").disabled = false;
+      $("result-share-ready").hidden = true;
+      renderShare("result-share", "", "");
+      $("result-share-note").textContent = "";
+    }
+    $("result-save-status").textContent = owner && owner.id ? statusText : "These results are saved only on this browser.";
     if (linked) url.searchParams.set("p", owner.code);
     $("save-status").textContent = !owner ? "" : owner.id ? statusText : "These results are saved only on this browser.";
     if (!loadingResult && pendingResult === null && (!$("profile-screen").hidden || !$("start-screen").hidden || !$("done-screen").hidden)) window.history.replaceState(null, "", url.href);
@@ -586,7 +653,8 @@
     saving: "Saving online…",
     saved: "Saved online. The link opens this profile and its results on any device.",
     offline: "Saved on this browser. It could not be saved online yet. It will try again.",
-    missing: "Saved on this browser. The online copy of this profile was not found."
+    missing: "Saved on this browser. The online copy of this profile was not found.",
+    invalid: "Saved on this browser. The online save did not accept this data."
   };
 
   sync.onStatus((profile, kind, updated) => {
@@ -618,7 +686,7 @@
   async function shareLink(prefix) {
     if (!navigator.share) return copyShareLink(prefix);
     try {
-      await navigator.share({ title: `${owner.name} - ${prefix === "share" ? "Math profile" : `Grade ${grade} results`}`, url: $(`${prefix}-link`).value });
+      await navigator.share({ title: prefix === "share" ? `${owner.name} - Math profile` : `Grade ${grade} math result`, url: $(`${prefix}-link`).value });
       $(`${prefix}-note`).textContent = "Link shared.";
     } catch (error) {
       $(`${prefix}-note`).textContent = error.name === "AbortError" ? "Sharing canceled." : "The link could not be shared. Use Copy link instead.";
@@ -640,6 +708,7 @@
 
   function showProfiles(message) {
     profileVersion++;
+    profiles.clearCurrent();
     owner = null;
     grade = null;
     state = null;
@@ -666,6 +735,13 @@
     enterProfile(profile.id);
   });
   $("switch-profile").addEventListener("click", () => showProfiles());
+  $("switch-app").addEventListener("click", () => show("app-screen"));
+  $("app-math").addEventListener("click", () => {
+    show("start-screen");
+    refreshStart();
+  });
+  $("app-cogat").addEventListener("click", () => location.assign(profiles.appLink("cogat")));
+  $("result-share-make").addEventListener("click", makeResultLink);
   for (const prefix of ["share", "result-share"]) {
     $(`${prefix}-copy`).addEventListener("click", () => copyShareLink(prefix));
     $(`${prefix}-send`).addEventListener("click", () => shareLink(prefix));
@@ -695,11 +771,44 @@
     }
   }
 
+  // Show one shared result, without opening or changing any profile on this browser.
+  async function openShared(id) {
+    shared = true;
+    const lead = document.querySelector("#done-screen .lead");
+    $("done-title").textContent = "Opening the shared result…";
+    lead.textContent = "";
+    $("new-check-button").textContent = "Open Math practice";
+    show("done-screen");
+    try {
+      const data = await share.load(id, "math");
+      if (!data) {
+        $("done-title").textContent = "Result not found";
+        lead.textContent = "This link does not open a result. Ask for a new link.";
+        return;
+      }
+      grade = data.grade;
+      completed = data.result;
+      $("done-title").textContent = `Grade ${grade} math result`;
+      lead.textContent = "Someone shared this check with you. You see only this check and its answers.";
+      renderDone(completed.summary);
+      show("done-screen");
+      renderParent();
+      $("parent-area").open = true;
+    } catch {
+      $("done-title").textContent = "Could not open the result";
+      lead.textContent = "Check the internet connection, then reload the page.";
+    }
+  }
+
   const code = params.get("p");
-  const linked = !code && params.get("profile") ? profiles.open(params.get("profile")) : null;
-  if (code) {
+  const sharedId = params.get("share");
+  const linked = sharedId === null && !code && params.get("profile") ? profiles.open(params.get("profile")) : null;
+  const signedIn = params.get("app") === "math" ? profiles.current() : null;
+  if (sharedId !== null) openShared(sharedId);
+  else if (code) {
     showProfiles();
     openCode(code);
   } else if (linked) enterProfile(linked.id);
+  else if (signedIn) enterProfile(signedIn.id, true);
   else showProfiles();
 })();

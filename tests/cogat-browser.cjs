@@ -76,18 +76,104 @@ const server = http.createServer((req, res) => {
     await call("Runtime.enable");
     await call("Log.enable");
     await call("Page.addScriptToEvaluateOnNewDocument", { source: `
-      window.fetch = async () => { throw new Error("offline"); };
+      window.fetch = async (url, options = {}) => {
+        url = String(url);
+        if (!url.startsWith("/api/results") || !sessionStorage.getItem("results-online")) throw new Error("offline");
+        const stored = JSON.parse(sessionStorage.getItem("results") || "{}");
+        if (options.method === "POST") {
+          const id = "c".repeat(32);
+          stored[id] = JSON.parse(options.body);
+          sessionStorage.setItem("results", JSON.stringify(stored));
+          return { status: 201, json: async () => ({ id }) };
+        }
+        const id = url.split("/").pop();
+        return stored[id] ? { status: 200, json: async () => stored[id] } : { status: 404, json: async () => ({}) };
+      };
       window.spoken = [];
-      if (window.speechSynthesis) speechSynthesis.speak = u => window.spoken.push(u.text);
+      if (window.speechSynthesis) speechSynthesis.speak = u => { window.spoken.push(u.text); u.onstart && u.onstart(); };
     ` });
     await call("Page.navigate", { url: base + "cogat.html" });
     await waitFor(`document.readyState === "complete"`);
-    assert.equal(await evaluate(`getComputedStyle(document.querySelector(".cg-notice")).borderTopStyle`), "solid", "cogat.css is loaded.");
+    assert.ok(await evaluate(`[...document.styleSheets].some(s => s.href && s.href.includes("cogat.css") && s.cssRules.length > 0)`), "cogat.css is loaded.");
+    const visible = id => `!document.querySelector("#${id}").hidden`;
+    const checkProfileTiles = async width => {
+      await call("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: true });
+      assert.equal(await evaluate(`document.querySelectorAll("#profile-list .profile-row").length > 0`), true, "Remembered profile tiles are shown.");
+      assert.equal(await evaluate(`(() => {
+        const appScreen = document.querySelector("#app-screen");
+        const hidden = appScreen.hidden;
+        appScreen.hidden = false;
+        try {
+          const appWidth = appScreen.querySelector(".app-choice").getBoundingClientRect().width;
+          return [...document.querySelectorAll("#profile-list .profile-row")].every(row => {
+            const width = row.getBoundingClientRect().width;
+            return Math.abs(width - appWidth) <= 1;
+          });
+        } finally {
+          appScreen.hidden = hidden;
+        }
+      })()`), true, `Profile tiles match the app tile width without stretching at ${width}px.`);
+      assert.equal(await evaluate(`[...document.querySelectorAll("#profile-list .profile-row")].every(row => {
+        const box = row.getBoundingClientRect();
+        const enter = row.querySelector(".profile-enter");
+        const remove = row.querySelector(".profile-remove");
+        const removeBox = remove.getBoundingClientRect();
+        const avatarBox = enter.querySelector(".avatar").getBoundingClientRect();
+        const name = enter.querySelector("strong").textContent;
+        return Math.abs(box.width - box.height) <= 1 &&
+          remove === enter.nextElementSibling &&
+          remove.type === "button" && remove.querySelector("svg") &&
+          remove.getAttribute("aria-label").includes(name) && remove.title.includes(name) &&
+          removeBox.width >= 44 && removeBox.height >= 44 &&
+          (removeBox.left >= avatarBox.right || removeBox.right <= avatarBox.left ||
+            removeBox.top >= avatarBox.bottom || removeBox.bottom <= avatarBox.top);
+      })`), true, `Profile tiles and accessible remove buttons are square and usable at ${width}px.`);
+      assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, `The profile chooser has no horizontal overflow at ${width}px.`);
+      await shot(`profile-tiles-${width}`);
+    };
+    await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
+    assert.equal(await evaluate(`!document.querySelector("#profile-screen").hidden`), true, "CogAT opens on the profile chooser.");
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "The initial CogAT header is neutral.");
+    assert.equal(await evaluate(`document.querySelector("#switch-app").hidden`), true, "The profile chooser hides Math navigation.");
+    assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, "The initial chooser has no horizontal overflow at 375px.");
     await evaluate(`document.querySelector("#profile-name").value = "Browser test"; document.querySelector("#profile-form").requestSubmit()`);
+    await waitFor(visible("app-screen"));
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "The app chooser keeps a neutral header.");
+    assert.equal(await evaluate(`document.querySelector("#switch-app").hidden`), true, "The app chooser hides Math navigation.");
+    const firstId = await evaluate(`JSON.parse(localStorage.getItem("math-profiles-v1")).find(profile => profile.name === "Browser test").id`);
+    await evaluate(`document.querySelector("#app-cogat").click()`);
     await waitFor(`!document.querySelector("#level-screen").hidden`);
 
-    const visible = id => `!document.querySelector("#${id}").hidden`;
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "CogAT Practice", "Selecting CogAT restores its subject header.");
+    assert.equal(await evaluate(`!document.querySelector("#switch-app").hidden`), true, "Selecting CogAT shows Switch app.");
+    await evaluate(`document.querySelector("#switch-profile").click()`);
+    await waitFor(visible("profile-screen"));
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "Switching profiles restores a neutral CogAT header.");
+    assert.equal(await evaluate(`document.querySelector("#switch-app").hidden`), true, "Switching profiles hides Math navigation.");
+    await checkProfileTiles(1100);
+    await checkProfileTiles(375);
+    await evaluate(`document.querySelector("#profile-name").value = "Another browser test"; document.querySelector("#profile-form").requestSubmit()`);
+    await waitFor(visible("app-screen"));
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "Adding a second profile opens the neutral app chooser.");
+    await evaluate(`document.querySelector("#switch-profile").click()`);
+    await waitFor(visible("profile-screen"));
+    const secondId = await evaluate(`JSON.parse(localStorage.getItem("math-profiles-v1")).find(profile => profile.name === "Another browser test").id`);
+    const longName = "Neutral learner " + "x".repeat(24);
+    await evaluate(`document.querySelector("#profile-name").value = ${JSON.stringify(longName)}; document.querySelector("#profile-form").requestSubmit()`);
+    await waitFor(visible("app-screen"));
+    assert.equal(await evaluate(`JSON.parse(localStorage.getItem("math-profiles-v1")).find(profile => profile.name.startsWith("Neutral learner")).name.length`), 40, "CogAT profile names allow the 40-character maximum.");
+    await evaluate(`document.querySelector("#switch-profile").click()`);
+    await waitFor(visible("profile-screen"));
+    await checkProfileTiles(1100);
+    await checkProfileTiles(375);
+    await checkProfileTiles(320);
+    await evaluate(`document.querySelector('[data-profile="${firstId}"]').click()`);
+    await waitFor(visible("app-screen"));
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "Selecting a remembered profile opens the neutral app chooser.");
+    await evaluate(`document.querySelector("#app-cogat").click()`);
+    await waitFor(visible("level-screen"));
     const seen = new Set();
+    let shareLink = "";
     for (const [level, width] of [[6, 1100], [10, 375]]) {
       await call("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
       await evaluate(`document.querySelector('[data-level="${level}"]').click()`);
@@ -119,12 +205,48 @@ const server = http.createServer((req, res) => {
       assert.equal(await evaluate(`document.querySelectorAll("#review-list .cg-review-item").length`), 72, "A short full check has 9 parts of 8 questions.");
       await evaluate(`document.querySelector("#review-area").open = true`);
       await shot(`level${level}-done`);
+      if (level === 10) {
+        await evaluate(`document.querySelector("#result-share-make").click()`);
+        await waitFor(`document.querySelector("#result-share-note").textContent.includes("Could not make the link")`);
+        await evaluate(`sessionStorage.setItem("results-online", "1"); document.querySelector("#result-share-make").click()`);
+        await waitFor(`document.querySelector("#result-share-link").value.includes("share=")`);
+        shareLink = await evaluate(`document.querySelector("#result-share-link").value`);
+        assert.deepEqual([...new URL(shareLink).searchParams.keys()], ["share"], "A CogAT result link holds no profile code.");
+        assert.equal(await evaluate(`sessionStorage.getItem("results").includes("Browser test")`), false, "The saved copy has no learner name.");
+      }
       await evaluate(`document.querySelector("#new-check-button").click()`);
       await waitFor(visible("level-screen"));
     }
     assert.ok(await evaluate(`window.spoken.length > 0`), "Picture levels read questions aloud.");
+    assert.equal(await evaluate(`new Set(window.spoken).size === window.spoken.length`), true, "Automatic reading says each text only once.");
+    assert.ok(await evaluate(`document.querySelectorAll("#score-graph svg circle").length >= 2`), "The score graph shows both finished checks.");
+    const profilesBefore = await evaluate(`localStorage.getItem("math-profiles-v1")`);
+    await call("Page.navigate", { url: shareLink });
+    await waitFor(`document.querySelector("#done-title").textContent === "Shared CogAT result"`);
+    assert.equal(await evaluate(`document.querySelectorAll("#review-list .cg-review-item").length`), 72, "The shared view shows the whole check.");
+    assert.equal(await evaluate(`document.body.innerText.includes("Browser test")`), false, "The shared view does not show the learner's name.");
+    assert.equal(await evaluate(`localStorage.getItem("math-profiles-v1")`), profilesBefore, "Opening a result link does not change profiles.");
+    await call("Page.navigate", { url: base + "cogat.html" });
+    await waitFor(`!document.querySelector("#profile-screen").hidden`);
+    await waitFor(`document.querySelectorAll("#profile-list .profile-row").length >= 3`);
+    assert.equal(await evaluate(`document.querySelector("#home-link").textContent`), "Practice", "The profile chooser remains neutral after returning from a shared result.");
+    await checkProfileTiles(375);
+    const firstKey = `math-adaptive-v2-p${firstId}-cogat-current`;
+    const secondKey = `math-adaptive-v2-p${secondId}-cogat-current`;
+    await evaluate(`window.MathProfiles.setCode("${secondId}", "AB12CD");
+      localStorage.setItem("${firstKey}", JSON.stringify({ parts: [] }));
+      localStorage.setItem("${secondKey}", JSON.stringify({ parts: [] }));
+      window.confirm = message => { window.removalMessage = message; return false; };
+      document.querySelector('[data-remove="${secondId}"]').click();`);
+    assert.equal(await evaluate(`window.removalMessage.includes("Remove Another browser test from this browser?") && window.removalMessage.includes("results stay saved online")`), true, "Removal confirmation says the learner's online results stay available.");
+    assert.equal(await evaluate(`JSON.parse(localStorage.getItem("math-profiles-v1")).some(profile => profile.id === "${secondId}") && localStorage.getItem("${secondKey}") !== null`), true, "Canceling removal preserves the selected profile and its saved check.");
+    assert.equal(await evaluate(`!document.querySelector("#profile-screen").hidden && document.querySelector("#app-screen").hidden`), true, "Canceling removal does not select the learner.");
+    await evaluate(`window.confirm = () => true; document.querySelector('[data-remove="${secondId}"]').click();`);
+    assert.equal(await evaluate(`!JSON.parse(localStorage.getItem("math-profiles-v1")).some(profile => profile.id === "${secondId}")`), true, "Confirming removal removes only the selected remembered profile.");
+    assert.equal(await evaluate(`localStorage.getItem("${secondKey}") === null && localStorage.getItem("${firstKey}") !== null`), true, "Confirming removal clears only that profile's saved checks.");
+    assert.equal(await evaluate(`!document.querySelector("#profile-screen").hidden && document.querySelector("#home-link").textContent === "Practice"`), true, "Removing a profile keeps the neutral chooser open.");
     assert.deepEqual(errors, [], "No page errors.");
-    console.log(`CogAT browser checks passed: Levels 6 and 10, ${seen.size} question types shown, no page errors.`);
+    console.log(`CogAT browser checks passed: neutral profile chooser, accessible square tiles and removal, Levels 6 and 10, ${seen.size} question types, no page errors.`);
     await call("Browser.close");
   } finally {
     if (socket) socket.close();

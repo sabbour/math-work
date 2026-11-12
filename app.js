@@ -169,7 +169,7 @@
   }
 
   function weeklyPdfFiles() {
-    const prefix = profileId === "laila" ? "laila-math-foundations" : "math-foundations";
+    const prefix = profileId === "grade1" ? "grade1-math-foundations" : "math-foundations";
     if (selectedBank === "unit") {
       const unit = currentSessionData().unit;
       const path = `print-packets/${prefix}-unit-${String(unit).padStart(2, "0")}`;
@@ -182,8 +182,8 @@
   }
 
   function pdfFiles() {
-    return profileId === "laila"
-      ? { student: "laila-math-foundations-student.pdf", parent: "laila-math-foundations-parent-key.pdf" }
+    return profileId === "grade1"
+      ? { student: "grade1-math-foundations-student.pdf", parent: "grade1-math-foundations-parent-key.pdf" }
       : { student: "math-foundations-student.pdf", parent: "math-foundations-parent-key.pdf" };
   }
 
@@ -848,35 +848,10 @@
   elements.resetDialog.addEventListener("close", () => {
     if (elements.resetDialog.returnValue !== "reset") return;
     stopTimer();
-    localStorage.removeItem(storageKey);
-    localStorage.removeItem(`math-foundations-progress-v16-${profileId}`);
-    localStorage.removeItem(`math-foundations-progress-v18-${profileId}`);
-    localStorage.removeItem(`math-foundations-progress-v4-${profileId}`);
-    if (profileId === "moustafa") {
-      localStorage.removeItem("math-foundations-progress-v15-moustafa");
-      localStorage.removeItem("math-foundations-progress-v14-moustafa");
-      localStorage.removeItem("math-foundations-progress-v13-moustafa");
-      localStorage.removeItem("math-foundations-progress-v12-moustafa");
-      localStorage.removeItem("math-foundations-progress-v11-moustafa");
-      localStorage.removeItem("math-foundations-progress-v10-moustafa");
-      localStorage.removeItem("math-foundations-progress-v9-moustafa");
-      localStorage.removeItem("math-foundations-progress-v8-moustafa");
-      localStorage.removeItem("math-foundations-progress-v7-moustafa");
-      localStorage.removeItem("math-foundations-progress-v6-moustafa");
-      localStorage.removeItem("math-foundations-progress-v5-moustafa");
-      localStorage.removeItem("math-foundations-progress-v1");
-      localStorage.removeItem("math-foundations-progress-v2");
-    } else {
-      localStorage.removeItem("math-foundations-progress-v14-laila");
-      localStorage.removeItem("math-foundations-progress-v13-laila");
-      localStorage.removeItem("math-foundations-progress-v12-laila");
-      localStorage.removeItem("math-foundations-progress-v11-laila");
-      localStorage.removeItem("math-foundations-progress-v10-laila");
-      localStorage.removeItem("math-foundations-progress-v9-laila");
-      localStorage.removeItem("math-foundations-progress-v8-laila");
-      localStorage.removeItem("math-foundations-progress-v7-laila");
-      localStorage.removeItem("math-foundations-progress-v6-laila");
-      localStorage.removeItem("math-foundations-progress-v5-laila");
+    const ownProgress = new RegExp(`^math-foundations-progress-v\\d+-${profileId}$`);
+    for (let index = localStorage.length - 1; index >= 0; index--) {
+      const name = localStorage.key(index);
+      if (ownProgress.test(name || "")) localStorage.removeItem(name);
     }
     Object.keys(state).forEach(key => delete state[key]);
     Object.assign(state, defaultState());

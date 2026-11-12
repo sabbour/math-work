@@ -1,12 +1,12 @@
 # Math Practice
 
-The published site at https://practice.azure.sabbour.me is the [adaptive check](#adaptive-check) only.
+The published site at https://practice.azure.sabbour.me provides the [adaptive check](#adaptive-check) and CogAT-style practice.
 The fixed practice sessions below (`practice-sessions.html`) and the print pages are local tools. They are not published.
 
 The fixed practice sessions have two learner profiles.
 
-- Moustafa uses Common Core Grades 4 and 5.
-- Laila uses Common Core Grades 1 and 2.
+- The Grade 5 profile uses Common Core Grades 4 and 5.
+- The Grade 1 profile uses Common Core Grades 1 and 2.
 
 Each profile has 24 mixed sessions with 30 questions each and 16 unit sessions with 15 questions each.
 Mixed sessions include eight math-fact questions. Unit sessions focus on the named sections in one unit.
@@ -19,10 +19,12 @@ Mixed practice runs for 12 weeks, with two sessions per week.
 The separate unit bank has two sessions for each of eight units.
 Bank positions, question responses, and timers remain separate.
 
-Moustafa's mixed bank is exactly 80% Grade 5 and 20% Grade 4.
-His unit bank contains Grade 5 only. There are no Grade 3 questions.
+The Grade 5 profile's mixed bank is exactly 80% Grade 5 and 20% Grade 4.
+Its unit bank contains Grade 5 only. There are no Grade 3 questions.
 
-Laila practices eight addition or subtraction facts in each session. Grade 2 facts use two-digit numbers within 100 in every week. One question per session needs a written explanation for parent review. No question requires a drawing.
+The Grade 1 profile practices eight addition or subtraction facts in each mixed session.
+Grade 2 facts use two-digit numbers within 100 in every week.
+One question per mixed session needs a written explanation for parent review. No question requires a drawing.
 
 Question families cover unknown quantities, model interpretation, strategy comparison, and mathematical explanations.
 Names and task forms vary. Some families recur for practice, but non-fact tasks do not repeat exactly within a session.
@@ -39,20 +41,20 @@ Each non-fact question also records its IM grade, unit, named section, and sourc
 
 Question IDs include a stable profile prefix:
 
-- Moustafa IDs start with `MOU-`.
-- Laila IDs start with `LAI-`.
+- Grade 5 profile IDs start with `G5P-`.
+- Grade 1 profile IDs start with `G1P-`.
 
 Each profile contains 720 mixed questions, 240 unit questions, and 32 extra practice questions.
 The two profiles contain 1,984 questions in total.
 
-Moustafa's mixed bank contains 576 Grade 5 and 144 Grade 4 questions.
-His extra practice contains 26 Grade 5 and 6 Grade 4 questions.
+The Grade 5 profile's mixed bank contains 576 Grade 5 and 144 Grade 4 questions.
+Its extra practice contains 26 Grade 5 and 6 Grade 4 questions.
 
-Laila's mixed bank is exactly 90% Grade 1 and 10% Grade 2: 648 Grade 1 questions and 72 Grade 2 questions.
-Her 32 extra practice questions contain 29 Grade 1 and 3 Grade 2 questions.
-Her unit bank contains Grade 1 only.
+The Grade 1 profile's mixed bank is exactly 90% Grade 1 and 10% Grade 2: 648 Grade 1 questions and 72 Grade 2 questions.
+Its 32 extra practice questions contain 29 Grade 1 and 3 Grade 2 questions.
+Its unit bank contains Grade 1 only.
 
-Laila covers these areas:
+The Grade 1 profile covers these areas:
 
 - Comparing numbers and groups
 - Addition and subtraction
@@ -168,7 +170,7 @@ Each unit session covers every named section of its main-grade unit.
 Units without named sections do not add section requirements.
 
 These mappings show section-level practice, not complete coverage of every lesson or objective within each section.
-`coverage\moustafa-prompts.txt` and `coverage\laila-prompts.txt` list the mixed and unit questions for review.
+`coverage\grade5-prompts.txt` and `coverage\grade1-prompts.txt` list the mixed and unit questions for review.
 
 The curriculum requirements apply to both learners, every covered skill, and extra practice. Volume is one example, not the limit of this work.
 Fact questions develop calculation fluency. Other questions develop concepts, strategy choices, interpretation of models, and independent problem solving.
@@ -194,14 +196,16 @@ The exact school edition is not confirmed. These are original practice questions
 **Profile links:** Each profile gets a 6-character code, such as `https://practice.azure.sabbour.me/?p=7FK9Q2`.
 The code works in capital or small letters. It opens the profile and its saved results on any device.
 The start screen shows **Share profile**, **Copy link**, and a QR code. Scan the code to open the profile on another device.
-After a check, **Share results** sends a link that opens that exact check and all its answers. The result must be saved online first.
-**Saved results** on the start screen opens earlier checks. Each grade keeps the 20 newest checks. Links to older checks can stop working.
+After a check, **Make result link** saves a copy of that one check through `api/results` and makes a `?share=` link with a QR code.
+The result link holds no profile code and no name. It opens only that check and its answers, read-only. It cannot open the profile, its other results, or add checks. Making the link needs an internet connection.
+**Saved results** on the start screen opens earlier checks. Each grade keeps the 20 newest checks.
+**Score history** under Saved results draws a graph of the newest 30 scores for this profile in this app. The list keeps up to 1,000 scores and is saved online with the profile.
 Sharing uses the device's share menu when available. Otherwise, it copies the link or asks you to copy it.
-There is no password: both link types give access to the whole profile. Anyone with either link can see all results and add new checks.
+There is no password on profile links: anyone with a profile link can see all results and add new checks. Older links with `?p=…&result=…` still open the exact check for people who have the profile code.
 QR codes are made on the device with the self-hosted Project Nayuki QR Code generator (MIT license retained in `qrcodegen.js`). Profile links are not sent to a QR service.
 Older `adaptive.html?profile=Name` links still open the profile with that name on the same browser.
 
-- The learner adds a name or selects a saved profile, then taps their grade. A short intro explains the steps.
+- The learner adds a name or selects a saved profile. Then two large buttons ask which app to open: **Math** or **CogAT**. The same profile is used in both apps, and the header link switches between them without asking again.
 - This browser remembers profiles for one-click return. **Switch profile** returns to the list. **Remove** asks for confirmation, then removes that profile from this browser. Results saved online stay, and the link still opens them.
 - Results are saved on the browser and online. The start screen shows whether the online save worked. If the device is offline, results stay on the browser and are saved online later.
 - When two devices change the same profile, finished checks from both are kept. For other saved values, such as a paused check or unit choices, the newest change is kept.
@@ -251,16 +255,18 @@ This app requires an answer before **Next** and has no back button.
 `scripts\validate-generators.cjs` samples 400 versions per generator and requires at least 150 distinct questions in each sample.
 It checks 133,200 generated answers, numeric types, choices, visuals, and language.
 `tests\adaptive-browser.html` checks Grades 1 to 6, the course note, and profiles in a browser.
-`tests\profile-sync.test.cjs` checks codes, two devices saving at the same time, and failed online saves.
+`tests\profile-sync.test.cjs` checks codes, two devices saving at the same time, failed online saves, and refused online saves.
+`tests\storage-validation.test.cjs` checks that the online save accepts real Math and CogAT data and refuses other data.
 
 ## CogAT practice
 
-`cogat.html` (also `/cogat`) gives practice in the style of the CogAT test for Levels 5/6 to 12 (Kindergarten to Grade 6).
-It is not the real test and does not give a CogAT score. All questions are original and made by `cogat-items.js`.
+`cogat.html` (also `/cogat`) gives CogAT practice for Levels 5/6 to 12 (Kindergarten to Grade 6).
+All questions are original and made by `cogat-items.js`.
 
 - The test has 3 parts: Verbal, Quantitative, and Nonverbal. Each part has 3 question types. A learner can do one part or all three.
 - Number and shape questions are fully generated with new numbers and shapes each time. Word and picture questions use hand-written word lists, but the sets, answer choices, and order change each time.
-- Levels 5/6 to 8 use pictures, 3 answer choices, no time limit, and a **Read to me** button that reads each question aloud.
+- Levels 5/6 to 8 use pictures, 3 answer choices, no time limit, and automatic reading. Each text is read out loud once, even after a reload. **Read to me** reads it again. At Level 8, Number Puzzles have 4 answer choices.
+- Number Series at Levels 5/6 to 8 use strings of beads. Each string has a number of beads, and the numbers make a pattern. Level 9 uses bead strings with counts or number series.
 - Levels 9 to 12 use words and numbers, 5 answer choices, and a 10-minute time limit for each question type. A grown-up can turn the time limit off.
 - Each question type starts with 2 practice questions that show the right answer. Then the scored questions start.
 - **Short practice** has 8 questions in each type. **Real test length** uses the real number of questions for that level.
@@ -278,8 +284,8 @@ An export contains one learner profile. Select the same learner before import.
 
 The app rejects an import file from the other learner. Parent unlock data is not part of an export.
 
-Both learners start new progress because the questions changed.
-The current keys are `math-foundations-progress-v20-moustafa` and `math-foundations-progress-v20-laila`.
+The grade-based fixed profiles start with fresh progress.
+The current keys are `math-foundations-progress-v20-grade5` and `math-foundations-progress-v20-grade1`.
 Earlier work remains under its previous keys on the same device. The app rejects exports from earlier curriculum versions.
 
 ## Parent access
@@ -300,8 +306,8 @@ Week 1 files:
 
 - `print-packets\math-foundations-week-01-student.pdf`
 - `print-packets\math-foundations-week-01-parent-key.pdf`
-- `print-packets\laila-math-foundations-week-01-student.pdf`
-- `print-packets\laila-math-foundations-week-01-parent-key.pdf`
+- `print-packets\grade1-math-foundations-week-01-student.pdf`
+- `print-packets\grade1-math-foundations-week-01-parent-key.pdf`
 
 Weeks 2 through 12 use the same filenames with `02` through `12` instead of `01`.
 Unit filenames replace `week-01` with `unit-01` through `unit-08`.
@@ -311,8 +317,8 @@ The build also creates these full mixed editions, each with 720 session question
 
 - `math-foundations-student.pdf`
 - `math-foundations-parent-key.pdf`
-- `laila-math-foundations-student.pdf`
-- `laila-math-foundations-parent-key.pdf`
+- `grade1-math-foundations-student.pdf`
+- `grade1-math-foundations-parent-key.pdf`
 
 Parent answer-key links appear only after parent unlock.
 
@@ -320,8 +326,8 @@ Parent answer-key links appear only after parent unlock.
 
 1. Run `python -m http.server 4173`.
 2. Open `http://localhost:4173`.
-3. Open `http://localhost:4173/sample-session.html?profile=moustafa` for the Moustafa sample.
-4. Open `http://localhost:4173/sample-session.html?profile=laila` for the Laila sample.
+3. Open `http://localhost:4173/sample-session.html?profile=grade5` for the Grade 5 sample.
+4. Open `http://localhost:4173/sample-session.html?profile=grade1` for the Grade 1 sample.
 5. Open `http://localhost:4173/practice-sessions.html` for the fixed practice sessions.
 
 `http://localhost:4173` opens the adaptive check. Online saving needs the Azure Functions API, so a local preview keeps results on the browser only.
@@ -338,17 +344,14 @@ The build checks grade quotas, section mappings, duplicate tasks within sessions
 Browser checks cover profiles, banks, choice controls, saved work, imports, parent access, and all 84 print layouts.
 PDF checks compare every question and choice against the dataset and check diagram labels, writing space, and separate parent guidance.
 
-## Screenshots
-
-The repository keeps current desktop and mobile screenshots for both learners.
-
-- `moustafa-student-desktop.png`
-- `laila-student-desktop.png`
-- `laila-student-mobile.png`
-- `laila-parent-mobile.png`
-
 ## Azure publication
 
-Run `.\scripts\publish.ps1`. It publishes only the adaptive check files and the `api` folder to the `math-practice-app` Static Web App in the `math-practice-rg` resource group.
+Run `.\scripts\publish.ps1`.
+It publishes the adaptive check, CogAT practice, shared browser assets, and the `api` folder to Azure Static Web Apps.
+The app is `math-practice-app` in the `math-practice-rg` resource group.
 The `MATH_STORAGE` app setting holds the storage connection string. It is not in the repository.
+The `api\shared\validation.js` file checks each profile and result before it is saved. It accepts only known fields, value types, list sizes, and text lengths.
+It refuses other data and saves nothing. The browser then keeps the data and shows that the online save did not accept it.
+A profile save is limited to 4 MB and a result save to 512 KB. There is no sign-in and no limit on the number of saves.
+Someone can still hide coded data in allowed text or pictures. Files saved before these checks stay as they were.
 The old pages, print pages, PDFs, scripts, and tests are not published.

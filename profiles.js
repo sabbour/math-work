@@ -3,6 +3,7 @@
 
   // Profiles that signed in on this browser. They stay until someone removes them.
   const STORE = "math-profiles-v1";
+  const CURRENT = "math-profile-current";
 
   function list() {
     try {
@@ -44,7 +45,24 @@
     if (!profile) return null;
     profile.lastUsed = Date.now();
     write([profile, ...profiles.filter(item => item.id !== id)]);
+    sessionStorage.setItem(CURRENT, id);
     return profile;
+  }
+
+  function current() {
+    const id = sessionStorage.getItem(CURRENT);
+    return list().find(profile => profile.id === id) || null;
+  }
+
+  function clearCurrent() {
+    sessionStorage.removeItem(CURRENT);
+  }
+
+  // Open the other app with the same profile. The profile stays chosen for this browser tab.
+  function appLink(app) {
+    const url = new URL(app === "math" ? "./" : "cogat.html", window.location.href);
+    url.searchParams.set("app", app);
+    return url.href;
   }
 
   // Each profile saved online has a short code, matched without regard to case.
@@ -68,6 +86,7 @@
   }
 
   function remove(id, dataPrefix) {
+    if (sessionStorage.getItem(CURRENT) === id) clearCurrent();
     write(list().filter(item => item.id !== id));
     if (!dataPrefix) return;
     for (let index = localStorage.length - 1; index >= 0; index--) {
@@ -76,5 +95,5 @@
     }
   }
 
-  window.MathProfiles = { STORE, list, add, open, touch, remove, byCode, setCode, addLinked };
+  window.MathProfiles = { STORE, list, add, open, touch, remove, current, clearCurrent, appLink, byCode, setCode, addLinked };
 })();

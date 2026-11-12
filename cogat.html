@@ -5,16 +5,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f4e79">
-  <meta name="description" content="Practice questions in the style of the CogAT test, for home practice.">
+  <meta name="description" content="CogAT practice for kids, from Kindergarten to Grade 6.">
   <title>CogAT Practice</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="adaptive.css?v=6">
-  <link rel="stylesheet" href="cogat.css?v=1">
+  <link rel="stylesheet" href="adaptive.css?v=11">
+  <link rel="stylesheet" href="cogat.css?v=3">
 </head>
 <body>
   <header class="test-bar">
     <div class="test-bar-left">
-      <a class="home-link" href="cogat.html">CogAT Practice</a>
+      <a class="home-link" id="home-link" href="cogat.html">Practice</a>
       <span id="learner-name" class="learner-name"></span>
     </div>
     <div class="test-bar-center" id="progress-area" hidden>
@@ -23,7 +23,7 @@
       <span id="timer" class="cg-timer" role="timer" aria-live="off" hidden></span>
     </div>
     <div class="test-bar-right">
-      <a class="bar-button" id="math-link" href="./">Math practice</a>
+      <button type="button" id="switch-app" class="bar-button" hidden>Switch app</button>
       <button type="button" id="switch-profile" class="bar-button" hidden>Switch profile</button>
       <button type="button" id="pause-button" class="bar-button" hidden>Pause</button>
     </div>
@@ -44,9 +44,24 @@
       <p class="note">Profiles are the same as in Math practice. Results are also saved online, so a profile link opens them on any device.</p>
     </section>
 
+    <section id="app-screen" class="stage" aria-labelledby="app-title" hidden>
+      <h1 id="app-title">What do you want to practice?</h1>
+      <div class="app-picker">
+        <button type="button" class="app-choice" id="app-math">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1f4e79"/><path d="M34 26v28M20 40h28M72 40h28M24 74l20 20M44 74 24 94M72 78h28M72 90h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+          <span>Math</span>
+          <span class="status">Grades 1 to 6</span>
+        </button>
+        <button type="button" class="app-choice" id="app-cogat">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1d6b3a"/><circle cx="38" cy="40" r="16" fill="#fff"/><path d="M82 22 100 56H64Z" fill="#fff"/><rect x="24" y="70" width="30" height="30" rx="4" fill="#fff"/><path d="M68 85h28M84 73l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>CogAT</span>
+          <span class="status">Kindergarten to Grade 6</span>
+        </button>
+      </div>
+    </section>
+
     <section id="level-screen" class="stage" aria-labelledby="level-title" hidden>
       <h1 id="level-title">Which level?</h1>
-      <p class="note cg-notice">This is practice in the style of the CogAT test. It is not the real test, and it does not give a CogAT score. All questions are made by this app.</p>
       <div class="actions" id="resume-area" hidden>
         <button type="button" id="resume-button" class="primary">Continue my check</button>
         <button type="button" id="discard-button" class="link-button">Delete the unfinished check</button>
@@ -59,6 +74,7 @@
         <summary>Saved results</summary>
         <ul id="result-list" class="saved-results"></ul>
       </details>
+      <div class="score-history" id="score-graph" hidden></div>
       <div class="share" id="share-area" hidden>
         <h2>Share profile</h2>
         <label for="share-link">Link to this profile</label>
@@ -81,7 +97,7 @@
         <label class="choice"><input type="radio" name="length" value="short" checked><span class="bubble" aria-hidden="true"></span><span><strong>Short practice</strong><br><span class="status">8 questions in each part</span></span></label>
         <label class="choice"><input type="radio" name="length" value="real"><span class="bubble" aria-hidden="true"></span><span><strong>Real test length</strong><br><span class="status" id="real-length-note"></span></span></label>
       </fieldset>
-      <label class="cg-timer-option" id="timer-option"><input type="checkbox" id="timer-on" checked> Use a time limit, like the real test</label>
+      <label class="cg-timer-option" id="timer-option"><input type="checkbox" id="timer-on" checked> Use a time limit</label>
       <div class="learners" id="part-list"></div>
       <div class="actions">
         <button type="button" id="back-button" class="link-button">Change level</button>
@@ -133,7 +149,7 @@
       <h1 id="review-title">Check your answers</h1>
       <p class="lead" id="review-text"></p>
       <nav class="cg-strip big" id="review-strip" aria-label="Go to a question"></nav>
-      <p class="note">After you finish this part, you cannot come back to it. This is the same as the real test.</p>
+      <p class="note">After you finish this part, you cannot come back to it.</p>
       <div class="actions">
         <button type="button" id="finish-part-button" class="primary">Finish this part</button>
         <button type="button" id="back-to-questions" class="secondary">Go back to the questions</button>
@@ -161,15 +177,18 @@
       </table>
       <p class="note" id="result-save-status" role="status"></p>
       <div class="share" id="result-share-area" hidden>
-        <h2>Share results</h2>
-        <label for="result-share-link">Link to this check and its answers</label>
-        <div class="profile-add-row">
-          <input id="result-share-link" type="text" readonly>
-          <button type="button" id="result-share-copy" class="secondary">Copy link</button>
-          <button type="button" id="result-share-send" class="secondary">Share results</button>
+        <h2>Share this result</h2>
+        <p class="note">The link shows only this check and its answers. It does not open the profile or other results.</p>
+        <button type="button" id="result-share-make" class="secondary">Make a link to this result</button>
+        <div id="result-share-ready" hidden>
+          <label for="result-share-link">Link to this result</label>
+          <div class="profile-add-row">
+            <input id="result-share-link" type="text" readonly>
+            <button type="button" id="result-share-copy" class="secondary">Copy link</button>
+            <button type="button" id="result-share-send" class="secondary">Share result</button>
+          </div>
+          <figure class="share-qr" id="result-share-qr" hidden></figure>
         </div>
-        <figure class="share-qr" id="result-share-qr" hidden></figure>
-        <p class="note">This link opens this check, but also gives access to the whole profile. Anyone with it can see all results and add new checks.</p>
         <p class="note" id="result-share-note" role="status"></p>
       </div>
       <details class="grown-ups" id="review-area">
@@ -182,10 +201,12 @@
     </section>
   </main>
 
-  <script src="profiles.js?v=3"></script>
-  <script src="profile-sync.js?v=2"></script>
+  <script src="profiles.js?v=4"></script>
+  <script src="scores.js?v=1"></script>
+  <script src="profile-sync.js?v=3"></script>
+  <script src="result-share.js?v=1"></script>
   <script src="qrcodegen.js"></script>
-  <script src="cogat-items.js?v=1"></script>
-  <script src="cogat.js?v=1"></script>
+  <script src="cogat-items.js?v=2"></script>
+  <script src="cogat.js?v=6"></script>
 </body>
 </html>

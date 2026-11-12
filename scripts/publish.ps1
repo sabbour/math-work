@@ -12,7 +12,7 @@ $files = @(
   "index.html", "adaptive.html", "adaptive-redirect.js", "adaptive.css", "staticwebapp.config.json",
   "section-tasks.js", "curriculum.js", "answer-checker.js", "math6plus-tasks.js",
   "adaptive-engine.js", "profiles.js", "profile-sync.js", "qrcodegen.js", "adaptive.js",
-  "cogat.html", "cogat.css", "cogat-items.js", "cogat.js"
+  "cogat.html", "cogat.css", "cogat-items.js", "cogat.js", "scores.js", "result-share.js"
 )
 
 try {

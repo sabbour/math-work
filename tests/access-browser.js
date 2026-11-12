@@ -15,8 +15,8 @@
     await Promise.all([frame, sampleFrame].map(f => f.contentDocument?.readyState === "complete" ? Promise.resolve() : loaded(f)));
     let win = frame.contentWindow, doc = win.document;
     for (const key of Object.keys(win.localStorage)) if (key.startsWith("math-foundations-")) win.localStorage.removeItem(key);
-    const old = { version: 19, profileId: "moustafa", selectedSession: 5, attempts: {}, drafts: {}, manual: {}, timers: {}, repairs: {} };
-    win.localStorage.setItem("math-foundations-progress-v19-moustafa", JSON.stringify(old));
+    const old = { version: 19, profileId: "grade5", selectedSession: 5, attempts: {}, drafts: {}, manual: {}, timers: {}, repairs: {} };
+    win.localStorage.setItem("math-foundations-progress-v19-grade5", JSON.stringify(old));
     win.sessionStorage.clear();
     const refresh = async () => { await reload(frame); win = frame.contentWindow; doc = win.document; };
     await refresh();
@@ -54,27 +54,27 @@
       }
     };
     const catalog = win.MathFoundationProfiles;
-    const m = catalog.profiles.moustafa, l = catalog.profiles.laila;
-    const mq = questions(m.sessions[0]), lq = questions(l.sessions[0]);
-    assert(doc.querySelector("#profile-select").value === "moustafa", "default profile");
+    const grade5Profile = catalog.profiles.grade5, grade1Profile = catalog.profiles.grade1;
+    const grade5Questions = questions(grade5Profile.sessions[0]), grade1Questions = questions(grade1Profile.sessions[0]);
+    assert(doc.querySelector("#profile-select").value === "grade5", "default profile");
     assert(doc.querySelector("#session-heading").textContent === "Session 1", "old state ignored");
-    assert(win.localStorage.getItem("math-foundations-progress-v19-moustafa"), "old state preserved");
-    assert(doc.querySelector("#profile-curriculum").textContent === m.curriculumLabel, "curriculum label");
+    assert(win.localStorage.getItem("math-foundations-progress-v19-grade5"), "old state preserved");
+    assert(doc.querySelector("#profile-curriculum").textContent === grade5Profile.curriculumLabel, "curriculum label");
     assert(doc.querySelectorAll(".question-card").length === 30, "30 visible questions");
     assert(parseFloat(win.getComputedStyle(doc.querySelector(".question-card h2")).fontSize) <= 20, "compact desktop question text");
     assert([...doc.querySelectorAll(".question-number strong")].every((el, i) => el.textContent === `Question ${i + 1} of 30`), "question numbering");
     assert(doc.querySelectorAll(".week-summary").length === 12, "12 mixed weeks");
     assert([...doc.querySelectorAll(".week-summary")].every(el => el.getBoundingClientRect().height >= 44), "week touch targets");
 
-    const draft = mq.find(q => !q.choices && !q.manual);
-    const wrong = mq.find(q => !q.choices && !q.manual && q.id !== draft.id && m.repairs.some(r => r.skill === q.skill));
-    type(draft, "Moustafa draft");
+    const draft = grade5Questions.find(q => !q.choices && !q.manual);
+    const wrong = grade5Questions.find(q => !q.choices && !q.manual && q.id !== draft.id && grade5Profile.repairs.some(r => r.skill === q.skill));
+    type(draft, "Grade 5 draft");
     card(draft).querySelector("[data-show-hint]").click();
     assert(!card(draft).querySelector(".solution").hidden && card(wrong).querySelector(".solution").hidden, "independent hints");
     type(wrong, "-999999");
     const scroll = win.scrollY;
     submit(wrong);
-    assert(card(wrong).querySelector(".feedback.incorrect") && response(draft) === "Moustafa draft", "independent drafts and submission");
+    assert(card(wrong).querySelector(".feedback.incorrect") && response(draft) === "Grade 5 draft", "independent drafts and submission");
     assert(win.scrollY === scroll, "submit preserves scroll");
     assert(!doc.querySelector("#repair-panel").hidden && doc.querySelector("#repair-form"), "matching repair offered");
     click(".week-summary[data-week='2']");
@@ -90,7 +90,7 @@
     assert(doc.querySelector("#session-list [data-session='1'] small").textContent === "0/15", "unit tab progress total");
     assert(doc.querySelector("#weekly-student-pdf-link").getAttribute("href").includes("unit-01-student"), "unit PDF link");
     assert(doc.querySelector("#timer-display").textContent === "30:00", "unit timer isolation");
-    const unitQuestion = questions(m.unitSessions[0]).find(q => !q.choices && !q.manual);
+    const unitQuestion = questions(grade5Profile.unitSessions[0]).find(q => !q.choices && !q.manual);
     type(unitQuestion, "Unit draft");
     select("#bank-select", "mixed");
     assert(doc.querySelector("#session-heading").textContent === "Session 3" && doc.querySelector("#timer-display").textContent === mixedTime, "mixed position and timer restored");
@@ -104,7 +104,7 @@
     click("[data-session='1']");
 
     for (const mode of ["single", "multiple"]) {
-      const session = m.sessions.find(s => questions(s).some(q => q.choiceMode === mode));
+      const session = grade5Profile.sessions.find(s => questions(s).some(q => q.choiceMode === mode));
       click(`[data-session='${session.number}']`);
       const q = questions(session).find(q => q.choiceMode === mode);
       const inputs = [...form(q).querySelectorAll("input")];
@@ -118,18 +118,18 @@
       assert(response(q) === chosen, `${mode} draft reload`);
       submit(q);
       assert(card(q).querySelector(".feedback.correct"), `${mode} checked correctly`);
-      select("#profile-select", "laila");
-      select("#profile-select", "moustafa");
+      select("#profile-select", "grade1");
+      select("#profile-select", "grade5");
       assert(response(q) === chosen, `${mode} saved response restored`);
     }
 
-    select("#profile-select", "laila");
+    select("#profile-select", "grade1");
     assert(doc.querySelector("#session-heading").textContent === "Session 1", "profile position isolation");
-    const ld = lq.find(q => !q.manual && !q.choices);
-    const lm = lq.find(q => q.manual);
-    type(ld, "Laila draft");
-    type(lm, "I checked the groups.");
-    submit(lm);
+    const grade1Draft = grade1Questions.find(q => !q.manual && !q.choices);
+    const grade1ManualQuestion = grade1Questions.find(q => q.manual);
+    type(grade1Draft, "Grade 1 draft");
+    type(grade1ManualQuestion, "I checked the groups.");
+    submit(grade1ManualQuestion);
     click("[data-view='parent']");
     assert(doc.querySelector("#access-dialog").open, "parent gated");
     doc.querySelector("#access-password").value = "invalid";
@@ -139,25 +139,25 @@
     doc.querySelector("#access-form").requestSubmit();
     assert(!doc.querySelector("#parent-view").hidden, "parent unlocked");
     assert(doc.querySelector("#manual-review").textContent.includes("I checked the groups."), "manual notes visible");
-    click(`[data-review-id="${lm.id}"]`);
-    assert(state("laila").manual[lm.id].reviewed, "manual review persisted");
+    click(`[data-review-id="${grade1ManualQuestion.id}"]`);
+    assert(state("grade1").manual[grade1ManualQuestion.id].reviewed, "manual review persisted");
     click("#show-not-sure-setting");
-    const lailaExport = state("laila");
-    assert(lailaExport.version === 20 && lailaExport.settings.showNotSure, "current export settings");
-    assert((await importState({ ...old, profileId: "laila" })).textContent.includes("earlier curriculum"), "old import rejected");
-    select("#profile-select", "moustafa");
+    const grade1Export = state("grade1");
+    assert(grade1Export.version === 20 && grade1Export.settings.showNotSure, "current export settings");
+    assert((await importState({ ...old, profileId: "grade1" })).textContent.includes("earlier curriculum"), "old import rejected");
+    select("#profile-select", "grade5");
     assert(!doc.querySelector("#show-not-sure-setting").checked && !doc.querySelector("#manual-review").textContent.includes("I checked the groups."), "parent profile isolation");
-    assert((await importState(lailaExport)).classList.contains("error"), "cross-profile import rejected");
-    assert(!(await importState(state("moustafa"))).classList.contains("error"), "current import accepted");
-    select("#profile-select", "laila");
-    assert(!(await importState(lailaExport)).classList.contains("error"), "Laila import accepted");
+    assert((await importState(grade1Export)).classList.contains("error"), "cross-profile import rejected");
+    assert(!(await importState(state("grade5"))).classList.contains("error"), "current import accepted");
+    select("#profile-select", "grade1");
+    assert(!(await importState(grade1Export)).classList.contains("error"), "Grade 1 import accepted");
     click("[data-view='student']");
-    assert(response(ld) === "Laila draft", "draft import");
-    card(ld).querySelector("[data-not-sure]").click();
-    assert(card(ld).querySelector(".feedback.not-sure"), "not sure saved");
-    type(ld, "Laila revised draft");
+    assert(response(grade1Draft) === "Grade 1 draft", "draft import");
+    card(grade1Draft).querySelector("[data-not-sure]").click();
+    assert(card(grade1Draft).querySelector(".feedback.not-sure"), "not sure saved");
+    type(grade1Draft, "Grade 1 revised draft");
     await refresh();
-    assert(response(ld) === "Laila revised draft" && card(ld).querySelector(".feedback.not-sure"), "draft and attempt reload independently");
+    assert(response(grade1Draft) === "Grade 1 revised draft" && card(grade1Draft).querySelector(".feedback.not-sure"), "draft and attempt reload independently");
 
     for (const width of [390, 320]) {
       frame.style.width = `${width}px`;
@@ -174,8 +174,8 @@
     unlock();
     assert(doc.documentElement.scrollWidth <= win.innerWidth + 1, "parent mobile width");
     click("[data-view='student']");
-    type(ld, "-999999");
-    submit(ld);
+    type(grade1Draft, "-999999");
+    submit(grade1Draft);
     click("#lock-parent");
     assert(doc.querySelector("#parent-view").hidden && !doc.querySelector("[data-parent-pdf]"), "parent locked");
     click("[data-show-solution]");
@@ -183,7 +183,7 @@
     click("#cancel-access");
     assert(!doc.querySelector("#access-dialog").open, "access canceled");
 
-    for (const profile of [m, l]) {
+    for (const profile of [grade5Profile, grade1Profile]) {
       const promise = loaded(sampleFrame);
       sampleFrame.src = `../sample-session.html?profile=${profile.id}`;
       await promise;
@@ -200,18 +200,21 @@
     }
     unlock();
     select("#bank-select", "unit");
+    const grade5SavedBeforeReset = win.localStorage.getItem("math-foundations-progress-v20-grade5");
+    assert(grade5SavedBeforeReset !== null, "Grade 5 saved work exists before a Grade 1 reset");
     click("#reset-progress");
     doc.querySelector("#reset-dialog").close("reset");
     await wait(0);
     assert(doc.querySelector("#bank-select").value === "mixed", "reset returns to mixed");
-    assert(!win.localStorage.getItem("math-foundations-progress-v20-laila"), "reset clears current saved work");
+    assert(!win.localStorage.getItem("math-foundations-progress-v20-grade1"), "reset clears current saved work");
+    assert(win.localStorage.getItem("math-foundations-progress-v20-grade5") === grade5SavedBeforeReset, "reset preserves the other grade's saved work");
 
     win.MathParentAccess.unlock(win.sessionStorage, password());
     const printFrame = document.createElement("iframe");
     printFrame.style.cssText = "width:7.6in;height:1000px;border:0";
     document.body.appendChild(printFrame);
     let layouts = 0;
-    for (const profile of ["moustafa", "laila"]) for (const edition of ["student", "parent"]) {
+    for (const profile of ["grade5", "grade1"]) for (const edition of ["student", "parent"]) {
       for (const filter of ["", ...Array.from({ length: 12 }, (_, i) => `&week=${i + 1}`), ...Array.from({ length: 8 }, (_, i) => `&unit=${i + 1}`)]) {
         const promise = loaded(printFrame);
         printFrame.src = `../print-${edition}.html?profile=${profile}${filter}`;
