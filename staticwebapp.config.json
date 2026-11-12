@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/cogat",
+      "rewrite": "/cogat.html"
+    },
+    {
       "route": "/tests/*",
       "statusCode": 404
     }

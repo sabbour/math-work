@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <meta name="description" content="Practice questions in the style of the CogAT test, for home practice.">
+  <title>CogAT Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="adaptive.css?v=6">
+  <link rel="stylesheet" href="cogat.css?v=1">
+</head>
+<body>
+  <header class="test-bar">
+    <div class="test-bar-left">
+      <a class="home-link" href="cogat.html">CogAT Practice</a>
+      <span id="learner-name" class="learner-name"></span>
+    </div>
+    <div class="test-bar-center" id="progress-area" hidden>
+      <span id="progress-text">Question 1 of 24</span>
+      <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-label="Part progress"><div id="progress-fill"></div></div>
+      <span id="timer" class="cg-timer" role="timer" aria-live="off" hidden></span>
+    </div>
+    <div class="test-bar-right">
+      <a class="bar-button" id="math-link" href="./">Math practice</a>
+      <button type="button" id="switch-profile" class="bar-button" hidden>Switch profile</button>
+      <button type="button" id="pause-button" class="bar-button" hidden>Pause</button>
+    </div>
+  </header>
+
+  <main id="screen">
+    <section id="profile-screen" class="stage" aria-labelledby="profile-title">
+      <h1 id="profile-title">Who is practicing?</h1>
+      <ul class="profile-list" id="profile-list" role="list"></ul>
+      <form class="profile-add" id="profile-form">
+        <label for="profile-name">New profile name</label>
+        <div class="profile-add-row">
+          <input id="profile-name" name="profile-name" type="text" maxlength="40" autocomplete="off" required>
+          <button type="submit" class="primary">Add profile</button>
+        </div>
+      </form>
+      <p class="message" id="profile-message" role="status"></p>
+      <p class="note">Profiles are the same as in Math practice. Results are also saved online, so a profile link opens them on any device.</p>
+    </section>
+
+    <section id="level-screen" class="stage" aria-labelledby="level-title" hidden>
+      <h1 id="level-title">Which level?</h1>
+      <p class="note cg-notice">This is practice in the style of the CogAT test. It is not the real test, and it does not give a CogAT score. All questions are made by this app.</p>
+      <div class="actions" id="resume-area" hidden>
+        <button type="button" id="resume-button" class="primary">Continue my check</button>
+        <button type="button" id="discard-button" class="link-button">Delete the unfinished check</button>
+      </div>
+      <p class="note" id="resume-text"></p>
+      <div class="learners" id="level-list"></div>
+      <p class="note" id="save-status" role="status"></p>
+      <p class="message" id="result-message" role="status"></p>
+      <details id="saved-results" hidden>
+        <summary>Saved results</summary>
+        <ul id="result-list" class="saved-results"></ul>
+      </details>
+      <div class="share" id="share-area" hidden>
+        <h2>Share profile</h2>
+        <label for="share-link">Link to this profile</label>
+        <div class="profile-add-row">
+          <input id="share-link" type="text" readonly>
+          <button type="button" id="share-copy" class="secondary">Copy link</button>
+          <button type="button" id="share-send" class="secondary">Share profile</button>
+        </div>
+        <figure class="share-qr" id="share-qr" hidden></figure>
+        <p class="note">Anyone with this link can see all results and add new checks to this profile. Codes work in capital or small letters.</p>
+        <p class="note" id="share-note" role="status"></p>
+      </div>
+    </section>
+
+    <section id="part-screen" class="stage" aria-labelledby="part-title" hidden>
+      <h1 id="part-title"></h1>
+      <p class="lead" id="part-lead"></p>
+      <fieldset class="cg-options">
+        <legend>How long?</legend>
+        <label class="choice"><input type="radio" name="length" value="short" checked><span class="bubble" aria-hidden="true"></span><span><strong>Short practice</strong><br><span class="status">8 questions in each part</span></span></label>
+        <label class="choice"><input type="radio" name="length" value="real"><span class="bubble" aria-hidden="true"></span><span><strong>Real test length</strong><br><span class="status" id="real-length-note"></span></span></label>
+      </fieldset>
+      <label class="cg-timer-option" id="timer-option"><input type="checkbox" id="timer-on" checked> Use a time limit, like the real test</label>
+      <div class="learners" id="part-list"></div>
+      <div class="actions">
+        <button type="button" id="back-button" class="link-button">Change level</button>
+      </div>
+    </section>
+
+    <section id="section-screen" class="stage" hidden aria-labelledby="section-title">
+      <p class="cg-kind" id="section-step"></p>
+      <h1 id="section-title"></h1>
+      <p class="lead" id="section-directions"></p>
+      <ul class="steps" id="section-rules"></ul>
+      <div class="actions">
+        <button type="button" id="practice-button" class="primary">Try the practice questions</button>
+        <button type="button" id="read-directions" class="secondary" hidden>Read to me</button>
+      </div>
+    </section>
+
+    <section id="ready-screen" class="stage" hidden aria-labelledby="ready-title">
+      <h1 id="ready-title">Practice is done</h1>
+      <p class="lead" id="ready-text"></p>
+      <div class="actions">
+        <button type="button" id="start-part-button" class="primary">Start this part</button>
+        <button type="button" id="read-ready" class="secondary" hidden>Read to me</button>
+      </div>
+    </section>
+
+    <section id="question-screen" class="question-card" hidden aria-labelledby="question-prompt">
+      <p class="cg-kind" id="question-kind"></p>
+      <div class="cg-prompt-row">
+        <p id="question-prompt" class="prompt"></p>
+        <button type="button" id="read-button" class="secondary cg-read" hidden>Read to me</button>
+      </div>
+      <div id="question-visual" class="cg-stem"></div>
+      <fieldset class="choices cg-choices" id="answer-area">
+        <legend class="visually-hidden">Answer choices</legend>
+      </fieldset>
+      <div class="cg-feedback" id="feedback" role="status" hidden></div>
+      <div class="question-actions cg-nav">
+        <button type="button" id="prev-button" class="secondary" hidden>Back</button>
+        <button type="button" id="check-button" class="primary" hidden disabled>Check my answer</button>
+        <button type="button" id="next-button" class="next">Next
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <nav class="cg-strip" id="question-strip" aria-label="Questions in this part" hidden></nav>
+    </section>
+
+    <section id="review-screen" class="stage" hidden aria-labelledby="review-title">
+      <h1 id="review-title">Check your answers</h1>
+      <p class="lead" id="review-text"></p>
+      <nav class="cg-strip big" id="review-strip" aria-label="Go to a question"></nav>
+      <p class="note">After you finish this part, you cannot come back to it. This is the same as the real test.</p>
+      <div class="actions">
+        <button type="button" id="finish-part-button" class="primary">Finish this part</button>
+        <button type="button" id="back-to-questions" class="secondary">Go back to the questions</button>
+      </div>
+    </section>
+
+    <section id="break-screen" class="stage center" hidden aria-labelledby="break-title">
+      <h1 id="break-title">Part done</h1>
+      <p class="lead" id="break-text"></p>
+      <button type="button" id="next-part-button" class="primary">Go to the next part</button>
+    </section>
+
+    <section id="pause-screen" class="stage center" hidden aria-labelledby="pause-title">
+      <h1 id="pause-title">Paused</h1>
+      <p class="lead">Your answers are saved. The clock is stopped. Press Continue when you are ready.</p>
+      <button type="button" id="continue-button" class="primary">Continue</button>
+    </section>
+
+    <section id="done-screen" class="stage" hidden aria-labelledby="done-title">
+      <h1 id="done-title">All done!</h1>
+      <p class="lead" id="done-lead"></p>
+      <table class="domains" id="done-table">
+        <thead><tr><th scope="col">Question type</th><th scope="col">Right</th></tr></thead>
+        <tbody id="done-rows"></tbody>
+      </table>
+      <p class="note" id="result-save-status" role="status"></p>
+      <div class="share" id="result-share-area" hidden>
+        <h2>Share results</h2>
+        <label for="result-share-link">Link to this check and its answers</label>
+        <div class="profile-add-row">
+          <input id="result-share-link" type="text" readonly>
+          <button type="button" id="result-share-copy" class="secondary">Copy link</button>
+          <button type="button" id="result-share-send" class="secondary">Share results</button>
+        </div>
+        <figure class="share-qr" id="result-share-qr" hidden></figure>
+        <p class="note">This link opens this check, but also gives access to the whole profile. Anyone with it can see all results and add new checks.</p>
+        <p class="note" id="result-share-note" role="status"></p>
+      </div>
+      <details class="grown-ups" id="review-area">
+        <summary>Check each answer</summary>
+        <ol class="cg-review" id="review-list"></ol>
+      </details>
+      <div class="actions">
+        <button type="button" id="new-check-button" class="secondary">Back to levels</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="profiles.js?v=3"></script>
+  <script src="profile-sync.js?v=2"></script>
+  <script src="qrcodegen.js"></script>
+  <script src="cogat-items.js?v=1"></script>
+  <script src="cogat.js?v=1"></script>
+</body>
+</html>

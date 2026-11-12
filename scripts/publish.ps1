@@ -1,6 +1,6 @@
 param([string]$Token)
 
-# Publishes only the adaptive check and its online save service to the Azure Static Web App.
+# Publishes only the adaptive check, CogAT practice, and the online save service to the Azure Static Web App.
 # The token comes from: az staticwebapp secrets list -n math-practice-app -g math-practice-rg --query properties.apiKey -o tsv
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -11,7 +11,8 @@ $api = Join-Path $out "api"
 $files = @(
   "index.html", "adaptive.html", "adaptive-redirect.js", "adaptive.css", "staticwebapp.config.json",
   "section-tasks.js", "curriculum.js", "answer-checker.js", "math6plus-tasks.js",
-  "adaptive-engine.js", "profiles.js", "profile-sync.js", "qrcodegen.js", "adaptive.js"
+  "adaptive-engine.js", "profiles.js", "profile-sync.js", "qrcodegen.js", "adaptive.js",
+  "cogat.html", "cogat.css", "cogat-items.js", "cogat.js"
 )
 
 try {

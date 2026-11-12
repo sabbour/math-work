@@ -253,6 +253,23 @@ It checks 133,200 generated answers, numeric types, choices, visuals, and langua
 `tests\adaptive-browser.html` checks Grades 1 to 6, the course note, and profiles in a browser.
 `tests\profile-sync.test.cjs` checks codes, two devices saving at the same time, and failed online saves.
 
+## CogAT practice
+
+`cogat.html` (also `/cogat`) gives practice in the style of the CogAT test for Levels 5/6 to 12 (Kindergarten to Grade 6).
+It is not the real test and does not give a CogAT score. All questions are original and made by `cogat-items.js`.
+
+- The test has 3 parts: Verbal, Quantitative, and Nonverbal. Each part has 3 question types. A learner can do one part or all three.
+- Number and shape questions are fully generated with new numbers and shapes each time. Word and picture questions use hand-written word lists, but the sets, answer choices, and order change each time.
+- Levels 5/6 to 8 use pictures, 3 answer choices, no time limit, and a **Read to me** button that reads each question aloud.
+- Levels 9 to 12 use words and numbers, 5 answer choices, and a 10-minute time limit for each question type. A grown-up can turn the time limit off.
+- Each question type starts with 2 practice questions that show the right answer. Then the scored questions start.
+- **Short practice** has 8 questions in each type. **Real test length** uses the real number of questions for that level.
+- Inside a question type, the learner can go back and change answers. A check screen shows unanswered questions. After the learner finishes a question type, they cannot go back to it.
+- Right answers are shown only at the end, in the review list.
+- **Pause** stops the clock and saves the check. A reload offers **Continue my check**.
+- Profiles, profile links, QR codes, and online saving are the same as in Math practice. Results are kept under `cogat-history` (20 newest) and `cogat-current` for each profile.
+- `tests/cogat-items.test.cjs` checks that every question has one right answer and different choices.
+
 ## Local data
 
 The app saves each profile under a separate `localStorage` key. Draft answers are saved on input and remain available after navigation or reload.
