@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/arabic",
+      "rewrite": "/arabic.html"
+    },
+    {
       "route": "/cogat",
       "rewrite": "/cogat.html"
     },

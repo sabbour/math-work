@@ -3,7 +3,7 @@
 // Saves a copy of one finished check, so a link can show it without the profile code.
 // A saved copy cannot be changed.
 const crypto = require("crypto");
-const { mathResult, cogatResult } = require("../shared/validation");
+const { mathResult, cogatResult, arabicResult } = require("../shared/validation");
 
 const ID = /^[a-f0-9]{32}$/;
 const MAX_BYTES = 512 * 1024;
@@ -43,7 +43,8 @@ function blobStore() {
 
 // Only the parts that the result page shows.
 function clean(body) {
-  if (!isObject(body) || !isObject(body.result) || !isObject(body.result.summary)) return null;
+  if (!isObject(body) || !isObject(body.result)
+    || (body.app !== "arabic" && !isObject(body.result.summary))) return null;
   const result = body.result;
   if (body.app === "math") {
     const grade = body.grade;
@@ -56,6 +57,10 @@ function clean(body) {
     const parts = result.parts;
     if (!cogatResult(result)) return null;
     return { app: "cogat", result: { id: String(result.id || ""), level: result.level, battery: String(result.battery || ""), parts, summary: result.summary } };
+  }
+  if (body.app === "arabic") {
+    if (!arabicResult(result)) return null;
+    return { app: "arabic", result };
   }
   return null;
 }

@@ -126,14 +126,90 @@ const cogatState = object({
 }, ["id", "level", "battery", "length", "timed", "startedAt", "part", "phase", "at", "parts"]);
 const score = object({ id, at: time, right: integer(0, 216), total: integer(1, 216), label: text(80) });
 const scores = list(value => score(value) && value.right <= value.total, 1000);
+const arabicMode = oneOf("fixed");
+const arabicBand = oneOf("easier", "middle", "harder");
+const arabicStrand = oneOf("reading", "vocabulary", "comprehension", "grammar");
+const arabicBandCounts = object({
+  easier: integer(0, 5), middle: integer(0, 5), harder: integer(0, 5)
+});
+const arabicBands = object({
+  reading: arabicBandCounts,
+  vocabulary: arabicBandCounts,
+  comprehension: arabicBandCounts,
+  grammar: arabicBandCounts
+});
+const arabicChoice = object({ id, text: text(2048) });
+const arabicPassage = object({
+  groupId: id, text: text(8192), difficultyBand: arabicBand,
+  questionIds: list(id, 3, 2)
+});
+const arabicQuestionFields = {
+  id, revision: integer(1, 100000), strand: arabicStrand, type: text(80),
+  difficultyBand: arabicBand, groupId: nullable(id), questionOrder: nullable(integer(0, 2)),
+  prompt: text(2048), choices: list(arabicChoice, 5, 2), correctChoiceId: id,
+  explanation: text(2048)
+};
+const arabicQuestion = object(arabicQuestionFields);
+const arabicAnswer = object({
+  selectedChoiceId: id, firstChoiceId: id, correct: boolean
+});
+const arabicDraftAnswer = object({
+  selectedChoiceId: id, firstChoiceId: id, correct: boolean, submittedAt: time
+});
+const arabicGroupResult = object({ groupId: id, right: integer(0, 3), total: integer(2, 3) });
+const arabicResultShape = object({
+  id, grade: integer(1, 2), mode: arabicMode, formIndex: integer(0, 7),
+  contentVersion: text(64), modelVersion: text(100), policyVersion: text(80),
+  seed: integer(0, 4294967295), startedAt: time, finishedAt: time,
+  total: integer(20, 20), right: integer(0, 20),
+  questions: list(object({
+    ...arabicQuestionFields,
+    selectedChoiceId: id,
+    firstChoiceId: id,
+    correct: boolean
+  }), 20, 20),
+  passages: list(arabicPassage, 2, 2),
+  groupFeedback: list(arabicGroupResult, 2),
+  bandsByStrand: arabicBands
+});
+const arabicResult = value => arabicResultShape(value)
+  && value.right === value.questions.filter(question => question.correct).length
+  && value.questions.every(question => question.choices.some(choice => choice.id === question.correctChoiceId)
+    && question.choices.some(choice => choice.id === question.selectedChoiceId)
+    && question.choices.some(choice => choice.id === question.firstChoiceId)
+    && question.correct === (question.firstChoiceId === question.correctChoiceId))
+  && value.questions.every(question => !question.groupId
+    || value.passages.some(passage => passage.groupId === question.groupId && passage.questionIds.includes(question.id)))
+  && value.passages.every(passage => passage.questionIds.length === value.questions.filter(question => question.groupId === passage.groupId).length)
+  && Object.entries(value.bandsByStrand).every(([strand, bands]) => {
+    const inStrand = value.questions.filter(question => question.strand === strand);
+    return inStrand.length === 5 && Object.entries(bands).every(([band, count]) =>
+      count === inStrand.filter(question => question.difficultyBand === band).length);
+  });
+const arabicState = object({
+  schemaVersion: oneOf(1), id, grade: integer(1, 2), mode: arabicMode, formIndex: integer(0, 7),
+  seed: integer(0, 4294967295), contentVersion: text(64), modelVersion: text(100),
+  startedAt: time, currentIndex: integer(0, 19), selectedChoiceId: nullable(id), finished: boolean,
+  questions: list(arabicQuestion, 20, 20), passages: list(arabicPassage, 2, 2),
+  answers: list(nullable(arabicDraftAnswer), 20, 20), groupFeedback: list(arabicGroupResult, 2)
+});
+const arabicScore = object({
+  id, at: time, right: integer(0, 20), total: integer(1, 20), label: text(80),
+  grade: integer(1, 2), mode: arabicMode, contentVersion: text(64), policyVersion: text(80),
+  bandsByStrand: arabicBands
+});
+const arabicScores = list(value => arabicScore(value) && value.right <= value.total, 1000);
 
 function profileData(value) {
   if (!isObject(value)) return false;
   return Object.entries(value).every(([key, item]) => {
     let check;
     if (key === "math-scores" || key === "cogat-scores") check = scores;
+    else if (key === "arabic-scores") check = arabicScores;
     else if (key === "cogat-history") check = list(cogatResult, 20);
     else if (key === "cogat-current") check = cogatState;
+    else if (key === "arabic-history") check = list(arabicResult, 20);
+    else if (key === "arabic-current") check = arabicState;
     else {
       const match = /^grade([1-6])-(history|current|units)$/.exec(key);
       if (!match) return false;
@@ -143,4 +219,4 @@ function profileData(value) {
   });
 }
 
-module.exports = { profileData, mathResult, cogatResult };
+module.exports = { profileData, mathResult, cogatResult, arabicResult };

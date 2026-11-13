@@ -25,7 +25,7 @@
 .cg-choices { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .cg-choice { justify-content: flex-start; min-height: 72px; }
 .cg-letter { flex: none; font-weight: 700; color: var(--muted); min-width: 1.2em; }
-.cg-choice-body { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.cg-choice-body { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; overflow-wrap: normal; }
 .cg-few { grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .cg-few .cg-choice { flex-direction: column; justify-content: center; min-height: 140px; padding: 16px; }
 .cg-few .bubble { order: 2; }

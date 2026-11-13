@@ -217,6 +217,7 @@ const server = http.createServer((req, res) => {
     await waitFor(visible("level-screen"));
     await evaluate(`window.confirm = () => true;`);
     const seen = new Set();
+    let checkedChoiceWordWrapping = false;
     let shareLink = "";
     for (const [level, width] of [[6, 1100], [10, 375]]) {
       await call("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
@@ -232,6 +233,14 @@ const server = http.createServer((req, res) => {
         else if (screen === "review-screen") await evaluate(`document.querySelector("#finish-part-button").click()`);
         else if (screen === "break-screen") await evaluate(`document.querySelector("#next-part-button").click()`);
         else if (screen === "question-screen") {
+          if (!checkedChoiceWordWrapping) {
+            assert.equal(
+              await evaluate(`getComputedStyle(document.querySelector(".cg-choice-body")).overflowWrap`),
+              "normal",
+              "CogAT choice text does not break inside words."
+            );
+            checkedChoiceWordWrapping = true;
+          }
           const kind = await evaluate(`document.querySelector("#question-kind").textContent`);
           assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, `No sideways scrolling at ${width}px: ${kind}`);
           const key = `level${level}-${kind.replace(/[^a-z]+/gi, "-").toLowerCase()}`;
@@ -295,10 +304,14 @@ const server = http.createServer((req, res) => {
   } finally {
     if (socket) socket.close();
     if (edge.exitCode === null) {
-      await Promise.race([new Promise(resolve => edge.once("exit", resolve)), sleep(5000)]);
-      if (edge.exitCode === null) edge.kill();
+      const exited = new Promise(resolve => edge.once("exit", resolve));
+      await Promise.race([exited, sleep(5000)]);
+      if (edge.exitCode === null) {
+        edge.kill();
+        await Promise.race([exited, sleep(5000)]);
+      }
     }
-    server.close();
-    fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    await new Promise(resolve => server.close(resolve));
+    fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,3065 @@
+{
+  "markExceptions": [
+    {
+      "fieldId": "ar-g1-reading-s01-01.presentation.choices.ar-g1-reading-s01-01-c1.text",
+      "reason": "This reading question distinguishes عَلَمٌ from عِلْمٌ by their tested vowel marks."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-01.presentation.choices.ar-g1-reading-s01-01-c2.text",
+      "reason": "This reading question distinguishes عَلَمٌ from عِلْمٌ by their tested vowel marks."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-01.presentation.choices.ar-g1-grammar-s01-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-01.presentation.choices.ar-g1-grammar-s01-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-01.presentation.choices.ar-g1-grammar-s01-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-01.presentation.choices.ar-g1-grammar-s01-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-02.presentation.choices.ar-g1-grammar-s01-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-02.presentation.choices.ar-g1-grammar-s01-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-02.presentation.choices.ar-g1-grammar-s01-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-02.presentation.choices.ar-g1-grammar-s01-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-03.presentation.choices.ar-g1-grammar-s01-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-03.presentation.choices.ar-g1-grammar-s01-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-03.presentation.choices.ar-g1-grammar-s01-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-03.presentation.choices.ar-g1-grammar-s01-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-04.presentation.choices.ar-g1-grammar-s01-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-04.presentation.choices.ar-g1-grammar-s01-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-04.presentation.choices.ar-g1-grammar-s01-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-04.presentation.choices.ar-g1-grammar-s01-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-05.presentation.choices.ar-g1-grammar-s01-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-05.presentation.choices.ar-g1-grammar-s01-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-05.presentation.choices.ar-g1-grammar-s01-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-05.presentation.choices.ar-g1-grammar-s01-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-06.presentation.choices.ar-g1-grammar-s01-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-06.presentation.choices.ar-g1-grammar-s01-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-06.presentation.choices.ar-g1-grammar-s01-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-06.presentation.choices.ar-g1-grammar-s01-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-07.presentation.choices.ar-g1-grammar-s01-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-07.presentation.choices.ar-g1-grammar-s01-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-07.presentation.choices.ar-g1-grammar-s01-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-07.presentation.choices.ar-g1-grammar-s01-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-08.presentation.choices.ar-g1-grammar-s01-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-08.presentation.choices.ar-g1-grammar-s01-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-08.presentation.choices.ar-g1-grammar-s01-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s01-08.presentation.choices.ar-g1-grammar-s01-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-01.presentation.choices.ar-g1-grammar-s02-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-01.presentation.choices.ar-g1-grammar-s02-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-01.presentation.choices.ar-g1-grammar-s02-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-01.presentation.choices.ar-g1-grammar-s02-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-02.presentation.choices.ar-g1-grammar-s02-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-02.presentation.choices.ar-g1-grammar-s02-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-02.presentation.choices.ar-g1-grammar-s02-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-02.presentation.choices.ar-g1-grammar-s02-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-03.presentation.choices.ar-g1-grammar-s02-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-03.presentation.choices.ar-g1-grammar-s02-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-03.presentation.choices.ar-g1-grammar-s02-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-03.presentation.choices.ar-g1-grammar-s02-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-04.presentation.choices.ar-g1-grammar-s02-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-04.presentation.choices.ar-g1-grammar-s02-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-04.presentation.choices.ar-g1-grammar-s02-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-04.presentation.choices.ar-g1-grammar-s02-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-05.presentation.choices.ar-g1-grammar-s02-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-05.presentation.choices.ar-g1-grammar-s02-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-05.presentation.choices.ar-g1-grammar-s02-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-05.presentation.choices.ar-g1-grammar-s02-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-06.presentation.choices.ar-g1-grammar-s02-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-06.presentation.choices.ar-g1-grammar-s02-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-06.presentation.choices.ar-g1-grammar-s02-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-06.presentation.choices.ar-g1-grammar-s02-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-07.presentation.choices.ar-g1-grammar-s02-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-07.presentation.choices.ar-g1-grammar-s02-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-07.presentation.choices.ar-g1-grammar-s02-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-07.presentation.choices.ar-g1-grammar-s02-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-08.presentation.choices.ar-g1-grammar-s02-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-08.presentation.choices.ar-g1-grammar-s02-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-08.presentation.choices.ar-g1-grammar-s02-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s02-08.presentation.choices.ar-g1-grammar-s02-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-01.presentation.choices.ar-g1-grammar-s03-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-01.presentation.choices.ar-g1-grammar-s03-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-01.presentation.choices.ar-g1-grammar-s03-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-01.presentation.choices.ar-g1-grammar-s03-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-02.presentation.choices.ar-g1-grammar-s03-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-02.presentation.choices.ar-g1-grammar-s03-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-02.presentation.choices.ar-g1-grammar-s03-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-02.presentation.choices.ar-g1-grammar-s03-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-03.presentation.choices.ar-g1-grammar-s03-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-03.presentation.choices.ar-g1-grammar-s03-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-03.presentation.choices.ar-g1-grammar-s03-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-03.presentation.choices.ar-g1-grammar-s03-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-04.presentation.choices.ar-g1-grammar-s03-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-04.presentation.choices.ar-g1-grammar-s03-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-04.presentation.choices.ar-g1-grammar-s03-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-04.presentation.choices.ar-g1-grammar-s03-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-05.presentation.choices.ar-g1-grammar-s03-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-05.presentation.choices.ar-g1-grammar-s03-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-05.presentation.choices.ar-g1-grammar-s03-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-05.presentation.choices.ar-g1-grammar-s03-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-06.presentation.choices.ar-g1-grammar-s03-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-06.presentation.choices.ar-g1-grammar-s03-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-06.presentation.choices.ar-g1-grammar-s03-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-06.presentation.choices.ar-g1-grammar-s03-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-07.presentation.choices.ar-g1-grammar-s03-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-07.presentation.choices.ar-g1-grammar-s03-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-07.presentation.choices.ar-g1-grammar-s03-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-07.presentation.choices.ar-g1-grammar-s03-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-08.presentation.choices.ar-g1-grammar-s03-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-08.presentation.choices.ar-g1-grammar-s03-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-08.presentation.choices.ar-g1-grammar-s03-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s03-08.presentation.choices.ar-g1-grammar-s03-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-01.presentation.choices.ar-g1-grammar-s04-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-01.presentation.choices.ar-g1-grammar-s04-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-01.presentation.choices.ar-g1-grammar-s04-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-01.presentation.choices.ar-g1-grammar-s04-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-02.presentation.choices.ar-g1-grammar-s04-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-02.presentation.choices.ar-g1-grammar-s04-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-02.presentation.choices.ar-g1-grammar-s04-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-02.presentation.choices.ar-g1-grammar-s04-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-03.presentation.choices.ar-g1-grammar-s04-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-03.presentation.choices.ar-g1-grammar-s04-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-03.presentation.choices.ar-g1-grammar-s04-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-03.presentation.choices.ar-g1-grammar-s04-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-04.presentation.choices.ar-g1-grammar-s04-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-04.presentation.choices.ar-g1-grammar-s04-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-04.presentation.choices.ar-g1-grammar-s04-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-04.presentation.choices.ar-g1-grammar-s04-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-05.presentation.choices.ar-g1-grammar-s04-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-05.presentation.choices.ar-g1-grammar-s04-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-05.presentation.choices.ar-g1-grammar-s04-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-05.presentation.choices.ar-g1-grammar-s04-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-06.presentation.choices.ar-g1-grammar-s04-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-06.presentation.choices.ar-g1-grammar-s04-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-06.presentation.choices.ar-g1-grammar-s04-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-06.presentation.choices.ar-g1-grammar-s04-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-07.presentation.choices.ar-g1-grammar-s04-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-07.presentation.choices.ar-g1-grammar-s04-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-07.presentation.choices.ar-g1-grammar-s04-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-07.presentation.choices.ar-g1-grammar-s04-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-08.presentation.choices.ar-g1-grammar-s04-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-08.presentation.choices.ar-g1-grammar-s04-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-08.presentation.choices.ar-g1-grammar-s04-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s04-08.presentation.choices.ar-g1-grammar-s04-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-01.presentation.choices.ar-g1-grammar-s05-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-01.presentation.choices.ar-g1-grammar-s05-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-01.presentation.choices.ar-g1-grammar-s05-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-01.presentation.choices.ar-g1-grammar-s05-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-02.presentation.choices.ar-g1-grammar-s05-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-02.presentation.choices.ar-g1-grammar-s05-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-02.presentation.choices.ar-g1-grammar-s05-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-02.presentation.choices.ar-g1-grammar-s05-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-03.presentation.choices.ar-g1-grammar-s05-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-03.presentation.choices.ar-g1-grammar-s05-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-03.presentation.choices.ar-g1-grammar-s05-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-03.presentation.choices.ar-g1-grammar-s05-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-04.presentation.choices.ar-g1-grammar-s05-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-04.presentation.choices.ar-g1-grammar-s05-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-04.presentation.choices.ar-g1-grammar-s05-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-04.presentation.choices.ar-g1-grammar-s05-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-05.presentation.choices.ar-g1-grammar-s05-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-05.presentation.choices.ar-g1-grammar-s05-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-05.presentation.choices.ar-g1-grammar-s05-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-05.presentation.choices.ar-g1-grammar-s05-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-06.presentation.choices.ar-g1-grammar-s05-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-06.presentation.choices.ar-g1-grammar-s05-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-06.presentation.choices.ar-g1-grammar-s05-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-06.presentation.choices.ar-g1-grammar-s05-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-07.presentation.choices.ar-g1-grammar-s05-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-07.presentation.choices.ar-g1-grammar-s05-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-07.presentation.choices.ar-g1-grammar-s05-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-07.presentation.choices.ar-g1-grammar-s05-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-08.presentation.choices.ar-g1-grammar-s05-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-08.presentation.choices.ar-g1-grammar-s05-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-08.presentation.choices.ar-g1-grammar-s05-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-grammar-s05-08.presentation.choices.ar-g1-grammar-s05-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-01.presentation.choices.ar-g2-reading-s05-01-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-01.presentation.choices.ar-g2-reading-s05-01-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-01.presentation.choices.ar-g2-reading-s05-01-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-01.presentation.choices.ar-g2-reading-s05-01-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-02.presentation.choices.ar-g2-reading-s05-02-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-02.presentation.choices.ar-g2-reading-s05-02-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-02.presentation.choices.ar-g2-reading-s05-02-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-02.presentation.choices.ar-g2-reading-s05-02-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-03.presentation.choices.ar-g2-reading-s05-03-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-03.presentation.choices.ar-g2-reading-s05-03-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-03.presentation.choices.ar-g2-reading-s05-03-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-03.presentation.choices.ar-g2-reading-s05-03-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-04.presentation.choices.ar-g2-reading-s05-04-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-04.presentation.choices.ar-g2-reading-s05-04-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-04.presentation.choices.ar-g2-reading-s05-04-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-04.presentation.choices.ar-g2-reading-s05-04-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-05.presentation.choices.ar-g2-reading-s05-05-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-05.presentation.choices.ar-g2-reading-s05-05-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-05.presentation.choices.ar-g2-reading-s05-05-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-05.presentation.choices.ar-g2-reading-s05-05-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-06.presentation.choices.ar-g2-reading-s05-06-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-06.presentation.choices.ar-g2-reading-s05-06-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-06.presentation.choices.ar-g2-reading-s05-06-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-06.presentation.choices.ar-g2-reading-s05-06-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-07.presentation.choices.ar-g2-reading-s05-07-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-07.presentation.choices.ar-g2-reading-s05-07-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-07.presentation.choices.ar-g2-reading-s05-07-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-07.presentation.choices.ar-g2-reading-s05-07-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-08.presentation.choices.ar-g2-reading-s05-08-c1.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-08.presentation.choices.ar-g2-reading-s05-08-c2.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-08.presentation.choices.ar-g2-reading-s05-08-c3.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-reading-s05-08.presentation.choices.ar-g2-reading-s05-08-c4.text",
+      "reason": "This reading question tests tanween, shadda, or short-vowel distinctions between its marked word choices."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-01.presentation.choices.ar-g2-grammar-s01-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-01.presentation.choices.ar-g2-grammar-s01-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-01.presentation.choices.ar-g2-grammar-s01-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-01.presentation.choices.ar-g2-grammar-s01-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-02.presentation.choices.ar-g2-grammar-s01-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-02.presentation.choices.ar-g2-grammar-s01-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-02.presentation.choices.ar-g2-grammar-s01-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-02.presentation.choices.ar-g2-grammar-s01-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-03.presentation.choices.ar-g2-grammar-s01-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-03.presentation.choices.ar-g2-grammar-s01-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-03.presentation.choices.ar-g2-grammar-s01-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-03.presentation.choices.ar-g2-grammar-s01-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-04.presentation.choices.ar-g2-grammar-s01-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-04.presentation.choices.ar-g2-grammar-s01-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-04.presentation.choices.ar-g2-grammar-s01-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-04.presentation.choices.ar-g2-grammar-s01-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-05.presentation.choices.ar-g2-grammar-s01-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-05.presentation.choices.ar-g2-grammar-s01-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-05.presentation.choices.ar-g2-grammar-s01-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-05.presentation.choices.ar-g2-grammar-s01-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-06.presentation.choices.ar-g2-grammar-s01-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-06.presentation.choices.ar-g2-grammar-s01-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-06.presentation.choices.ar-g2-grammar-s01-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-06.presentation.choices.ar-g2-grammar-s01-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-07.presentation.choices.ar-g2-grammar-s01-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-07.presentation.choices.ar-g2-grammar-s01-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-07.presentation.choices.ar-g2-grammar-s01-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-07.presentation.choices.ar-g2-grammar-s01-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-08.presentation.choices.ar-g2-grammar-s01-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-08.presentation.choices.ar-g2-grammar-s01-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-08.presentation.choices.ar-g2-grammar-s01-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s01-08.presentation.choices.ar-g2-grammar-s01-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-01.presentation.choices.ar-g2-grammar-s02-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-01.presentation.choices.ar-g2-grammar-s02-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-01.presentation.choices.ar-g2-grammar-s02-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-01.presentation.choices.ar-g2-grammar-s02-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-02.presentation.choices.ar-g2-grammar-s02-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-02.presentation.choices.ar-g2-grammar-s02-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-02.presentation.choices.ar-g2-grammar-s02-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-02.presentation.choices.ar-g2-grammar-s02-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-03.presentation.choices.ar-g2-grammar-s02-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-03.presentation.choices.ar-g2-grammar-s02-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-03.presentation.choices.ar-g2-grammar-s02-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-03.presentation.choices.ar-g2-grammar-s02-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-04.presentation.choices.ar-g2-grammar-s02-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-04.presentation.choices.ar-g2-grammar-s02-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-04.presentation.choices.ar-g2-grammar-s02-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-04.presentation.choices.ar-g2-grammar-s02-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-05.presentation.choices.ar-g2-grammar-s02-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-05.presentation.choices.ar-g2-grammar-s02-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-05.presentation.choices.ar-g2-grammar-s02-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-05.presentation.choices.ar-g2-grammar-s02-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-06.presentation.choices.ar-g2-grammar-s02-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-06.presentation.choices.ar-g2-grammar-s02-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-06.presentation.choices.ar-g2-grammar-s02-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-06.presentation.choices.ar-g2-grammar-s02-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-07.presentation.choices.ar-g2-grammar-s02-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-07.presentation.choices.ar-g2-grammar-s02-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-07.presentation.choices.ar-g2-grammar-s02-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-07.presentation.choices.ar-g2-grammar-s02-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-08.presentation.choices.ar-g2-grammar-s02-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-08.presentation.choices.ar-g2-grammar-s02-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-08.presentation.choices.ar-g2-grammar-s02-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s02-08.presentation.choices.ar-g2-grammar-s02-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-01.presentation.choices.ar-g2-grammar-s03-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-01.presentation.choices.ar-g2-grammar-s03-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-01.presentation.choices.ar-g2-grammar-s03-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-01.presentation.choices.ar-g2-grammar-s03-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-02.presentation.choices.ar-g2-grammar-s03-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-02.presentation.choices.ar-g2-grammar-s03-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-02.presentation.choices.ar-g2-grammar-s03-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-02.presentation.choices.ar-g2-grammar-s03-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-03.presentation.choices.ar-g2-grammar-s03-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-03.presentation.choices.ar-g2-grammar-s03-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-03.presentation.choices.ar-g2-grammar-s03-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-03.presentation.choices.ar-g2-grammar-s03-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-04.presentation.choices.ar-g2-grammar-s03-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-04.presentation.choices.ar-g2-grammar-s03-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-04.presentation.choices.ar-g2-grammar-s03-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-04.presentation.choices.ar-g2-grammar-s03-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-05.presentation.choices.ar-g2-grammar-s03-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-05.presentation.choices.ar-g2-grammar-s03-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-05.presentation.choices.ar-g2-grammar-s03-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-05.presentation.choices.ar-g2-grammar-s03-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-06.presentation.choices.ar-g2-grammar-s03-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-06.presentation.choices.ar-g2-grammar-s03-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-06.presentation.choices.ar-g2-grammar-s03-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-06.presentation.choices.ar-g2-grammar-s03-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-07.presentation.choices.ar-g2-grammar-s03-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-07.presentation.choices.ar-g2-grammar-s03-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-07.presentation.choices.ar-g2-grammar-s03-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-07.presentation.choices.ar-g2-grammar-s03-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-08.presentation.choices.ar-g2-grammar-s03-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-08.presentation.choices.ar-g2-grammar-s03-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-08.presentation.choices.ar-g2-grammar-s03-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s03-08.presentation.choices.ar-g2-grammar-s03-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-01.presentation.choices.ar-g2-grammar-s04-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-01.presentation.choices.ar-g2-grammar-s04-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-01.presentation.choices.ar-g2-grammar-s04-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-01.presentation.choices.ar-g2-grammar-s04-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-02.presentation.choices.ar-g2-grammar-s04-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-02.presentation.choices.ar-g2-grammar-s04-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-02.presentation.choices.ar-g2-grammar-s04-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-02.presentation.choices.ar-g2-grammar-s04-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-03.presentation.choices.ar-g2-grammar-s04-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-03.presentation.choices.ar-g2-grammar-s04-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-03.presentation.choices.ar-g2-grammar-s04-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-03.presentation.choices.ar-g2-grammar-s04-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-04.presentation.choices.ar-g2-grammar-s04-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-04.presentation.choices.ar-g2-grammar-s04-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-04.presentation.choices.ar-g2-grammar-s04-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-04.presentation.choices.ar-g2-grammar-s04-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-05.presentation.choices.ar-g2-grammar-s04-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-05.presentation.choices.ar-g2-grammar-s04-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-05.presentation.choices.ar-g2-grammar-s04-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-05.presentation.choices.ar-g2-grammar-s04-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-06.presentation.choices.ar-g2-grammar-s04-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-06.presentation.choices.ar-g2-grammar-s04-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-06.presentation.choices.ar-g2-grammar-s04-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-06.presentation.choices.ar-g2-grammar-s04-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-07.presentation.choices.ar-g2-grammar-s04-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-07.presentation.choices.ar-g2-grammar-s04-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-07.presentation.choices.ar-g2-grammar-s04-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-07.presentation.choices.ar-g2-grammar-s04-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-08.presentation.choices.ar-g2-grammar-s04-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-08.presentation.choices.ar-g2-grammar-s04-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-08.presentation.choices.ar-g2-grammar-s04-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s04-08.presentation.choices.ar-g2-grammar-s04-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-01.presentation.choices.ar-g2-grammar-s05-01-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-01.presentation.choices.ar-g2-grammar-s05-01-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-01.presentation.choices.ar-g2-grammar-s05-01-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-01.presentation.choices.ar-g2-grammar-s05-01-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-02.presentation.choices.ar-g2-grammar-s05-02-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-02.presentation.choices.ar-g2-grammar-s05-02-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-02.presentation.choices.ar-g2-grammar-s05-02-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-02.presentation.choices.ar-g2-grammar-s05-02-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-03.presentation.choices.ar-g2-grammar-s05-03-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-03.presentation.choices.ar-g2-grammar-s05-03-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-03.presentation.choices.ar-g2-grammar-s05-03-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-03.presentation.choices.ar-g2-grammar-s05-03-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-04.presentation.choices.ar-g2-grammar-s05-04-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-04.presentation.choices.ar-g2-grammar-s05-04-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-04.presentation.choices.ar-g2-grammar-s05-04-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-04.presentation.choices.ar-g2-grammar-s05-04-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-05.presentation.choices.ar-g2-grammar-s05-05-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-05.presentation.choices.ar-g2-grammar-s05-05-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-05.presentation.choices.ar-g2-grammar-s05-05-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-05.presentation.choices.ar-g2-grammar-s05-05-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-06.presentation.choices.ar-g2-grammar-s05-06-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-06.presentation.choices.ar-g2-grammar-s05-06-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-06.presentation.choices.ar-g2-grammar-s05-06-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-06.presentation.choices.ar-g2-grammar-s05-06-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-07.presentation.choices.ar-g2-grammar-s05-07-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-07.presentation.choices.ar-g2-grammar-s05-07-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-07.presentation.choices.ar-g2-grammar-s05-07-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-07.presentation.choices.ar-g2-grammar-s05-07-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-08.presentation.choices.ar-g2-grammar-s05-08-c1.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-08.presentation.choices.ar-g2-grammar-s05-08-c2.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-08.presentation.choices.ar-g2-grammar-s05-08-c3.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g2-grammar-s05-08.presentation.choices.ar-g2-grammar-s05-08-c4.text",
+      "reason": "This grammar item assesses the authored gender, number, pronoun, or sentence form; keep its tested tashkeel."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-06.presentation.choices.ar-g1-vocabulary-s01-06-c1.text",
+      "reason": "These parallel definition choices use nominative nouns with tanween: مَكَانٌ and أَدَاةٌ."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-06.presentation.choices.ar-g1-vocabulary-s01-06-c2.text",
+      "reason": "These parallel definition choices use nominative nouns with tanween: مَكَانٌ and أَدَاةٌ."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-07.presentation.choices.ar-g1-vocabulary-s01-07-c3.text",
+      "reason": "These parallel definition choices use nominative nouns with tanween: مَكَانٌ and أَدَاةٌ."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s02-03.presentation.choices.ar-g2-vocabulary-s02-03-c3.text",
+      "reason": "These parallel definition choices use nominative nouns with tanween: مَكَانٌ and أَدَاةٌ."
+    }
+  ],
+  "standaloneChoiceExceptions": [
+    {
+      "fieldId": "ar-g1-reading-s01-01.presentation.choices.ar-g1-reading-s01-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-01.presentation.choices.ar-g1-reading-s01-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-02.presentation.choices.ar-g1-reading-s01-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-02.presentation.choices.ar-g1-reading-s01-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-02.presentation.choices.ar-g1-reading-s01-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-02.presentation.choices.ar-g1-reading-s01-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-03.presentation.choices.ar-g1-reading-s01-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-03.presentation.choices.ar-g1-reading-s01-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-03.presentation.choices.ar-g1-reading-s01-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-03.presentation.choices.ar-g1-reading-s01-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-04.presentation.choices.ar-g1-reading-s01-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-04.presentation.choices.ar-g1-reading-s01-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-04.presentation.choices.ar-g1-reading-s01-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-04.presentation.choices.ar-g1-reading-s01-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-05.presentation.choices.ar-g1-reading-s01-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-05.presentation.choices.ar-g1-reading-s01-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-05.presentation.choices.ar-g1-reading-s01-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-05.presentation.choices.ar-g1-reading-s01-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-06.presentation.choices.ar-g1-reading-s01-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-06.presentation.choices.ar-g1-reading-s01-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-06.presentation.choices.ar-g1-reading-s01-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-06.presentation.choices.ar-g1-reading-s01-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-07.presentation.choices.ar-g1-reading-s01-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-07.presentation.choices.ar-g1-reading-s01-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-07.presentation.choices.ar-g1-reading-s01-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-07.presentation.choices.ar-g1-reading-s01-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-08.presentation.choices.ar-g1-reading-s01-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-08.presentation.choices.ar-g1-reading-s01-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-08.presentation.choices.ar-g1-reading-s01-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s01-08.presentation.choices.ar-g1-reading-s01-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-01.presentation.choices.ar-g1-reading-s02-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-01.presentation.choices.ar-g1-reading-s02-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-01.presentation.choices.ar-g1-reading-s02-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-01.presentation.choices.ar-g1-reading-s02-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-02.presentation.choices.ar-g1-reading-s02-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-02.presentation.choices.ar-g1-reading-s02-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-02.presentation.choices.ar-g1-reading-s02-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-02.presentation.choices.ar-g1-reading-s02-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-03.presentation.choices.ar-g1-reading-s02-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-03.presentation.choices.ar-g1-reading-s02-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-03.presentation.choices.ar-g1-reading-s02-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-03.presentation.choices.ar-g1-reading-s02-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-04.presentation.choices.ar-g1-reading-s02-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-04.presentation.choices.ar-g1-reading-s02-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-04.presentation.choices.ar-g1-reading-s02-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-04.presentation.choices.ar-g1-reading-s02-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-05.presentation.choices.ar-g1-reading-s02-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-05.presentation.choices.ar-g1-reading-s02-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-05.presentation.choices.ar-g1-reading-s02-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-05.presentation.choices.ar-g1-reading-s02-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-06.presentation.choices.ar-g1-reading-s02-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-06.presentation.choices.ar-g1-reading-s02-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-06.presentation.choices.ar-g1-reading-s02-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-06.presentation.choices.ar-g1-reading-s02-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-07.presentation.choices.ar-g1-reading-s02-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-07.presentation.choices.ar-g1-reading-s02-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-07.presentation.choices.ar-g1-reading-s02-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-07.presentation.choices.ar-g1-reading-s02-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-08.presentation.choices.ar-g1-reading-s02-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-08.presentation.choices.ar-g1-reading-s02-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-08.presentation.choices.ar-g1-reading-s02-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s02-08.presentation.choices.ar-g1-reading-s02-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-01.presentation.choices.ar-g1-reading-s03-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-01.presentation.choices.ar-g1-reading-s03-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-01.presentation.choices.ar-g1-reading-s03-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-01.presentation.choices.ar-g1-reading-s03-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-02.presentation.choices.ar-g1-reading-s03-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-02.presentation.choices.ar-g1-reading-s03-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-02.presentation.choices.ar-g1-reading-s03-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-02.presentation.choices.ar-g1-reading-s03-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-03.presentation.choices.ar-g1-reading-s03-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-03.presentation.choices.ar-g1-reading-s03-03-c2.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-03.presentation.choices.ar-g1-reading-s03-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-03.presentation.choices.ar-g1-reading-s03-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-04.presentation.choices.ar-g1-reading-s03-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-04.presentation.choices.ar-g1-reading-s03-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-04.presentation.choices.ar-g1-reading-s03-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-04.presentation.choices.ar-g1-reading-s03-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-05.presentation.choices.ar-g1-reading-s03-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-05.presentation.choices.ar-g1-reading-s03-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-05.presentation.choices.ar-g1-reading-s03-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-05.presentation.choices.ar-g1-reading-s03-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-06.presentation.choices.ar-g1-reading-s03-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-06.presentation.choices.ar-g1-reading-s03-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-06.presentation.choices.ar-g1-reading-s03-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-06.presentation.choices.ar-g1-reading-s03-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-07.presentation.choices.ar-g1-reading-s03-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-07.presentation.choices.ar-g1-reading-s03-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-07.presentation.choices.ar-g1-reading-s03-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-07.presentation.choices.ar-g1-reading-s03-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-08.presentation.choices.ar-g1-reading-s03-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-08.presentation.choices.ar-g1-reading-s03-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-08.presentation.choices.ar-g1-reading-s03-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s03-08.presentation.choices.ar-g1-reading-s03-08-c4.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-01.presentation.choices.ar-g1-reading-s04-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-01.presentation.choices.ar-g1-reading-s04-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-01.presentation.choices.ar-g1-reading-s04-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-01.presentation.choices.ar-g1-reading-s04-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-02.presentation.choices.ar-g1-reading-s04-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-02.presentation.choices.ar-g1-reading-s04-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-02.presentation.choices.ar-g1-reading-s04-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-02.presentation.choices.ar-g1-reading-s04-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-03.presentation.choices.ar-g1-reading-s04-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-03.presentation.choices.ar-g1-reading-s04-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-03.presentation.choices.ar-g1-reading-s04-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-03.presentation.choices.ar-g1-reading-s04-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-04.presentation.choices.ar-g1-reading-s04-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-04.presentation.choices.ar-g1-reading-s04-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-04.presentation.choices.ar-g1-reading-s04-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-04.presentation.choices.ar-g1-reading-s04-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-05.presentation.choices.ar-g1-reading-s04-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-05.presentation.choices.ar-g1-reading-s04-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-05.presentation.choices.ar-g1-reading-s04-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-05.presentation.choices.ar-g1-reading-s04-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-06.presentation.choices.ar-g1-reading-s04-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-06.presentation.choices.ar-g1-reading-s04-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-06.presentation.choices.ar-g1-reading-s04-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-06.presentation.choices.ar-g1-reading-s04-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-07.presentation.choices.ar-g1-reading-s04-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-07.presentation.choices.ar-g1-reading-s04-07-c2.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-07.presentation.choices.ar-g1-reading-s04-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-07.presentation.choices.ar-g1-reading-s04-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-08.presentation.choices.ar-g1-reading-s04-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-08.presentation.choices.ar-g1-reading-s04-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-08.presentation.choices.ar-g1-reading-s04-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-reading-s04-08.presentation.choices.ar-g1-reading-s04-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-01.presentation.choices.ar-g1-vocabulary-s01-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-01.presentation.choices.ar-g1-vocabulary-s01-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-01.presentation.choices.ar-g1-vocabulary-s01-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-01.presentation.choices.ar-g1-vocabulary-s01-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-02.presentation.choices.ar-g1-vocabulary-s01-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-02.presentation.choices.ar-g1-vocabulary-s01-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-02.presentation.choices.ar-g1-vocabulary-s01-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-02.presentation.choices.ar-g1-vocabulary-s01-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-03.presentation.choices.ar-g1-vocabulary-s01-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-03.presentation.choices.ar-g1-vocabulary-s01-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-03.presentation.choices.ar-g1-vocabulary-s01-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-04.presentation.choices.ar-g1-vocabulary-s01-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-04.presentation.choices.ar-g1-vocabulary-s01-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s01-04.presentation.choices.ar-g1-vocabulary-s01-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-01.presentation.choices.ar-g1-vocabulary-s03-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-01.presentation.choices.ar-g1-vocabulary-s03-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-01.presentation.choices.ar-g1-vocabulary-s03-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-01.presentation.choices.ar-g1-vocabulary-s03-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-02.presentation.choices.ar-g1-vocabulary-s03-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-02.presentation.choices.ar-g1-vocabulary-s03-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-02.presentation.choices.ar-g1-vocabulary-s03-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-02.presentation.choices.ar-g1-vocabulary-s03-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-03.presentation.choices.ar-g1-vocabulary-s03-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-03.presentation.choices.ar-g1-vocabulary-s03-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-03.presentation.choices.ar-g1-vocabulary-s03-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-03.presentation.choices.ar-g1-vocabulary-s03-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-04.presentation.choices.ar-g1-vocabulary-s03-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-04.presentation.choices.ar-g1-vocabulary-s03-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-04.presentation.choices.ar-g1-vocabulary-s03-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-04.presentation.choices.ar-g1-vocabulary-s03-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-05.presentation.choices.ar-g1-vocabulary-s03-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-05.presentation.choices.ar-g1-vocabulary-s03-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-05.presentation.choices.ar-g1-vocabulary-s03-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-05.presentation.choices.ar-g1-vocabulary-s03-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-06.presentation.choices.ar-g1-vocabulary-s03-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-06.presentation.choices.ar-g1-vocabulary-s03-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-06.presentation.choices.ar-g1-vocabulary-s03-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-06.presentation.choices.ar-g1-vocabulary-s03-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-08.presentation.choices.ar-g1-vocabulary-s03-08-c1.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-08.presentation.choices.ar-g1-vocabulary-s03-08-c2.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-08.presentation.choices.ar-g1-vocabulary-s03-08-c3.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s03-08.presentation.choices.ar-g1-vocabulary-s03-08-c4.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-01.presentation.choices.ar-g1-vocabulary-s04-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-01.presentation.choices.ar-g1-vocabulary-s04-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-01.presentation.choices.ar-g1-vocabulary-s04-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-01.presentation.choices.ar-g1-vocabulary-s04-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-02.presentation.choices.ar-g1-vocabulary-s04-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-02.presentation.choices.ar-g1-vocabulary-s04-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-02.presentation.choices.ar-g1-vocabulary-s04-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-02.presentation.choices.ar-g1-vocabulary-s04-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-03.presentation.choices.ar-g1-vocabulary-s04-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-03.presentation.choices.ar-g1-vocabulary-s04-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-03.presentation.choices.ar-g1-vocabulary-s04-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-03.presentation.choices.ar-g1-vocabulary-s04-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-04.presentation.choices.ar-g1-vocabulary-s04-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-04.presentation.choices.ar-g1-vocabulary-s04-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-04.presentation.choices.ar-g1-vocabulary-s04-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-04.presentation.choices.ar-g1-vocabulary-s04-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-05.presentation.choices.ar-g1-vocabulary-s04-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-05.presentation.choices.ar-g1-vocabulary-s04-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-05.presentation.choices.ar-g1-vocabulary-s04-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-05.presentation.choices.ar-g1-vocabulary-s04-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-06.presentation.choices.ar-g1-vocabulary-s04-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-06.presentation.choices.ar-g1-vocabulary-s04-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-06.presentation.choices.ar-g1-vocabulary-s04-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-06.presentation.choices.ar-g1-vocabulary-s04-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-07.presentation.choices.ar-g1-vocabulary-s04-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-07.presentation.choices.ar-g1-vocabulary-s04-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-07.presentation.choices.ar-g1-vocabulary-s04-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-07.presentation.choices.ar-g1-vocabulary-s04-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-08.presentation.choices.ar-g1-vocabulary-s04-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-08.presentation.choices.ar-g1-vocabulary-s04-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-08.presentation.choices.ar-g1-vocabulary-s04-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s04-08.presentation.choices.ar-g1-vocabulary-s04-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-01.presentation.choices.ar-g1-vocabulary-s05-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-01.presentation.choices.ar-g1-vocabulary-s05-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-01.presentation.choices.ar-g1-vocabulary-s05-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-01.presentation.choices.ar-g1-vocabulary-s05-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-02.presentation.choices.ar-g1-vocabulary-s05-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-02.presentation.choices.ar-g1-vocabulary-s05-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-02.presentation.choices.ar-g1-vocabulary-s05-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-02.presentation.choices.ar-g1-vocabulary-s05-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-03.presentation.choices.ar-g1-vocabulary-s05-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-03.presentation.choices.ar-g1-vocabulary-s05-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-03.presentation.choices.ar-g1-vocabulary-s05-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-03.presentation.choices.ar-g1-vocabulary-s05-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-04.presentation.choices.ar-g1-vocabulary-s05-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-04.presentation.choices.ar-g1-vocabulary-s05-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-04.presentation.choices.ar-g1-vocabulary-s05-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-04.presentation.choices.ar-g1-vocabulary-s05-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-05.presentation.choices.ar-g1-vocabulary-s05-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-05.presentation.choices.ar-g1-vocabulary-s05-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-05.presentation.choices.ar-g1-vocabulary-s05-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-05.presentation.choices.ar-g1-vocabulary-s05-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-06.presentation.choices.ar-g1-vocabulary-s05-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-06.presentation.choices.ar-g1-vocabulary-s05-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-06.presentation.choices.ar-g1-vocabulary-s05-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-06.presentation.choices.ar-g1-vocabulary-s05-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-07.presentation.choices.ar-g1-vocabulary-s05-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-07.presentation.choices.ar-g1-vocabulary-s05-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-07.presentation.choices.ar-g1-vocabulary-s05-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-07.presentation.choices.ar-g1-vocabulary-s05-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-08.presentation.choices.ar-g1-vocabulary-s05-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-08.presentation.choices.ar-g1-vocabulary-s05-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-08.presentation.choices.ar-g1-vocabulary-s05-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g1-vocabulary-s05-08.presentation.choices.ar-g1-vocabulary-s05-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-01.presentation.choices.ar-g2-reading-s01-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-01.presentation.choices.ar-g2-reading-s01-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-01.presentation.choices.ar-g2-reading-s01-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-01.presentation.choices.ar-g2-reading-s01-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-02.presentation.choices.ar-g2-reading-s01-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-02.presentation.choices.ar-g2-reading-s01-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-02.presentation.choices.ar-g2-reading-s01-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-02.presentation.choices.ar-g2-reading-s01-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-03.presentation.choices.ar-g2-reading-s01-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-03.presentation.choices.ar-g2-reading-s01-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-03.presentation.choices.ar-g2-reading-s01-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-03.presentation.choices.ar-g2-reading-s01-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-04.presentation.choices.ar-g2-reading-s01-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-04.presentation.choices.ar-g2-reading-s01-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-04.presentation.choices.ar-g2-reading-s01-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-04.presentation.choices.ar-g2-reading-s01-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-05.presentation.choices.ar-g2-reading-s01-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-05.presentation.choices.ar-g2-reading-s01-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-05.presentation.choices.ar-g2-reading-s01-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-05.presentation.choices.ar-g2-reading-s01-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-06.presentation.choices.ar-g2-reading-s01-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-06.presentation.choices.ar-g2-reading-s01-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-06.presentation.choices.ar-g2-reading-s01-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-06.presentation.choices.ar-g2-reading-s01-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-07.presentation.choices.ar-g2-reading-s01-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-07.presentation.choices.ar-g2-reading-s01-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-07.presentation.choices.ar-g2-reading-s01-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-07.presentation.choices.ar-g2-reading-s01-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-08.presentation.choices.ar-g2-reading-s01-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-08.presentation.choices.ar-g2-reading-s01-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-08.presentation.choices.ar-g2-reading-s01-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s01-08.presentation.choices.ar-g2-reading-s01-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-01.presentation.choices.ar-g2-reading-s02-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-01.presentation.choices.ar-g2-reading-s02-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-01.presentation.choices.ar-g2-reading-s02-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-01.presentation.choices.ar-g2-reading-s02-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-02.presentation.choices.ar-g2-reading-s02-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-02.presentation.choices.ar-g2-reading-s02-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-02.presentation.choices.ar-g2-reading-s02-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-02.presentation.choices.ar-g2-reading-s02-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-03.presentation.choices.ar-g2-reading-s02-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-03.presentation.choices.ar-g2-reading-s02-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-03.presentation.choices.ar-g2-reading-s02-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-03.presentation.choices.ar-g2-reading-s02-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-04.presentation.choices.ar-g2-reading-s02-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-04.presentation.choices.ar-g2-reading-s02-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-04.presentation.choices.ar-g2-reading-s02-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-04.presentation.choices.ar-g2-reading-s02-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-05.presentation.choices.ar-g2-reading-s02-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-05.presentation.choices.ar-g2-reading-s02-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-05.presentation.choices.ar-g2-reading-s02-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-05.presentation.choices.ar-g2-reading-s02-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-06.presentation.choices.ar-g2-reading-s02-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-06.presentation.choices.ar-g2-reading-s02-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-06.presentation.choices.ar-g2-reading-s02-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-06.presentation.choices.ar-g2-reading-s02-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-07.presentation.choices.ar-g2-reading-s02-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-07.presentation.choices.ar-g2-reading-s02-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-07.presentation.choices.ar-g2-reading-s02-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-07.presentation.choices.ar-g2-reading-s02-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-08.presentation.choices.ar-g2-reading-s02-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-08.presentation.choices.ar-g2-reading-s02-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-08.presentation.choices.ar-g2-reading-s02-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s02-08.presentation.choices.ar-g2-reading-s02-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-01.presentation.choices.ar-g2-reading-s03-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-01.presentation.choices.ar-g2-reading-s03-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-01.presentation.choices.ar-g2-reading-s03-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-01.presentation.choices.ar-g2-reading-s03-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-02.presentation.choices.ar-g2-reading-s03-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-02.presentation.choices.ar-g2-reading-s03-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-02.presentation.choices.ar-g2-reading-s03-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-02.presentation.choices.ar-g2-reading-s03-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-03.presentation.choices.ar-g2-reading-s03-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-03.presentation.choices.ar-g2-reading-s03-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-03.presentation.choices.ar-g2-reading-s03-03-c3.text",
+      "reason": "This isolated prepositional choice keeps its authored ending; Shakkelha cannot infer a new ending without the sentence context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-03.presentation.choices.ar-g2-reading-s03-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-04.presentation.choices.ar-g2-reading-s03-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-04.presentation.choices.ar-g2-reading-s03-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-04.presentation.choices.ar-g2-reading-s03-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-04.presentation.choices.ar-g2-reading-s03-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-05.presentation.choices.ar-g2-reading-s03-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-05.presentation.choices.ar-g2-reading-s03-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-05.presentation.choices.ar-g2-reading-s03-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-05.presentation.choices.ar-g2-reading-s03-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-06.presentation.choices.ar-g2-reading-s03-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-06.presentation.choices.ar-g2-reading-s03-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-06.presentation.choices.ar-g2-reading-s03-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-06.presentation.choices.ar-g2-reading-s03-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-07.presentation.choices.ar-g2-reading-s03-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-07.presentation.choices.ar-g2-reading-s03-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-07.presentation.choices.ar-g2-reading-s03-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-07.presentation.choices.ar-g2-reading-s03-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-08.presentation.choices.ar-g2-reading-s03-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-08.presentation.choices.ar-g2-reading-s03-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-08.presentation.choices.ar-g2-reading-s03-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-reading-s03-08.presentation.choices.ar-g2-reading-s03-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s01-02.presentation.choices.ar-g2-vocabulary-s01-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s01-02.presentation.choices.ar-g2-vocabulary-s01-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s01-02.presentation.choices.ar-g2-vocabulary-s01-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-01.presentation.choices.ar-g2-vocabulary-s04-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-01.presentation.choices.ar-g2-vocabulary-s04-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-01.presentation.choices.ar-g2-vocabulary-s04-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-01.presentation.choices.ar-g2-vocabulary-s04-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-02.presentation.choices.ar-g2-vocabulary-s04-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-02.presentation.choices.ar-g2-vocabulary-s04-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-02.presentation.choices.ar-g2-vocabulary-s04-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-02.presentation.choices.ar-g2-vocabulary-s04-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-03.presentation.choices.ar-g2-vocabulary-s04-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-03.presentation.choices.ar-g2-vocabulary-s04-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-03.presentation.choices.ar-g2-vocabulary-s04-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-03.presentation.choices.ar-g2-vocabulary-s04-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-04.presentation.choices.ar-g2-vocabulary-s04-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-04.presentation.choices.ar-g2-vocabulary-s04-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-04.presentation.choices.ar-g2-vocabulary-s04-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-04.presentation.choices.ar-g2-vocabulary-s04-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-05.presentation.choices.ar-g2-vocabulary-s04-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-05.presentation.choices.ar-g2-vocabulary-s04-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-05.presentation.choices.ar-g2-vocabulary-s04-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-05.presentation.choices.ar-g2-vocabulary-s04-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-06.presentation.choices.ar-g2-vocabulary-s04-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-06.presentation.choices.ar-g2-vocabulary-s04-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-06.presentation.choices.ar-g2-vocabulary-s04-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-06.presentation.choices.ar-g2-vocabulary-s04-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-07.presentation.choices.ar-g2-vocabulary-s04-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-07.presentation.choices.ar-g2-vocabulary-s04-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-07.presentation.choices.ar-g2-vocabulary-s04-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-07.presentation.choices.ar-g2-vocabulary-s04-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-08.presentation.choices.ar-g2-vocabulary-s04-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-08.presentation.choices.ar-g2-vocabulary-s04-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-08.presentation.choices.ar-g2-vocabulary-s04-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s04-08.presentation.choices.ar-g2-vocabulary-s04-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-01.presentation.choices.ar-g2-vocabulary-s05-01-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-01.presentation.choices.ar-g2-vocabulary-s05-01-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-01.presentation.choices.ar-g2-vocabulary-s05-01-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-01.presentation.choices.ar-g2-vocabulary-s05-01-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-02.presentation.choices.ar-g2-vocabulary-s05-02-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-02.presentation.choices.ar-g2-vocabulary-s05-02-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-02.presentation.choices.ar-g2-vocabulary-s05-02-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-02.presentation.choices.ar-g2-vocabulary-s05-02-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-03.presentation.choices.ar-g2-vocabulary-s05-03-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-03.presentation.choices.ar-g2-vocabulary-s05-03-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-03.presentation.choices.ar-g2-vocabulary-s05-03-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-03.presentation.choices.ar-g2-vocabulary-s05-03-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-04.presentation.choices.ar-g2-vocabulary-s05-04-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-04.presentation.choices.ar-g2-vocabulary-s05-04-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-04.presentation.choices.ar-g2-vocabulary-s05-04-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-04.presentation.choices.ar-g2-vocabulary-s05-04-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-05.presentation.choices.ar-g2-vocabulary-s05-05-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-05.presentation.choices.ar-g2-vocabulary-s05-05-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-05.presentation.choices.ar-g2-vocabulary-s05-05-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-05.presentation.choices.ar-g2-vocabulary-s05-05-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-06.presentation.choices.ar-g2-vocabulary-s05-06-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-06.presentation.choices.ar-g2-vocabulary-s05-06-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-06.presentation.choices.ar-g2-vocabulary-s05-06-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-06.presentation.choices.ar-g2-vocabulary-s05-06-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-07.presentation.choices.ar-g2-vocabulary-s05-07-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-07.presentation.choices.ar-g2-vocabulary-s05-07-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-07.presentation.choices.ar-g2-vocabulary-s05-07-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-07.presentation.choices.ar-g2-vocabulary-s05-07-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-08.presentation.choices.ar-g2-vocabulary-s05-08-c1.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-08.presentation.choices.ar-g2-vocabulary-s05-08-c2.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-08.presentation.choices.ar-g2-vocabulary-s05-08-c3.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    },
+    {
+      "fieldId": "ar-g2-vocabulary-s05-08.presentation.choices.ar-g2-vocabulary-s05-08-c4.text",
+      "reason": "This isolated word choice uses its authored citation form; do not assign a sentence case ending without context."
+    }
+  ],
+  "vocalizationExceptions": [
+    {
+      "fieldId": "ar-g2-comprehension-q20.presentation.explanation",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g2-comprehension-q20.presentation.choices.ar-g2-comprehension-q20-c1.text",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g2-comprehension-q44.presentation.explanation",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g2-comprehension-q44.presentation.choices.ar-g2-comprehension-q44-c1.text",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g1-comp-p05.passage",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g1-comp-p13.passage",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g2-comp-p07.passage",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    },
+    {
+      "fieldId": "ar-g2-comp-p15.passage",
+      "word": "استمعت",
+      "reason": "This initial alif is hamzat al-wasl; it is intentionally written without a vowel mark."
+    }
+  ],
+  "defaultKeepReason": "Shakkelha is advisory; retain the authored, fully marked text unless contextual review confirms a source error.",
+  "sourceFixReasons": {
+    "specificExplanation": "Replaced the generic explanation with a short reason tied to this item's prompt, answer, skill, or passage.",
+    "grammarExplanation": "Replaced the generic grammar explanation and corrected its missing shadda in تَتَفِقُ."
+  }
+}

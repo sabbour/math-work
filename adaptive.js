@@ -798,6 +798,7 @@
     refreshStart();
   });
   $("app-cogat").addEventListener("click", () => location.assign(profiles.appLink("cogat")));
+  $("app-arabic").addEventListener("click", () => location.assign(profiles.appLink("arabic")));
   $("result-share-make").addEventListener("click", makeResultLink);
   for (const prefix of ["share", "result-share"]) {
     $(`${prefix}-copy`).addEventListener("click", () => copyShareLink(prefix));

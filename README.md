@@ -3,6 +3,21 @@
 The published site at https://practice.azure.sabbour.me provides the [adaptive check](#adaptive-check) and CogAT-style practice.
 The fixed practice sessions below (`practice-sessions.html`) and the print pages are local tools. They are not published.
 
+## Arabic practice
+
+The published site provides fixed Arabic practice for Grades 1 and 2 in four strands: reading, vocabulary, comprehension, and grammar. Each check has 20 questions and no timer. The content is original practice, not a school screening test.
+
+The versioned UTF-8 bank is `content/arabic/arabic-bank-source.json`. It is the published bank. Run `node scripts/author-arabic-pilot.cjs` to regenerate the bank and exceptions. Run `node scripts/validate-arabic.cjs` to check the bank.
+
+Run the local Shakkelha check before release. Keep its checkpoint and constants outside this repository:
+
+```powershell
+uv run --index-url https://pypi.tuna.tsinghua.edu.cn/simple --python 3.10 --no-project --with tensorflow-cpu==2.15.1 python scripts/shakkelha-check.py --constants "<path to Shakkelha constants>" --checkpoint "<path to avg_20.ckpt>"
+node scripts/validate-arabic.cjs
+```
+
+Shakkelha writes only `content/arabic/shakkelha-report.json`. It never changes bank text. The report records the input and checkpoint hashes, model commit, differences, and reasons. Keep authored marks unless a contextual review confirms a source error.
+
 The fixed practice sessions have two learner profiles.
 
 - The Grade 5 profile uses Common Core Grades 4 and 5.

@@ -8,6 +8,60 @@ const tasks = require("../section-tasks");
 const catalog = require("../curriculum");
 const cogat = require("../cogat-items");
 
+function arabicCheck() {
+  const questions = [];
+  for (const strand of ["reading", "vocabulary", "comprehension", "grammar"]) {
+    const count = strand === "comprehension" ? 5 : 5;
+    for (let item = 0; item < count; item++) {
+      const index = questions.length;
+      const group = index === 10 || index === 11 ? ["ar-g1-comp-p01", index - 10]
+        : index >= 12 && index <= 14 ? ["ar-g1-comp-p09", index - 12] : null;
+      const id = `ar-q${String(index + 1).padStart(2, "0")}`;
+      const choices = [
+        { id: `${id}-c1`, text: "قَلَمٌ" },
+        { id: `${id}-c2`, text: "كِتَابٌ" }
+      ];
+      questions.push({
+        id, revision: 1, strand, type: `${strand}-choice`, difficultyBand: "middle",
+        groupId: group?.[0] || null, questionOrder: group?.[1] ?? null,
+        prompt: "اِخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ.",
+        choices, correctChoiceId: choices[0].id,
+        explanation: "هَذِهِ إِجَابَةٌ صَحِيحَةٌ.",
+        selectedChoiceId: choices[0].id, firstChoiceId: choices[0].id, correct: true
+      });
+    }
+  }
+  const passages = [
+    { groupId: "ar-g1-comp-p01", text: "قَرَأَ عُمَرُ كِتَابًا.", difficultyBand: "easier", questionIds: ["ar-q11", "ar-q12"] },
+    { groupId: "ar-g1-comp-p09", text: "ذَهَبَتْ مَرْيَمُ إِلَى الْمَكْتَبَةِ.", difficultyBand: "middle", questionIds: ["ar-q13", "ar-q14", "ar-q15"] }
+  ];
+  const bandsByStrand = Object.fromEntries(["reading", "vocabulary", "comprehension", "grammar"].map(strand => [
+    strand, { easier: 0, middle: 5, harder: 0 }
+  ]));
+  return {
+    id: "arabic-check", grade: 1, mode: "fixed", formIndex: 0,
+    contentVersion: "ar-eg-2025-26-v1.0.0", modelVersion: "shakkelha-test",
+    policyVersion: "arabic-fixed-v1", seed: 1, startedAt: 1, finishedAt: 2,
+    total: 20, right: 20, questions, passages,
+    groupFeedback: [
+      { groupId: "ar-g1-comp-p01", right: 2, total: 2 },
+      { groupId: "ar-g1-comp-p09", right: 3, total: 3 }
+    ],
+    bandsByStrand
+  };
+}
+
+function arabicCurrent(result = arabicCheck()) {
+  return {
+    schemaVersion: 1, id: "arabic-current", grade: result.grade, mode: result.mode,
+    formIndex: result.formIndex, seed: result.seed, contentVersion: result.contentVersion,
+    modelVersion: result.modelVersion, startedAt: result.startedAt, currentIndex: 0,
+    selectedChoiceId: null, finished: false,
+    questions: result.questions.map(({ selectedChoiceId, firstChoiceId, correct, ...question }) => question),
+    passages: result.passages, answers: Array(20).fill(null), groupFeedback: []
+  };
+}
+
 function mathCheck(grade = 3) {
   const bank = engine.createBank(grade, tasks, catalog.makeFastFact);
   const state = engine.startState(bank, 1);
@@ -104,6 +158,38 @@ test("all CogAT levels and lengths accept full runs, results, and profile histor
   }));
 });
 
+test("Arabic fixed checks, deduplicated passages, history, and compact scores use strict profile schemas", () => {
+  const result = arabicCheck();
+  const current = arabicCurrent(result);
+  const score = {
+    id: result.id, at: result.finishedAt, right: result.right, total: result.total,
+    label: "Grade 1 · Fixed", grade: 1, mode: "fixed",
+    contentVersion: result.contentVersion, policyVersion: result.policyVersion,
+    bandsByStrand: result.bandsByStrand
+  };
+  assert.ok(validation.arabicResult(result));
+  assert.ok(validation.profileData({
+    "arabic-current": { v: current, at: 1 },
+    "arabic-history": { v: [result], at: 2 },
+    "arabic-scores": { v: [score], at: 2 }
+  }));
+  const invalidGrade = structuredClone(result);
+  invalidGrade.grade = 3;
+  assert.ok(!validation.arabicResult(invalidGrade));
+  const duplicateGroup = structuredClone(result);
+  duplicateGroup.passages[0].questionIds.push(duplicateGroup.passages[0].questionIds[0]);
+  assert.ok(!validation.arabicResult(duplicateGroup));
+  const wrongStrand = structuredClone(result);
+  wrongStrand.questions[0].strand = "grammar";
+  assert.ok(!validation.arabicResult(wrongStrand));
+  const wrongBands = structuredClone(result);
+  wrongBands.bandsByStrand.reading = { easier: 1, middle: 4, harder: 0 };
+  assert.ok(!validation.arabicResult(wrongBands));
+  const badScore = { ...score, grade: 3 };
+  assert.ok(!validation.profileData({ "arabic-scores": { v: [badScore], at: 2 } }));
+  assert.ok(!validation.profileData({ "arabic-current": { v: { ...current, unexpected: true }, at: 1 } }));
+});
+
 test("profile creation and updates reject unexpected fields, types, and excessive values without writing", async () => {
   let writes = 0;
   const store = { read: async () => ({ text: '{"name":"Ana","data":{}}', etag: '"1"' }), write: async () => { writes++; return '"2"'; } };
@@ -149,6 +235,9 @@ test("shared results reject nested payloads, wrong types, excessive lists, and l
     result.summary.payload = "a".repeat(1000);
     cases.push({ app, grade: 3, result });
   }
+  const arabic = arabicCheck();
+  arabic.unexpected = "a".repeat(1000);
+  cases.push({ app: "arabic", result: arabic });
   const mutate = change => {
     const result = structuredClone(check);
     change(result);
@@ -167,18 +256,23 @@ test("shared results reject nested payloads, wrong types, excessive lists, and l
   }
 });
 
-test("valid generated shared results can be created and read back for both apps", async () => {
+test("valid generated shared results can be created and read back for all apps", async () => {
   const files = new Map();
   const store = {
     create: async (id, text) => { files.set(id, text); return true; },
     read: async id => files.get(id)
   };
-  for (const body of [{ app: "math", grade: 3, result: mathCheck() }, { app: "cogat", result: finishCogat(cogatRun()) }]) {
+  for (const body of [
+    { app: "math", grade: 3, result: mathCheck() },
+    { app: "cogat", result: finishCogat(cogatRun()) },
+    { app: "arabic", result: arabicCheck() }
+  ]) {
     const made = await results.handle({ method: "POST", params: {}, rawBody: JSON.stringify(body) }, store);
-    assert.equal(made.status, 201);
+    assert.equal(made.status, 201, body.app);
     const read = await results.handle({ method: "GET", params: JSON.parse(made.body) }, store);
     assert.equal(read.status, 200);
-    assert.deepEqual(JSON.parse(read.body).result.answers || JSON.parse(read.body).result.parts, body.result.answers || body.result.parts);
+    const saved = JSON.parse(read.body).result;
+    assert.deepEqual(saved.answers || saved.parts || saved.questions, body.result.answers || body.result.parts || body.result.questions);
   }
 });
 
