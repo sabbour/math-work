@@ -895,6 +895,7 @@
   $("switch-app").addEventListener("click", () => show("app-screen"));
   $("app-cogat").addEventListener("click", showLevels);
   $("app-math").addEventListener("click", () => location.assign(profiles.appLink("math")));
+  $("app-arabic").addEventListener("click", () => location.assign(profiles.appLink("arabic")));
   $("result-share-make").addEventListener("click", makeResultLink);
   $("level-list").addEventListener("click", event => {
     const button = event.target.closest("[data-level]");

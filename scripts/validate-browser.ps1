@@ -41,6 +41,8 @@ try {
   }
   node (Join-Path $root "tests\sharing-browser.cjs") $EdgePath
   if ($LASTEXITCODE -ne 0) { throw "Sharing browser tests failed." }
+  node (Join-Path $root "tests\arabic-browser.cjs") $EdgePath
+  if ($LASTEXITCODE -ne 0) { throw "Arabic browser tests failed." }
   $sampleUrl = "http://127.0.0.1:$port/sample-session.html"
   foreach ($profile in @("grade5", "grade1")) {
     $prefix = if ($profile -eq "grade5") { "G5P" } else { "G1P" }
@@ -52,6 +54,7 @@ try {
   }
   Write-Output "Browser profile and access tests passed."
   Write-Output "Adaptive units, pause, reload, answers, and final results passed."
+  Write-Output "Arabic fixed practice, passage feedback, pause/resume, scoring, and history passed."
   Write-Output "Both served sample profiles rendered 30 questions."
 } finally {
   if (-not $server.HasExited) {

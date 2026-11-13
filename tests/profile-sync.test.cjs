@@ -189,6 +189,34 @@ test("score lists from two devices are joined, so the graph keeps every check", 
   assert.deepStrictEqual(Array.from(merged["math-scores"].v, item => item.id), ["a", "c", "b"]);
 });
 
+test("Arabic results, compact scores, and the unfinished check sync without changing other app data", () => {
+  const browser = device(memoryStore());
+  const result = (id, finishedAt) => ({ id, grade: 1, mode: "fixed", finishedAt, questions: [] });
+  const entry = (id, at) => ({
+    id, at, right: 3, total: 5, label: "Grade 1 · Fixed", grade: 1, mode: "fixed",
+    contentVersion: "ar-eg-2025-26-v1.0.0", policyVersion: "arabic-fixed-v1",
+    bandsByStrand: {}
+  });
+  const current = { id: "paused-check", currentIndex: 4 };
+  const merged = browser.sync.merge(
+    {
+      "arabic-history": { v: [result("same", 10), result("first", 8)], at: 5 },
+      "arabic-scores": { v: [entry("same", 10)], at: 5 },
+      "arabic-current": { v: current, at: 9 },
+      "grade1-history": { v: [{ id: "math-result", summary: { finishedAt: 12 } }], at: 8 }
+    },
+    {
+      "arabic-history": { v: [result("second", 11), result("same", 10)], at: 7 },
+      "arabic-scores": { v: [entry("second", 11), entry("same", 10)], at: 7 },
+      "arabic-current": { v: { id: "older-check", currentIndex: 1 }, at: 4 }
+    }
+  );
+  assert.deepStrictEqual(Array.from(merged["arabic-history"].v, item => item.id), ["second", "same", "first"]);
+  assert.deepStrictEqual(Array.from(merged["arabic-scores"].v, item => item.id), ["same", "second"]);
+  assert.deepStrictEqual(merged["arabic-current"].v, current);
+  assert.deepStrictEqual(Array.from(merged["grade1-history"].v, item => item.id), ["math-result"]);
+});
+
 test("a result link holds one check and no profile code", async () => {
   const files = new Map();
   const store = { read: async id => files.get(id) || null, create: async (id, text) => !files.has(id) && Boolean(files.set(id, text)) };

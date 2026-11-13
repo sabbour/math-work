@@ -60,7 +60,8 @@
 
   // Open the other app with the same profile. The profile stays chosen for this browser tab.
   function appLink(app) {
-    const url = new URL(app === "math" ? "./" : "cogat.html", window.location.href);
+    const routes = { math: "./", cogat: "cogat.html", arabic: "arabic.html" };
+    const url = new URL(routes[app] || "./", window.location.href);
     url.searchParams.set("app", app);
     return url.href;
   }

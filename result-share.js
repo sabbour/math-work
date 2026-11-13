@@ -8,11 +8,13 @@
   const made = new Map();
 
   async function create(app, key, snapshot) {
+    const routes = { math: "./", cogat: "cogat.html", arabic: "arabic.html" };
+    if (!routes[app]) throw new Error("unsupported");
     if (made.has(key)) return made.get(key);
     const response = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", body: JSON.stringify({ app, ...snapshot }) });
     const data = await response.json().catch(() => ({}));
     if (response.status !== 201 || !ID.test(data.id || "")) throw new Error("offline");
-    const url = new URL(app === "math" ? "./" : "cogat.html", location.href);
+    const url = new URL(routes[app], location.href);
     url.searchParams.set("share", data.id);
     made.set(key, url.href);
     return url.href;
