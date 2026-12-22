@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <meta name="description" content="Original Arabic practice for Grades 1 through 6 in Egypt.">
+  <title>Arabic Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="adaptive.css?v=14">
+  <link rel="stylesheet" href="arabic.css?v=3">
+</head>
+<body>
+  <header class="test-bar">
+    <div class="test-bar-left">
+      <a class="home-link" id="home-link" href="arabic.html">Practice</a>
+      <span id="learner-name" class="learner-name"></span>
+    </div>
+    <div class="test-bar-center" id="progress-area" hidden>
+      <span id="progress-text">Question 1 of 20</span>
+      <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Check progress"><div id="progress-fill"></div></div>
+    </div>
+    <div class="test-bar-right">
+      <button type="button" id="switch-app" class="bar-button" hidden>Switch app</button>
+      <button type="button" id="switch-profile" class="bar-button" hidden>Switch profile</button>
+      <span class="save-indicator" id="save-indicator" role="status" aria-live="polite" hidden>
+        <svg class="save-icon save-device-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="save-icon save-spinner-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="30 14"/></svg>
+        <svg class="save-icon save-warning-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14.5h11.3a3 3 0 0 0 .1-6 4.7 4.7 0 0 0-9.1-1.1A3.6 3.6 0 0 0 3 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 9.5v2.7m0 1.7v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="save-indicator-text">Saved on this device</span>
+      </span>
+      <button type="button" id="pause-button" class="bar-button" hidden>Pause</button>
+    </div>
+  </header>
+
+  <main id="screen">
+    <section id="profile-screen" class="stage" aria-labelledby="profile-title">
+      <h1 id="profile-title">Who is practicing?</h1>
+      <ul class="profile-list" id="profile-list" role="list"></ul>
+      <form class="profile-add" id="profile-form">
+        <label for="profile-name">New profile name</label>
+        <div class="profile-add-row">
+          <input id="profile-name" name="profile-name" type="text" maxlength="40" autocomplete="off" required>
+          <button type="submit" class="primary">Add profile</button>
+        </div>
+      </form>
+      <p class="message" id="profile-message" role="status"></p>
+      <p class="note">Profiles are shared with Math and CogAT practice. Your results save on this device and sync online when available.</p>
+    </section>
+
+    <section id="app-screen" class="stage" aria-labelledby="app-title" hidden>
+      <h1 id="app-title">What do you want to practice?</h1>
+      <div class="app-picker">
+        <button type="button" class="app-choice" id="app-math">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1f4e79"/><path d="M34 26v28M20 40h28M72 40h28M24 74l20 20M44 74 24 94M72 78h28M72 90h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+          <span>Math</span><span class="status">Grades 1 to 6</span>
+        </button>
+        <button type="button" class="app-choice" id="app-cogat">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#1d6b3a"/><circle cx="38" cy="40" r="16" fill="#fff"/><path d="M82 22 100 56H64Z" fill="#fff"/><rect x="24" y="70" width="30" height="30" rx="4" fill="#fff"/><path d="M68 85h28M84 73l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>CogAT</span><span class="status">Kindergarten to Grade 6</span>
+        </button>
+        <button type="button" class="app-choice" id="app-arabic">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="24" fill="#8a4b00"/><text x="60" y="80" text-anchor="middle" fill="#fff" font-family="Noto Naskh Arabic, serif" font-size="76" font-weight="700">ع</text></svg>
+          <span>Arabic practice</span><span class="status">Egypt · Grades 1–6</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="start-screen" class="stage" aria-labelledby="start-title" hidden>
+      <h1 id="start-title">Choose your grade</h1>
+      <section id="unfinished-area" class="unfinished-card" aria-labelledby="unfinished-title" hidden>
+        <h2 id="unfinished-title">Continue your unfinished check</h2>
+        <p class="note" id="unfinished-text"></p>
+        <div class="actions">
+          <button type="button" id="resume-button" class="primary">Continue my check</button>
+          <button type="button" id="discard-button" class="link-button">Delete the unfinished check</button>
+        </div>
+      </section>
+      <div class="learners arabic-grade-list" id="grade-list">
+        <button type="button" class="learner" data-grade="1"><span class="avatar" aria-hidden="true">1</span><span class="learner-text"><strong>Grade 1</strong><span class="status" data-status="1">Ready to start</span></span></button>
+        <button type="button" class="learner" data-grade="2"><span class="avatar" aria-hidden="true">2</span><span class="learner-text"><strong>Grade 2</strong><span class="status" data-status="2">Ready to start</span></span></button>
+        <button type="button" class="learner" data-grade="3"><span class="avatar" aria-hidden="true">3</span><span class="learner-text"><strong>Grade 3</strong><span class="status" data-status="3">Ready to start</span></span></button>
+        <button type="button" class="learner" data-grade="4"><span class="avatar" aria-hidden="true">4</span><span class="learner-text"><strong>Grade 4</strong><span class="status" data-status="4">Ready to start</span></span></button>
+        <button type="button" class="learner" data-grade="5"><span class="avatar" aria-hidden="true">5</span><span class="learner-text"><strong>Grade 5</strong><span class="status" data-status="5">Ready to start</span></span></button>
+        <button type="button" class="learner" data-grade="6"><span class="avatar" aria-hidden="true">6</span><span class="learner-text"><strong>Grade 6</strong><span class="status" data-status="6">Ready to start</span></span></button>
+      </div>
+      <p class="note">These are original practice questions, not a school screening test.</p>
+      <p class="message" id="start-message" role="status"></p>
+      <details id="saved-results" hidden>
+        <summary>Saved results</summary>
+        <ul id="result-list" class="saved-results"></ul>
+      </details>
+      <div class="score-history" id="score-graph" hidden></div>
+    </section>
+
+    <section id="intro-screen" class="stage" aria-labelledby="intro-title" hidden>
+      <h1 id="intro-title">Grade <span id="intro-grade"></span> · Arabic practice</h1>
+      <p class="lead">Answer 20 questions: five in each strand. There is no timer. Each submitted answer is final.</p>
+      <p class="note">Practice content based on Egypt's 2025–26 objectives. It is not a school screening test.</p>
+      <p class="note">Each practice selects questions at random from the grade. Difficulty labels describe the authored questions, not measured difficulty.</p>
+      <ol class="steps">
+        <li>Read the marked words and choices.</li>
+        <li>Choose an answer and press <strong>Next</strong> to submit it and see feedback.</li>
+        <li>Press <strong>Next question</strong> to continue.</li>
+        <li>Use <strong>Pause</strong> if you need a break.</li>
+      </ol>
+      <div class="actions">
+        <button type="button" id="example-button" class="secondary">Try an example</button>
+        <button type="button" id="begin-button" class="primary">Start practice</button>
+        <button type="button" id="back-button" class="link-button">Change grade</button>
+      </div>
+      <p class="message" id="intro-message" role="status"></p>
+    </section>
+
+    <section id="example-screen" class="stage" hidden aria-labelledby="example-title">
+      <h1 id="example-title">Practice example</h1>
+      <p class="note">This example is not part of your score.</p>
+      <div id="example-region" class="arabic-learning" lang="ar" dir="rtl">
+        <div class="arabic-prompt-row">
+          <p id="example-prompt" class="arabic-text"></p>
+          <img id="example-image" class="arabic-illustration" alt="" hidden>
+        </div>
+        <fieldset id="example-choices" class="arabic-choices"><legend class="visually-hidden">Answer choices</legend></fieldset>
+        <div id="example-feedback" class="arabic-feedback" role="status" hidden></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="example-check" class="primary">Check example</button>
+        <button type="button" id="example-back" class="secondary">Back to setup</button>
+      </div>
+    </section>
+
+    <section id="question-screen" class="question-card" hidden aria-labelledby="question-heading">
+      <h1 id="question-heading" tabindex="-1">Question 1</h1>
+      <div id="learning-region" class="arabic-learning" lang="ar" dir="rtl">
+        <p id="practice-label" class="practice-label"></p>
+        <aside id="passage-panel" class="arabic-passage" lang="ar" dir="rtl" hidden>
+          <h2 id="passage-heading" lang="ar">اِقْرَأِ النَّصَّ.</h2>
+          <p id="passage-text" class="arabic-text"></p>
+        </aside>
+        <div class="arabic-prompt-row">
+          <p id="question-prompt" class="prompt arabic-text"></p>
+          <img id="question-image" class="arabic-illustration" alt="" hidden>
+        </div>
+        <fieldset class="arabic-choices" id="answer-area"><legend class="visually-hidden">Answer choices</legend></fieldset>
+        <div id="feedback" class="arabic-feedback" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="question-actions">
+        <button type="button" id="next-button" class="next" disabled>Next</button>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="stage center" hidden aria-labelledby="pause-title">
+      <h1 id="pause-title">Paused</h1>
+      <p class="lead">Your answers are saved on this device. Continue when you are ready.</p>
+      <div class="actions">
+        <button type="button" id="continue-button" class="primary">Continue</button>
+        <button type="button" id="exit-button" class="secondary">Save and return to app chooser</button>
+      </div>
+    </section>
+
+    <section id="done-screen" class="stage" hidden aria-labelledby="done-title">
+      <h1 id="done-title">All done!</h1>
+      <p class="lead" id="done-lead"></p>
+      <div id="result-summary"></div>
+      <p class="note" id="result-save-status" role="status"></p>
+      <div class="share" id="result-share-area" hidden>
+        <h2>Share this result</h2>
+        <p class="note">This read-only link shows one check. It does not show a profile name or other results.</p>
+        <button type="button" id="result-share-make" class="secondary">Make a link to this result</button>
+        <div id="result-share-ready" hidden>
+          <label for="result-share-link">Link to this result</label>
+          <div class="profile-add-row">
+            <input id="result-share-link" type="text" readonly>
+            <button type="button" id="result-share-copy" class="secondary">Copy link</button>
+          </div>
+        </div>
+        <p class="note" id="result-share-note" role="status"></p>
+      </div>
+      <details class="grown-ups" id="detail-area">
+        <summary>Review questions and answers</summary>
+        <div id="result-details"></div>
+      </details>
+      <div class="actions">
+        <button type="button" id="new-check-button" class="secondary">Back to grades</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="profiles.js?v=4"></script>
+  <script src="scores.js?v=1"></script>
+  <script src="profile-sync.js?v=3"></script>
+  <script src="result-share.js?v=2"></script>
+  <script src="qrcodegen.js"></script>
+  <script src="arabic.js?v=3"></script>
+</body>
+</html>

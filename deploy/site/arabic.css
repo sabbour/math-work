@@ -1,0 +1,249 @@
+.arabic-learning {
+  color: #142536;
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 32px;
+  font-synthesis: none;
+  line-height: 2;
+  overflow: visible;
+  text-align: start;
+}
+
+.arabic-learning[dir="rtl"],
+.arabic-learning [dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.arabic-text,
+.arabic-choices label,
+.arabic-passage,
+.arabic-feedback {
+  padding-block: 0.3em;
+  overflow: visible;
+}
+
+.practice-label {
+  grid-area: label;
+  margin-block: 0 0.4rem;
+  color: #43566a;
+  font-size: 22px;
+}
+
+.arabic-passage {
+  grid-area: passage;
+  align-self: stretch;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #b9c9d8;
+  border-radius: 0.65rem;
+  background: #f5f8fb;
+}
+
+.arabic-passage h2 {
+  margin-block: 0;
+  font-size: 23px;
+}
+
+.arabic-passage p {
+  margin-block: 0.25rem 0;
+  font-size: 26px;
+}
+
+.arabic-choices {
+  display: grid;
+  grid-area: choices;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.arabic-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding-inline: 1rem;
+  border: 2px solid #9aabba;
+  border-radius: 0.65rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 29px;
+  line-height: 1.8;
+}
+
+.arabic-choices label:has(input:checked) {
+  border-color: #1f4e79;
+  background: #eef5fb;
+}
+
+.arabic-choices input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: #1f4e79;
+}
+
+.arabic-choices label:focus-within {
+  outline: 3px solid #1f4e79;
+  outline-offset: 2px;
+}
+
+.arabic-feedback {
+  grid-area: feedback;
+  margin-block: 1rem 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid #9db8a2;
+  border-radius: 0.4rem;
+  background: #eff8f1;
+  font-size: 24px;
+}
+
+.arabic-feedback.is-wrong {
+  border-color: #c48e8a;
+  background: #fff2f1;
+}
+
+.arabic-feedback p {
+  margin-block: 0.25rem;
+}
+
+.arabic-result-table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+}
+
+.arabic-result-table th,
+.arabic-result-table td {
+  padding: 0.55rem;
+  border: 1px solid #b9c9d8;
+  text-align: start;
+}
+
+.arabic-result-passage {
+  margin-block: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #b9c9d8;
+  border-radius: 0.45rem;
+  background: #f5f8fb;
+}
+
+.arabic-result-passage p,
+.arabic-result-answer p {
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 25px;
+  line-height: 2;
+  padding-block: 0.3em;
+  overflow: visible;
+}
+
+.arabic-result-answer {
+  padding: 0.5rem 0;
+  border-block-end: 1px solid #d5dee7;
+}
+
+.arabic-result-answer h3 {
+  margin-block: 0.25rem;
+}
+
+#question-screen {
+  overflow: visible;
+}
+
+#question-screen .question-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-start: 1rem;
+}
+
+#question-heading {
+  text-align: start;
+}
+
+#learning-region {
+  display: grid;
+  grid-template-areas:
+    "label label"
+    "prompt passage"
+    "choices passage"
+    "feedback feedback";
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  gap: 0.4rem 1.25rem;
+}
+
+#learning-region > .arabic-prompt-row {
+  grid-area: prompt;
+}
+
+.arabic-prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+
+.arabic-prompt-row p {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin-block: 0;
+}
+
+.arabic-illustration {
+  flex: 0 0 auto;
+  width: 7rem;
+  height: 7rem;
+  object-fit: contain;
+}
+
+#example-region .arabic-choices {
+  margin-block: 0.5rem;
+}
+
+#example-region .arabic-choices label {
+  font-size: 28px;
+}
+
+#done-screen .score-history {
+  margin-block: 1rem;
+}
+
+@media (max-width: 700px) {
+  .arabic-learning {
+    font-size: 32px;
+  }
+
+  #learning-region {
+    grid-template-areas:
+      "label"
+      "passage"
+      "prompt"
+      "choices"
+      "feedback";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .arabic-passage p {
+    font-size: 26px;
+  }
+
+  .arabic-choices label {
+    min-height: 64px;
+    font-size: 28px;
+  }
+
+  .arabic-result-table {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .arabic-choices label {
+    padding-inline: 0.6rem;
+    font-size: 25px;
+  }
+}
